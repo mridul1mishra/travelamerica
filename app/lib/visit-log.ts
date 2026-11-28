@@ -44,11 +44,47 @@ export function visitDay(date = new Date()): string {
 
 const logKey = (day: string) => `log:${day}`;
 
-export async function recordVisit(ip: string, path: string, userAgent: string, location: string, referrer = ""): Promise<void> {
+/** Visitor details from request headers: IP, browser, Vercel's approximate location, referrer. */
+export function visitContext(headers: Headers) {
+  const decode = (value: string | null) => { try { return value ? decodeURIComponent(value) : ""; } catch { return value ?? ""; } };
+  const city = decode(headers.get("x-vercel-ip-city"));
+  const country = headers.get("x-vercel-ip-country") ?? "";
+  return {
+    ip: headers.get("x-real-ip") || headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown",
+    userAgent: headers.get("user-agent") ?? "",
+    location: [city, country].filter(Boolean).join(", ") || "unknown",
+    referrer: headers.get("referer") ?? "",
+  };
+}
+
+/** Member ID from the analytics cookie set for signed-in members (see MemberProvider), or "". */
+export function memberTag(cookieHeader: string | null): string {
+  const value = cookieHeader?.match(/(?:^|;\s*)ta_mid=([A-Za-z0-9_-]{6,64})(?:;|$)/)?.[1];
+  return value ?? "";
+}
+
+export async function recordVisit(ip: string, path: string, userAgent: string, location: string, referrer = "", member = ""): Promise<void> {
   const key = logKey(visitDay());
-  const entry = JSON.stringify({ t: new Date().toISOString(), ip, l: location.slice(0, 100), p: path.slice(0, 200), ua: userAgent.slice(0, 300), r: referrer.slice(0, 300) });
+  const entry = JSON.stringify({ t: new Date().toISOString(), ip, l: location.slice(0, 100), p: path.slice(0, 200), ua: userAgent.slice(0, 300), r: referrer.slice(0, 300), ...(member ? { m: member } : {}) });
   const [push] = await pipeline([["RPUSH", key, entry]]);
   // RPUSH returns the new list length; 1 means this is the day's first visit, so set the expiry once.
+  if (push?.result === 1) await pipeline([["EXPIRE", key, retentionSeconds()]]);
+}
+
+/**
+ * A member action (e.g. a guide request or a hotel price check), stored in the same daily log as
+ * page views but marked with "e", so the local analytics import can build member profiles.
+ * Page-view counts ignore these entries.
+ */
+export async function recordEvent(headers: Headers, member: string, event: string, data: Record<string, string | number | null>): Promise<void> {
+  if (!visitLogEnabled()) return;
+  const c = visitContext(headers);
+  let page = "";
+  try { const r = new URL(c.referrer); page = r.pathname; } catch { /* no page */ }
+  const key = logKey(visitDay());
+  const entry = JSON.stringify({ t: new Date().toISOString(), ip: c.ip, l: c.location.slice(0, 100), p: page.slice(0, 200),
+    ua: c.userAgent.slice(0, 300), m: member, e: event, d: data });
+  const [push] = await pipeline([["RPUSH", key, entry]]);
   if (push?.result === 1) await pipeline([["EXPIRE", key, retentionSeconds()]]);
 }
 
@@ -133,7 +169,8 @@ export async function readVisitEntries(day: string): Promise<VisitEntry[]> {
   const entries: VisitEntry[] = [];
   for (const raw of Array.isArray(log.result) ? log.result as string[] : []) {
     try {
-      const e = JSON.parse(raw) as { t: string; ip: string; l: string; p: string; ua: string; r?: string };
+      const e = JSON.parse(raw) as { t: string; ip: string; l: string; p: string; ua: string; r?: string; e?: string };
+      if (e.e) continue; // member actions (guide requests, price checks) are not page views
       entries.push({ time: e.t, ip: e.ip, location: e.l, path: e.p, userAgent: e.ua, referrer: e.r, weight: 1, ...classifyVisitor(e.ua) });
     } catch { /* skip a damaged entry */ }
   }

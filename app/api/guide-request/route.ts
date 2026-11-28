@@ -3,6 +3,7 @@ import { createHash } from 'crypto';
 import { Pool } from 'pg';
 import { getMemberSession } from '@/app/lib/auth';
 import { sendWelcomeEmail } from '@/app/lib/guide-emails';
+import { recordEvent } from '@/app/lib/visit-log';
 
 // "Email it to me" for signed-in members on a guide box: sends that page's guide to the
 // member's own account email. Clicking is a request for guide emails, so a member without
@@ -65,6 +66,8 @@ export async function POST(req: NextRequest) {
     if (!(await sendWelcomeEmail(member.email, source))) {
       return NextResponse.json({ message: 'We couldn’t send the guide right now. Please try again in a moment.' }, { status: 503, headers: NO_STORE });
     }
+    // For member profiles (local analytics): which guide this member asked for.
+    await recordEvent(req.headers, userId, 'guide_request', { source }).catch(() => {});
     // First guide for this member: the follow-up series starts from here.
     if (Number(member.drip_step) <= 1) {
       await client.query(`UPDATE member_user SET drip_step = 2 WHERE id = $1 AND drip_step <= 1`, [userId]);

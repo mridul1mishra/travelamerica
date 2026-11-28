@@ -17,6 +17,17 @@ type MemberContextValue = {
   invalidate: () => void;
 };
 
+// Analytics only: lets the visit log tag a signed-in member's page views with their member ID
+// (see proxy.ts). Holds the ID only, never the email; cleared when they're not signed in.
+const MEMBER_TAG_COOKIE = "ta_mid";
+function setMemberTag(id: string | null) {
+  if (typeof document === "undefined") return;
+  const secure = window.location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = id && /^[A-Za-z0-9_-]{6,64}$/.test(id)
+    ? `${MEMBER_TAG_COOKIE}=${id}; Path=/; Max-Age=${7 * 24 * 60 * 60}; SameSite=Lax${secure}`
+    : `${MEMBER_TAG_COOKIE}=; Path=/; Max-Age=0; SameSite=Lax${secure}`;
+}
+
 const MemberContext = createContext<MemberContextValue>({
   member: false,
   pending: true,
@@ -38,6 +49,7 @@ export default function MemberProvider({ children }: { children: React.ReactNode
 
   const invalidate = useCallback(() => {
     requestId.current += 1;
+    setMemberTag(null);
     setCurrent(null);
     setPending(false);
   }, []);
@@ -54,6 +66,7 @@ export default function MemberProvider({ children }: { children: React.ReactNode
       if (error) throw new Error("Sign in is unavailable");
       const expiresAt = data?.session.expiresAt ? new Date(data.session.expiresAt).getTime() : 0;
       const valid = data?.user.emailVerified === true && expiresAt > Date.now();
+      setMemberTag(valid ? String(data.user.id) : null);
       setCurrent(valid ? {
         email: data.user.email,
         name: typeof data.user.name === "string" ? data.user.name : null,
