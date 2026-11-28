@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import styles from './EmailSignup.module.css';
 import { useMember } from '@/app/components/auth/MemberProvider';
-import MemberGuideButton from './MemberGuideButton';
+import MemberGuideCard from './MemberGuideCard';
 
 // Sign-ups happen on /register (the one signup form). The box passes on the email and the page
 // it was on, so the form is pre-filled and the guide matches what the visitor was reading.
@@ -106,6 +106,11 @@ export default function EmailSignup({
     );
   }
 
+  if (member && memberEmail) {
+    return <MemberGuideCard source={source} email={memberEmail} city={city}
+      headline={headline} subheadline={subheadline} />;
+  }
+
   return (
     <div className={styles.wrapper}>
       <div className={styles.card}>
@@ -116,11 +121,7 @@ export default function EmailSignup({
             {subheadline || 'Day-by-day plan, packing list, and budget breakdown. Free with a Travels Americas account.'}
           </p>
         </div>
-        {member && memberEmail ? (
-          <MemberGuideButton source={source} email={memberEmail} city={city} buttonClassName={styles.button}
-            errorClassName={styles.errorMsg} disclaimerClassName={styles.disclaimer} />
-        ) : (
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
+                <form className={styles.form} onSubmit={handleSubmit} noValidate>
           <input
             className={styles.input}
             type="email"
@@ -139,7 +140,6 @@ export default function EmailSignup({
             {status === 'loading' ? 'Sending...' : buttonLabel || 'Get it free'}
           </button>
         </form>
-        )}
         {status === 'error' && <p className={styles.errorMsg}>{errorMsg}</p>}
         {!member && <p className={styles.disclaimer}>Next, create your free account. Once it&apos;s set up, we&apos;ll email you the {city} travel guide, followed by a few more {city} travel guide emails. Unsubscribe anytime. See our <a href="/termsandcondition">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>}
       </div>
