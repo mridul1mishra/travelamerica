@@ -12,100 +12,119 @@
     {
       "airline": {
         "name": "Frontier",
-        "logo": "https://pics.avs.io/100/100/F9.png"
+        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
       },
       "departure": {
-        "time": "16:13",
-        "date": "Jul 15",
-        "city": "Los Angeles (LAX)"
+        "time": "18:31",
+        "date": "Dec 29",
+        "city": "Phoenix (PHX)"
       },
       "arrival": {
-        "time": "17:30",
+        "time": "18:45",
         "city": "Las Vegas (LAS)"
       },
-      "duration": "1h 17m",
-      "price": "from $32",
+      "duration": "1h 14m",
+      "price": "from $24",
       "buttonText": "View Prices",
-      "buttonUrl": "https://www.aviasales.com/search/LAX1507LAS1?marker=733422",
+      "buttonUrl": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&q=Flights%20from%20PHX%20to%20Las%20Vegas%20on%202026-12-29%20one%20way",
       "highlight": true
     },
     {
       "airline": {
         "name": "Frontier",
-        "logo": "https://pics.avs.io/100/100/F9.png"
+        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
       },
       "departure": {
-        "time": "21:00",
-        "date": "Jul 30",
+        "time": "16:11",
+        "date": "Dec 29",
         "city": "San Francisco (SFO)"
       },
       "arrival": {
-        "time": "22:48",
+        "time": "17:55",
         "city": "Las Vegas (LAS)"
       },
-      "duration": "1h 48m",
-      "price": "from $75",
+      "duration": "1h 44m",
+      "price": "from $44",
       "buttonText": "View Prices",
-      "buttonUrl": "https://www.aviasales.com/search/SFO3007LAS1?marker=733422"
+      "buttonUrl": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&q=Flights%20from%20SFO%20to%20Las%20Vegas%20on%202026-12-29%20one%20way"
     },
     {
       "airline": {
         "name": "Frontier",
-        "logo": "https://pics.avs.io/100/100/F9.png"
+        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
       },
       "departure": {
-        "time": "07:15",
-        "date": "Jul 29",
-        "city": "Chicago (ORD)"
+        "time": "15:33",
+        "date": "Dec 29",
+        "city": "Los Angeles (LAX)"
       },
       "arrival": {
-        "time": "09:23",
+        "time": "16:48",
         "city": "Las Vegas (LAS)"
       },
-      "duration": "4h 08m",
-      "price": "from $102",
+      "duration": "1h 15m",
+      "price": "from $46",
       "buttonText": "View Prices",
-      "buttonUrl": "https://www.aviasales.com/search/ORD2907LAS1?marker=733422",
+      "buttonUrl": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&q=Flights%20from%20LAX%20to%20Las%20Vegas%20on%202026-12-29%20one%20way",
+      "highlight": true
+    },
+    {
+      "airline": {
+        "name": "Southwest",
+        "logo": "https://www.gstatic.com/flights/airline_logos/70px/WN.png"
+      },
+      "departure": {
+        "time": "18:15",
+        "date": "Dec 29",
+        "city": "San Diego (SAN)"
+      },
+      "arrival": {
+        "time": "19:35",
+        "city": "Las Vegas (LAS)"
+      },
+      "duration": "1h 20m",
+      "price": "from $69",
+      "buttonText": "View Prices",
+      "buttonUrl": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&q=Flights%20from%20SAN%20to%20Las%20Vegas%20on%202026-12-29%20one%20way"
+    },
+    {
+      "airline": {
+        "name": "Frontier",
+        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
+      },
+      "departure": {
+        "time": "18:25",
+        "date": "Dec 29",
+        "city": "Seattle (SEA)"
+      },
+      "arrival": {
+        "time": "21:05",
+        "city": "Las Vegas (LAS)"
+      },
+      "duration": "2h 40m",
+      "price": "from $84",
+      "buttonText": "View Prices",
+      "buttonUrl": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&q=Flights%20from%20SEA%20to%20Las%20Vegas%20on%202026-12-29%20one%20way",
       "highlight": true
     },
     {
       "airline": {
         "name": "Frontier",
-        "logo": "https://pics.avs.io/100/100/F9.png"
+        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
       },
       "departure": {
-        "time": "06:10",
-        "date": "Jul 23",
+        "time": "09:52",
+        "date": "Dec 29",
         "city": "Denver (DEN)"
       },
       "arrival": {
-        "time": "07:09",
+        "time": "10:55",
         "city": "Las Vegas (LAS)"
       },
-      "duration": "1h 59m",
-      "price": "from $103",
+      "duration": "2h 03m",
+      "price": "from $126",
       "buttonText": "View Prices",
-      "buttonUrl": "https://www.aviasales.com/search/DEN2307LAS1?marker=733422"
-    },
-    {
-      "airline": {
-        "name": "Frontier",
-        "logo": "https://pics.avs.io/100/100/F9.png"
-      },
-      "departure": {
-        "time": "11:54",
-        "date": "Jul 28",
-        "city": "Dallas (DFW)"
-      },
-      "arrival": {
-        "time": "15:17",
-        "city": "Las Vegas (LAS)"
-      },
-      "duration": "5h 23m",
-      "price": "from $116",
-      "buttonText": "View Prices",
-      "buttonUrl": "https://www.aviasales.com/search/DFW2807LAS1?marker=733422",
-      "highlight": true
+      "buttonUrl": "https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&q=Flights%20from%20DEN%20to%20Las%20Vegas%20on%202026-12-29%20one%20way"
     }
   ]
 }
