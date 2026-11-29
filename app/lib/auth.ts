@@ -5,6 +5,7 @@ import { betterAuth, type BetterAuthOptions } from "better-auth";
 import { APIError, createAuthMiddleware } from "better-auth/api";
 import { emailOTP } from "better-auth/plugins";
 import { Pool } from "pg";
+import { readFallbackSession } from "./auth-fallback";
 import { notifyMemberRegistration } from "./member-registration-notification";
 import { sendGuideWelcomeIfDue } from "./guide-emails";
 
@@ -456,14 +457,21 @@ export function getAuth() {
 
 /** Every restricted read checks the database; expired, revoked, or unavailable sessions deny access. */
 export async function getMemberSession(headers: Headers): Promise<MemberSession | null> {
-  if (!headers.get("cookie")) return null;
+  const cookie = headers.get("cookie");
+  if (!cookie) return null;
   try {
     const session = await getAuth().api.getSession({
       headers,
       query: { disableCookieCache: true, disableRefresh: true },
     });
-    return session?.user.emailVerified === true ? { user: session.user } : null;
-  } catch {
-    return null;
-  }
+    if (session?.user.emailVerified === true) return { user: session.user };
+  } catch { /* Neon unavailable: try the Upstash sign-in below */ }
+  // Signed in with an email code while Neon was down (see auth-fallback.ts).
+  const fallback = await readFallbackSession(cookie);
+  return fallback ? { user: { id: fallback.id, email: fallback.email, emailVerified: true, name: "" } } : null;
+}
+
+/** Emails a sign-in code through the normal mail provider (used by the Upstash fallback). */
+export async function sendMemberCodeEmail(data: MemberOTP): Promise<void> {
+  await smtpSender()(data);
 }
