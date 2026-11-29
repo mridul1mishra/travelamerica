@@ -76,15 +76,15 @@ const config: CityBookingConfig = {
   bookingTips: [
     {
       heading: "Airport",
-      text: "LAX has the most inventory. BUR is faster for Hollywood, Studio City, and the Valley.",
+      text: "Los Angeles is served by several airports. Check the transfer from the airport you choose to your hotel.",
     },
     {
       heading: "Transport",
-      text: "Staying in one zone works well with rideshare. Crossing the city daily favors a car.",
+      text: "Plan your transfers and daily trips by area, and check current transit and parking costs.",
     },
     {
       heading: "Hotels",
-      text: "Santa Monica costs more; Downtown, Koreatown, and Mid-Wilshire often stretch the budget.",
+      text: "Hotel prices and fees vary by area and date, so compare the full price.",
     },
   ],
   flights: bookFlights as CityBookingConfig["flights"],
@@ -112,16 +112,16 @@ const intros = {
   activities: "Browse LA tours, attractions, and tickets. Compare experiences by category and check availability with the provider.",
 };
 
-export default function LABookingsClient({ hotels, category = hotels ? "hotels" : "flights" }: { hotels?: CityBookingConfig["hotels"]; category?: Category }) {
+export default function LABookingsClient({ hotels, category = hotels ? "hotels" : "flights", editorial }: { hotels?: CityBookingConfig["hotels"]; category?: Category; editorial?: React.ReactNode }) {
   if (category === "hotels") return <BookingClient config={{ ...config, hotels: hotels ?? [], category: "hotels", onDemandGoogleRatings: true, bookingHref: routes.hotels,
     hotelAreaPresets: laHotelAreaPresets, bannerText: "Find your Los Angeles hotel",
     pageTitle: "Find Your Los Angeles Hotel",
     introText: "Choose a hotel base for your shows, dining, beach visit or event. Compare neighborhoods and check the return route. Sign in to check current prices with the provider.",
     bookingTips: [{ heading: "Location", text: "Match the hotel to your main destinations. Nearby on a map does not guarantee an easy final walk; confirm the entrance and transport." }],
     categoryRoutes: routes,
-  }} faqSection={<FAQAccordion faqs={hotelFaqs} />} />;
+  }} editorialSection={editorial} faqSection={<FAQAccordion faqs={hotelFaqs} />} />;
   return <BookingClient config={{ ...config, category, categoryRoutes: routes, bookingHref: routes[category],
     bannerText: titles[category], pageTitle: titles[category], introText: intros[category],
     bookingTips: config.bookingTips?.filter(tip => tip.heading !== "Hotels"),
-  }} faqSection={<FAQAccordion faqs={faqData} />} />;
+  }} editorialSection={editorial} faqSection={<FAQAccordion faqs={faqData} />} />;
 }

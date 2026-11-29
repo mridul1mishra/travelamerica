@@ -42,6 +42,7 @@ const ROUTES: Entry[] = [
   // ── Los Angeles ───────────────────────────────────────────────────────────
   { path: "/destination/la",                               priority: 0.9, changeFrequency: "weekly" },
   { path: "/destination/la/best-areas-to-stay",            priority: 0.9, changeFrequency: "weekly" },
+  { path: "/destination/la/flight",                        priority: 0.9, changeFrequency: "weekly" },
   { path: "/destination/la/food",                          priority: 0.9, changeFrequency: "weekly" },
   { path: "/destination/la/group-travel",                  priority: 0.8, changeFrequency: "weekly" },
   { path: "/destination/la/is-la-safe-at-night",           priority: 0.9, changeFrequency: "weekly" },
