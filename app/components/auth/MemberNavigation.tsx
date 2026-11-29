@@ -90,7 +90,10 @@ export default function MemberNavigation({ onNavigate, returnTo, action }: {
   };
 
   return <li ref={container} className={styles.memberNavigation} aria-busy={pending || signingOut}
-    onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
+    // Close only when focus moves to another element outside the menu. Safari (iPhone, Mac) does not
+    // focus a tapped link or button, so a tap inside the menu blurs with no relatedTarget; closing then
+    // would remove the menu before the tap's click lands. Taps outside are handled by the pointerdown listener.
+    onBlur={event => { if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false); }}>
     <button ref={trigger} type="button" className={styles.avatar} aria-label="Account menu"
       aria-haspopup="menu" aria-expanded={open} aria-controls={menuId} disabled={pending || signingOut}
       onKeyDown={triggerKeyDown} onClick={() => { firstFocus.current = "first"; setOpen(current => !current); }}>

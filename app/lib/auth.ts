@@ -227,7 +227,18 @@ export function createMemberAuth(
       disableOriginCheck: false,
       trustedProxyHeaders: false,
     },
-    logger: { disabled: true },
+    // Errors stay private to the server log: only the error's type and a short message with quoted
+    // values and user names removed, never credentials, emails or connection details.
+    logger: {
+      level: "error",
+      log: (level, message, ...args) => {
+        if (level !== "error") return;
+        const err = args.find(a => a instanceof Error) as (Error & { code?: string }) | undefined;
+        const clean = (text: string) => text.replace(/"[^"]*"|'[^']*'/g, "<v>").replace(/for user \S+/g, "for user <v>")
+          .replace(/[\w.+-]+@[\w.-]+/g, "<email>").replace(/postgres(ql)?:\/\/\S+/g, "<url>").slice(0, 160);
+        console.error("[member-auth] DETAIL", err?.name ?? "", err?.code ?? "", clean(err?.message ?? String(message)));
+      },
+    },
     telemetry: { enabled: false },
     disabledPaths: [
       "/sign-in/social", "/sign-in/oauth2",
