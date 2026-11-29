@@ -72,9 +72,9 @@ const config: CityBookingConfig = {
     },
   ],
   bookingTips: [
-    { heading: "Airport", text: "MCO is the main hub. Sanford can be cheaper, but often adds 45-55 minutes to transfers." },
-    { heading: "Tickets", text: "Disney and Universal tickets are date-priced, so book earlier for busy school-break weeks." },
-    { heading: "Hotels", text: "On-site hotels save park time; International Drive is usually better value for shorter trips." },
+    { heading: "Airport", text: "Orlando International Airport (MCO) is the main airport. Check the transfer from the airport you choose to your hotel." },
+    { heading: "Tickets", text: "Check each attraction's official site for ticket dates, times and terms before you book." },
+    { heading: "Hotels", text: "Hotel fees, parking and park transport vary by hotel, so compare the full price and the route to the parks." },
   ],
   flights: bookFlights as CityBookingConfig["flights"],
   hotels: [],
@@ -101,13 +101,13 @@ const intros = {
   activities: "Browse Orlando tours, attractions, and tickets. Compare experiences by category and check availability with the provider.",
 };
 
-export default function OrlandoBookingsClient({ hotels, category = hotels ? "hotels" : "flights" }: { hotels?: CityBookingConfig["hotels"]; category?: Category }) {
+export default function OrlandoBookingsClient({ hotels, category = hotels ? "hotels" : "flights", editorial }: { hotels?: CityBookingConfig["hotels"]; category?: Category; editorial?: React.ReactNode }) {
   if (category === "hotels") return <BookingClient config={{ ...config, hotels: hotels ?? [], category: "hotels", onDemandGoogleRatings: true, bookingHref: routes.hotels,
     hotelAreaPresets: orlandoHotelAreaPresets, pageTitle: "Find Your Orlando Hotel", introText: "Browse Orlando hotels and sign in to check current prices with the provider.", bookingTips: config.bookingTips?.filter(tip => tip.heading === "Hotels"),
     categoryRoutes: routes,
-  }} />;
+  }} editorialSection={editorial} />;
   return <BookingClient config={{ ...config, category, categoryRoutes: routes, bookingHref: routes[category],
     bannerText: titles[category], pageTitle: titles[category], introText: intros[category],
     bookingTips: config.bookingTips?.filter(tip => tip.heading !== "Hotels"),
-  }} faqSection={<FAQAccordion faqs={faqData} />} />;
+  }} editorialSection={editorial} faqSection={<FAQAccordion faqs={faqData} />} />;
 }

@@ -8,7 +8,9 @@ import Byline from "@/app/components/Byline/Byline";
 // - Loews Hollywood: https://www.loewshotels.com/hollywood-hotel
 // - Hilton Universal City: https://www.hilton.com/en/hotels/buruchf-hilton-los-angeles-universal-city/hotel-info/
 // - Fairmont Miramar: https://www.fairmont.com/en/hotels/santa-monica/fairmont-miramar-hotel-bungalows/guest-services.html
-// - Hyatt Regency LAX: https://www.hyatt.com/hyatt-regency/en-US/laxla-hyatt-regency-los-angeles-international-airport/faqs
+// - Hyatt Regency LAX: removed from the page. A first report quoted its FAQs page; a re-check of the Hyatt
+//   homepage found no fees. Re-add only after someone opens the FAQs page and confirms.
+// - Loews also confirmed at https://www.loewshotels.com/hollywood-hotel/faqs; Fairmont at https://www.fairmont.com/santa-monica/guest-services/
 // Hotels named come from content/cities/losangeles/hotel-neighborhood-assignments.json.
 // The LA hotel list has no hotel tiers, so no tier section is shown.
 export default function HotelGuide() {
@@ -73,11 +75,10 @@ export default function HotelGuide() {
             <strong>Check fees and parking on the hotel&apos;s own page.</strong> Many Los Angeles
             hotels charge for parking, and some add daily fees on top of the room rate. As the
             hotels list them, checked on November 29, 2026: Loews Hollywood Hotel lists self-parking
-            at $25 plus tax per vehicle per day, valet at $65 plus tax, and a daily destination fee
-            of $30 plus tax. Hilton Los Angeles/Universal City lists self-parking at $53 per day
+            at $25 plus tax per vehicle per day, valet at $65 plus tax per night, and a daily
+            destination fee of $30 plus tax. Hilton Los Angeles/Universal City lists self-parking at $53 per day
             and valet at $63, plus a 10.25% city tax. Fairmont Miramar lists overnight valet at $79
-            plus tax per night and a daily Resort Experience Fee of $50 plus taxes. Hyatt Regency
-            Los Angeles International Airport lists overnight valet at $75 per vehicle. Hotels
+            plus tax per night and a daily Resort Experience Fee of $50 plus taxes. Hotels
             change these amounts, and a hotel that does not list a fee may still charge one, so
             confirm the total on your booking. See the{" "}
             <Link href="/destination/la/best-areas-to-stay">best areas to stay</Link> for more
