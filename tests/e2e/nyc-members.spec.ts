@@ -1,4 +1,4 @@
-import { expect, type Page, test } from "@playwright/test";
+import { expect, type Page, type Route, test } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 
 const hotelPath = "/destination/nyc/hotel";
@@ -30,10 +30,13 @@ async function fillRegistration(page: Page, phone = "+1 (202) 555-0123") {
   await page.getByLabel("Password", { exact: true }).fill(testPassword);
 }
 
-async function mockSignup(page: Page) {
-  await page.route("**/api/auth/sign-up/email", (route) => route.fulfill({
-    contentType: "application/json", body: JSON.stringify({ token: null, user: { ...memberSession().user, emailVerified: false } }),
-  }));
+// Registration is held in Upstash until verified: /api/register handles "start", "resend" and "verify".
+async function mockSignup(page: Page, verify: (route: Route) => Promise<void> = (route) => route.fulfill({
+  status: 400, contentType: "application/json", body: '{"code":"INVALID_OTP","message":"Invalid code."}',
+})) {
+  await page.route("**/api/register", (route) => route.request().postDataJSON().action === "verify"
+    ? verify(route)
+    : route.fulfill({ contentType: "application/json", body: '{"success":true}' }));
 }
 
 test.beforeEach(async ({ page }) => {
@@ -134,18 +137,15 @@ test("email verification creates a member session and returns to the hotel page"
     explicitCodeRequests += 1;
     return route.fulfill({ contentType: "application/json", body: '{"success":true}' });
   });
-  await page.route("**/api/auth/sign-up/email", async (route) => {
-    expect(route.request().postDataJSON()).toEqual({ name: "Morgan Taylor", email: "member@example.test", phone: "+12025550123", password: testPassword });
-    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ token: null, user: { ...memberSession().user, emailVerified: false } }) });
-  });
-  await page.route("**/api/auth/email-otp/verify-email", async (route) => {
-    expect(route.request().postDataJSON()).toEqual({ email: "member@example.test", otp: "123456" });
-    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ status: true, token: null, user: memberSession().user }) });
-  });
-  await page.route("**/api/auth/sign-in/email", async (route) => {
-    expect(route.request().postDataJSON()).toEqual({ email: "member@example.test", password: testPassword });
-    signedIn = true;
-    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ token: "test-token", user: memberSession().user }) });
+  await page.route("**/api/register", async (route) => {
+    const body = route.request().postDataJSON();
+    if (body.action === "start") {
+      expect(body).toEqual({ action: "start", name: "Morgan Taylor", email: "member@example.test", phone: "+12025550123", password: testPassword });
+    } else {
+      expect(body).toEqual({ action: "verify", email: "member@example.test", otp: "123456", password: testPassword });
+      signedIn = true;
+    }
+    await route.fulfill({ contentType: "application/json", body: '{"success":true}' });
   });
   await page.goto(`/register?next=${encodeURIComponent(`${hotelPath}?from=member-test`)}`);
   await expect(page.getByRole("button", { name: "Create account", exact: true })).toBeEnabled();
@@ -174,7 +174,6 @@ test("email verification creates a member session and returns to the hotel page"
 test("an invalid code keeps the visitor on registration with a retry message", async ({ page }) => {
   await guestSession(page);
   await mockSignup(page);
-  await page.route("**/api/auth/email-otp/verify-email", (route) => route.fulfill({ status: 400, contentType: "application/json", body: '{"code":"INVALID_OTP","message":"Invalid OTP"}' }));
   await page.goto("/register");
   await fillRegistration(page, "");
   await page.getByRole("button", { name: "Create account", exact: true }).click();
@@ -185,14 +184,10 @@ test("an invalid code keeps the visitor on registration with a retry message", a
   await expect(page.getByLabel("Six-digit code", { exact: true })).toBeEnabled();
 });
 
-for (const failure of ["password sign-in rejected", "verified session unavailable"]) {
+for (const failure of ["verified session unavailable"]) {
   test(`consumed email verification returns to sign-in when ${failure}`, async ({ page }) => {
     await guestSession(page);
-    await mockSignup(page);
-    await page.route("**/api/auth/email-otp/verify-email", (route) => route.fulfill({ contentType: "application/json", body: JSON.stringify({ status: true, token: null, user: memberSession().user }) }));
-    await page.route("**/api/auth/sign-in/email", (route) => route.fulfill(failure === "password sign-in rejected"
-      ? { status: 401, contentType: "application/json", body: '{"code":"INVALID_EMAIL_OR_PASSWORD","message":"Sign in unavailable"}' }
-      : { contentType: "application/json", body: JSON.stringify({ token: "test-token", user: memberSession().user }) }));
+    await mockSignup(page, (route) => route.fulfill({ contentType: "application/json", body: '{"success":true}' }));
     await page.goto(`/register?next=${encodeURIComponent(`${hotelPath}?from=member-test`)}&action=rating`);
     await fillRegistration(page, "");
     await page.getByRole("button", { name: "Create account", exact: true }).click();
@@ -215,10 +210,10 @@ for (const failure of ["password sign-in rejected", "verified session unavailabl
 test("registration requires name, email, and password while an empty phone remains optional", async ({ page }) => {
   await guestSession(page);
   let registrations = 0;
-  await page.route("**/api/auth/sign-up/email", async (route) => {
+  await page.route("**/api/register", async (route) => {
     registrations += 1;
-    expect(route.request().postDataJSON()).toEqual({ name: "Morgan Taylor", email: "member@example.test", password: testPassword });
-    await route.fulfill({ contentType: "application/json", body: JSON.stringify({ token: null, user: { ...memberSession().user, emailVerified: false } }) });
+    expect(route.request().postDataJSON()).toEqual({ action: "start", name: "Morgan Taylor", email: "member@example.test", password: testPassword });
+    await route.fulfill({ contentType: "application/json", body: '{"success":true}' });
   });
   await page.goto("/register");
   await expect(page.getByLabel("Full name", { exact: true })).toHaveJSProperty("required", true);

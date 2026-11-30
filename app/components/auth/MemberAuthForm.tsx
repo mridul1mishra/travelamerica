@@ -36,6 +36,20 @@ function PasswordField({ id, label = "Password", value, onChange, disabled, newP
   </>;
 }
 
+/** Calls /api/register (registration held in Upstash until verified); same error shape as the auth client. */
+async function registerRequest(body: Record<string, string>): Promise<{ error: { code?: string; status: number } | null }> {
+  try {
+    const response = await fetch("/api/register", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store",
+    });
+    if (response.ok) return { error: null };
+    const data = await response.json().catch(() => ({})) as { code?: string };
+    return { error: { code: data.code, status: response.status } };
+  } catch {
+    return { error: { status: 0 } };
+  }
+}
+
 export default function MemberAuthForm({ returnTo, mode, action, verified = false, initialEmail = "" }: {
   returnTo: string;
   mode: Mode;
@@ -64,6 +78,8 @@ export default function MemberAuthForm({ returnTo, mode, action, verified = fals
   const lastCode = useRef<{ email: string; purpose: CodePurpose; deadline: number } | null>(null);
   const otpInput = useRef<HTMLInputElement>(null);
   const emailInput = useRef<HTMLInputElement>(null);
+  // True while a new registration waits in Upstash for its email code (see /api/register).
+  const registering = useRef(false);
   const target = safeMemberReturnTo(returnTo);
   const verifying = stage === "verify-email" || stage === "verify-signin" || stage === "reset-confirm";
 
@@ -123,7 +139,9 @@ export default function MemberAuthForm({ returnTo, mode, action, verified = fals
     try {
       const response = purpose === "forget-password"
         ? await authClient.emailOtp.requestPasswordReset({ email: address })
-        : await authClient.emailOtp.sendVerificationOtp({ email: address, type: purpose });
+        : purpose === "email-verification" && registering.current
+          ? await registerRequest({ action: "resend", email: address })
+          : await authClient.emailOtp.sendVerificationOtp({ email: address, type: purpose });
       if (response.error) {
         if (purpose === "sign-in" && response.error.code === "REGISTRATION_REQUIRED") {
           showSendError("You need to register before signing in. Use Create account below.");
@@ -171,8 +189,9 @@ export default function MemberAuthForm({ returnTo, mode, action, verified = fals
     }
     setBusy(true);
     try {
-      const response = await authClient.signUp.email({ name: fullName, email: address, password, ...(phoneNumber ? { phone: phoneNumber } : {}) });
+      const response = await registerRequest({ action: "start", name: fullName, email: address, password, ...(phoneNumber ? { phone: phoneNumber } : {}) });
       if (response.error) throw new Error("Registration unavailable");
+      registering.current = true;
       rememberCode(address, "email-verification");
       setStage("verify-email");
       setNotice("Check your inbox and spam folder for a verification code to finish signing up.");
@@ -192,6 +211,7 @@ export default function MemberAuthForm({ returnTo, mode, action, verified = fals
     try {
       const response = await authClient.signIn.email({ email: address, password });
       if (response.error?.code === "EMAIL_NOT_VERIFIED") {
+        registering.current = false;
         const verification = await authClient.emailOtp.sendVerificationOtp({ email: address, type: "email-verification" });
         if (verification.error) throw new Error("Verification unavailable");
         rememberCode(address, "email-verification");
@@ -230,7 +250,14 @@ export default function MemberAuthForm({ returnTo, mode, action, verified = fals
         setBusy(false);
         return;
       }
-      if (stage === "verify-email") {
+      if (stage === "verify-email" && registering.current) {
+        // New registration: the code is checked in Upstash, then the member is created in Neon and signed in.
+        const response = await registerRequest({ action: "verify", email: sentTo, otp, password });
+        if (response.error) throw new Error("Verification unavailable");
+        registering.current = false;
+        // The account now exists and is verified; if signing in below fails, send them to sign-in.
+        emailVerified = true;
+      } else if (stage === "verify-email") {
         const verification = await authClient.emailOtp.verifyEmail({ email: sentTo, otp });
         if (verification.error) throw new Error("Verification unavailable");
         emailVerified = true;

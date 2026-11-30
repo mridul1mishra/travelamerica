@@ -28,7 +28,8 @@ function upstashConfig() {
 }
 export const fallbackAvailable = () => upstashConfig() !== null;
 
-async function upstash(commands: (string | number)[][]): Promise<unknown[]> {
+/** Runs Upstash commands in one request (also used by pending-registration.ts). */
+export async function upstash(commands: (string | number)[][]): Promise<unknown[]> {
   const config = upstashConfig();
   if (!config) throw new Error("UPSTASH_NOT_CONFIGURED");
   const response = await fetch(`${config.url}/pipeline`, {

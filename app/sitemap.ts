@@ -84,6 +84,7 @@ const ROUTES: Entry[] = [
   { path: "/destination/orlando/best-time-to-visit",                   priority: 0.9, changeFrequency: "weekly" },
   { path: "/destination/orlando/flight",                       priority: 0.9, changeFrequency: "weekly" },
   { path: "/destination/orlando/hotel",                        priority: 0.9, changeFrequency: "weekly" },
+  { path: "/destination/orlando/tours-and-tickets",           priority: 0.9, changeFrequency: "weekly" },
   { path: "/destination/orlando/food",                                priority: 0.9, changeFrequency: "weekly" },
   { path: "/destination/orlando/free-things-to-do",                    priority: 0.9, changeFrequency: "weekly" },
   { path: "/destination/orlando/getting-to-orlando",                   priority: 0.9, changeFrequency: "weekly" },

@@ -95,7 +95,7 @@ function configuredOrigin(baseURL: string, environment: MemberAuthConfig["enviro
   }
 }
 
-function memberName(value: unknown): string {
+export function memberName(value: unknown): string {
   if (typeof value !== "string" || /[\u0000-\u001f\u007f]/.test(value)) {
     throw new APIError("BAD_REQUEST", { code: "INVALID_MEMBER_NAME", message: "Enter your full name." });
   }
@@ -106,7 +106,7 @@ function memberName(value: unknown): string {
   return name;
 }
 
-function memberPhone(value: unknown): string | null {
+export function memberPhone(value: unknown): string | null {
   if (value === undefined || value === null || value === "") return null;
   if (typeof value !== "string" || value.length > 40 || /[\u0000-\u001f\u007f]/.test(value)) {
     throw new APIError("BAD_REQUEST", { code: "INVALID_MEMBER_PHONE", message: "Enter a phone number with its country code, or leave it blank." });
@@ -296,10 +296,12 @@ export function createMemberAuth(
             const ip = requestIp(headers);
             return { data: {
               ...user, name: memberName(user.name), phone: memberPhone(user.phone),
-              registrationIp: ip,
-              guideEmailsConsentAt: new Date(),
-              guideEmailsSource: guideSourceFromReferer(headers),
-              guideEmailsConsentIp: ip,
+              // A member created after Upstash registration (createVerifiedMember) has no request
+              // here, so it brings the values recorded when they clicked "Create account".
+              registrationIp: ip ?? user.registrationIp ?? null,
+              guideEmailsConsentAt: user.guideEmailsConsentAt ?? new Date(),
+              guideEmailsSource: headers ? guideSourceFromReferer(headers) : user.guideEmailsSource ?? "register",
+              guideEmailsConsentIp: ip ?? user.guideEmailsConsentIp ?? null,
               dripStep: 1,
               lastDripSentAt: null,
               unsubscribedAt: null,
@@ -469,6 +471,56 @@ export async function getMemberSession(headers: Headers): Promise<MemberSession 
   // Signed in with an email code while Neon was down (see auth-fallback.ts).
   const fallback = await readFallbackSession(cookie);
   return fallback ? { user: { id: fallback.id, email: fallback.email, emailVerified: true, name: "" } } : null;
+}
+
+/** Neon lookup used before holding a registration in Upstash: true, false, or null if Neon failed. */
+export async function memberExists(email: string): Promise<boolean | null> {
+  try {
+    return Boolean(await (await getAuth().$context).internalAdapter.findUserByEmail(email.trim().toLowerCase()));
+  } catch {
+    return null;
+  }
+}
+
+export type VerifiedRegistration = {
+  name: string;
+  email: string;
+  phone: string | null;
+  passwordHash: string;
+  registrationIp: string | null;
+  guideEmailsSource: string;
+  consentAt: number;
+};
+
+/**
+ * Writes a member to Neon once their email code is verified (registration was held in Upstash
+ * until then, see pending-registration.ts), signs them in and returns the session cookies.
+ * Marking the email verified sends the welcome guide, as before.
+ */
+export async function createVerifiedMember(member: VerifiedRegistration, password: string, headers: Headers,
+  auth: ReturnType<typeof createMemberAuth> = getAuth()): Promise<{ status: "created"; cookies: string[] } | { status: "exists" }> {
+  const { internalAdapter } = await auth.$context;
+  if (await internalAdapter.findUserByEmail(member.email)) return { status: "exists" };
+  const user = await internalAdapter.createUser({
+    name: member.name,
+    email: member.email,
+    emailVerified: false,
+    phone: member.phone,
+    registrationIp: member.registrationIp,
+    guideEmailsSource: member.guideEmailsSource,
+    guideEmailsConsentAt: new Date(member.consentAt),
+    guideEmailsConsentIp: member.registrationIp,
+  }, { method: "email-password" });
+  try {
+    await internalAdapter.linkAccount({ userId: user.id, providerId: "credential", accountId: user.id, password: member.passwordHash });
+  } catch (error) {
+    await internalAdapter.deleteUser(user.id).catch(() => {});
+    throw error;
+  }
+  await internalAdapter.updateUser(user.id, { emailVerified: true });
+  const response = await auth.api.signInEmail({ body: { email: member.email, password }, headers, asResponse: true });
+  if (!response.ok) throw new Error("SIGN_IN_AFTER_REGISTRATION_FAILED");
+  return { status: "created", cookies: response.headers.getSetCookie() };
 }
 
 /** Emails a sign-in code through the normal mail provider (used by the Upstash fallback). */

@@ -86,6 +86,10 @@ async function fallback(path: string, request: Request): Promise<Response | null
 
 async function handle(request: Request): Promise<Response> {
   const path = authPath(request);
+  // Registration goes through /api/register, which keeps it in Upstash until the email is verified.
+  if (path === "/sign-up/email") {
+    return noStore(Response.json({ code: "USE_REGISTER", message: "Please register from the registration page." }, { status: 404 }));
+  }
   // The fallback may need the request body after better-auth has read it.
   const backup = FALLBACK_POSTS.has(path) || path === "/sign-out" ? request.clone() : request;
   const hasFallbackCookie = request.headers.get("cookie")?.includes(`${FALLBACK_COOKIE}=`) ?? false;
