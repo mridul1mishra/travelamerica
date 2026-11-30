@@ -74,9 +74,9 @@ export default function SoloTripNarrative() {
         </ul>
         <p>
           The two biggest cost levers in Vegas are the room (with its resort fee)
-          and your gambling limit. Set both before you arrive &mdash; the resort
-          fee of $35-50/night is mandatory and often not shown in the headline
-          room rate, so always check the all-in price.
+          and your gambling limit. Set both before you arrive &mdash; the nightly
+          resort fee is mandatory and varies by resort, so compare the total price,
+          including tax and parking.
         </p>
       </section>
 
@@ -89,7 +89,7 @@ export default function SoloTripNarrative() {
         <ol>
           <li><strong>Base yourself mid-Strip if you can.</strong> Properties like the Cosmopolitan, Aria, and the LINQ put you within walking distance of the most casinos, shows, and restaurants &mdash; you can change plans on a whim with no transport.</li>
           <li><strong>Match the area to your priorities.</strong> Mid-Strip for convenience, South Strip (Excalibur, Luxor) for budget value, Fremont Street downtown for a cheaper and more local scene, the Arts District for a quieter off-Strip night.</li>
-          <li><strong>Always check the all-in price.</strong> The nightly resort fee can add $35-50 a night and is rarely in the headline rate &mdash; the single biggest budgeting trap for first-time visitors.</li>
+          <li><strong>Always check the all-in price.</strong> The nightly resort fee is mandatory and varies by resort. Since May 2025, hotels and booking sites must include it in the total price they show, so compare totals (plus tax and parking), not room rates &mdash; it is the single biggest budgeting trap for first-time visitors.</li>
         </ol>
         <p>
           If budget is tight, Vegas does have a few hostels (such as the Lucky
@@ -173,7 +173,7 @@ export default function SoloTripNarrative() {
       <section id="solo-mistakes-to-avoid" className={styles.section}>
         <h2>Five Common Solo Travel Mistakes to Avoid in Las Vegas</h2>
         <ol>
-          <li><strong>Ignoring the resort fee.</strong> The headline room rate is rarely the real price &mdash; always check the all-in cost including the $35-50/night resort fee before you book.</li>
+          <li><strong>Ignoring the resort fee.</strong> The room rate is not the real price &mdash; always compare the total, including the nightly resort fee, tax and parking, before you book.</li>
           <li><strong>Having no gambling limit.</strong> Decide your loss limit before you arrive, use cash, and walk away when you hit it. Free drinks and fast tables make overspending the most common solo regret here.</li>
           <li><strong>Underestimating Strip distances.</strong> What looks like two casinos away can be a 30-minute walk in heat or heels. Use the Deuce, Monorail, or rideshare and plan two or three anchors per day, not ten.</li>
           <li><strong>Drinking carelessly.</strong> Watch your drink, never leave it unattended, and pace the free pours. Drink awareness is the single biggest safety factor for solo visitors.</li>

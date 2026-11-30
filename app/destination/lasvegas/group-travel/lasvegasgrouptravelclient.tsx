@@ -252,7 +252,7 @@ return (
         <section className={`${styles.splitSection} ${styles.imageLeft}`}>
         <div className={styles.textWrapper}>
           <h2 className={styles.heading}>Cost Management for Groups</h2>
-          <p className={styles.subheading}><strong>Watch the resort fees.</strong> Resort fees ($35–$50/night per room) are the hidden cost that catches groups off-guard. Always calculate the full nightly rate including fees before comparing hotels — the cheaper headline rate often isn&apos;t cheaper once fees are added.</p>
+          <p className={styles.subheading}><strong>Watch the resort fees.</strong> Resort fees are charged per room, per night, and vary by resort, so they add up fast for groups. Compare the total for every room, including tax and parking — the cheaper room rate often isn&apos;t cheaper once fees are added.</p>
           <p className={styles.subheading}><strong>Negotiate the block.</strong> Pre-negotiate with the hotel: groups of 10+ rooms sometimes get fees waived entirely, and group rates run 15–25% below rack with the occasional complimentary upgrade. For 12+, a Summerlin or Henderson villa ($500–$1,500/night for the whole house) can beat multiple hotel rooms outright.</p>
           <p className={styles.subheading}><strong>Split from day one.</strong> Use Splitwise or Venmo from the start — ambiguity about who owes what is the most common group-trip friction. Load shared costs like the van, cabana, or table onto one card and reconcile in the app as you go.</p>
         </div>

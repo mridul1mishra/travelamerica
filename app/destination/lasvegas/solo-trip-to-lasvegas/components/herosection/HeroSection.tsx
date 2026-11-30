@@ -14,7 +14,7 @@ export default function HeroSection() {
                         <a href="/destination/lasvegas/best-areas-to-stay" className={`${styles.btn} ${styles.secondary}`}>Where to Stay</a>
                     </div>
 
-                    <p className={styles.updated}>Updated for 2025</p>
+                    <p className={styles.updated}>Updated November 2026</p>
                 </div>
 
 

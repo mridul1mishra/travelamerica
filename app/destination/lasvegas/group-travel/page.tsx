@@ -22,7 +22,7 @@ const schema5 = {
     {
       "@type": "HowToStep",
       "name": "Use the Monorail for Strip hops",
-      "text": "The Las Vegas Monorail runs behind the east-side resorts for about $5 a ride or $15 a day — faster than walking the full Strip and cheaper than ride-share surge."
+      "text": "The Las Vegas Monorail runs behind the east-side resorts for $6.25 a ride or $15.50 a day at stations (less online) — faster than walking the full Strip and cheaper than ride-share surge."
     },
     {
       "@type": "HowToStep",
@@ -78,7 +78,7 @@ const schema3 = {
       "name": "What's the best way for a group to get around Las Vegas?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The Strip is walkable for most groups, but distances are longer than they look. For Strip-to-Strip hops the Las Vegas Monorail is cheapest ($5/ride or about $15 a day pass). For off-Strip trips like Hoover Dam or Red Rock, rent a 7- or 12-seat van ($80–$150/day) and designate one driver, or book a charter van with driver from around $400/day. Party buses and limos are the move for a bachelor/bachelorette night."
+        "text": "The Strip is walkable for most groups, but distances are longer than they look. For Strip-to-Strip hops the Las Vegas Monorail is quick ($6.25 a ride or $15.50 for a 1-day pass at stations, less online). For off-Strip trips like Hoover Dam or Red Rock, rent a 7- or 12-seat van ($80–$150/day) and designate one driver, or book a charter van with driver from around $400/day. Party buses and limos are the move for a bachelor/bachelorette night."
       }
     },
     {
@@ -86,7 +86,7 @@ const schema3 = {
       "name": "Where should a large group stay in Las Vegas?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Mid-Strip properties (Cosmopolitan, Aria, Vdara) have the best group suite inventory — call the hotel directly for blocks of 5+ rooms to get group rates 15–25% below rack. For 12+, a villa rental in Summerlin or Henderson ($500–$1,500/night for the whole house) often beats multiple hotel rooms. Always factor in resort fees ($35–$50/night per room) before comparing."
+        "text": "Mid-Strip properties (Cosmopolitan, Aria, Vdara) have the best group suite inventory — call the hotel directly for blocks of 5+ rooms to get group rates 15–25% below rack. For 12+, a villa rental in Summerlin or Henderson ($500–$1,500/night for the whole house) often beats multiple hotel rooms. Always factor in resort fees, charged per room per night, before comparing."
       }
     },
     {
@@ -129,7 +129,7 @@ const schema2 = {
   }
 },
 "datePublished": "2025-11-29",
-"dateModified": "2026-06-03",
+"dateModified": "2026-11-30",
 "about": [
   { "@type": "Thing", "name": "Group Travel" },
   { "@type": "Place", "name": "Las Vegas" }

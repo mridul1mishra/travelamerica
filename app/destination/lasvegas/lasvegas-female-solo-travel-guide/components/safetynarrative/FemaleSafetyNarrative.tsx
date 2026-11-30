@@ -85,7 +85,7 @@ export default function FemaleSafetyNarrative() {
         <h3>Resorts vs budget motels vs rentals</h3>
         <ul>
           <li><strong>Strip resorts</strong> are the simplest path: private bathroom, 24-hour security, elevator access tied to your key, busy lobbies. Highest value for lowest mental overhead.</li>
-          <li><strong>Off-Strip budget motels</strong> save money but lose the security density. Skip them for a first solo Vegas trip, especially anything near the Stratosphere&apos;s north or the Boulevard&apos;s far ends.</li>
+          <li><strong>Off-Strip budget motels</strong> save money but lose the security density. Skip them for a first solo Vegas trip, especially anything north of The STRAT or at the Boulevard&apos;s far ends.</li>
           <li><strong>Apartment rentals</strong> work but lose the 24-hour staff advantage. Prefer secured high-rise buildings over scattered units, and self-check-in means nobody knows you arrived.</li>
         </ul>
         <h3>Once you&apos;re in the room</h3>
