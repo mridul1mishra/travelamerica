@@ -17,7 +17,7 @@
         "slug": "/destination/nyc/subway-safety-guide"
       }
     ],
-    "updated_on": "2026-07-03"
+    "updated_on": "2026-11-30"
   },
   "why_trust_this_guide": {
     "author_expertise": "Built from official MTA safety guidance, NYPD transit data, MTA rider survey results, and practical solo-traveler route planning.",
@@ -59,12 +59,12 @@
     }
   ],
   "subway_basics": {
-    "how_the_system_works": "The NYC subway runs 24/7, carries over 3.5 million riders daily, and connects Manhattan, Brooklyn, Queens, and the Bronx across 472 stations. For visitors, the safety basics are simple: know your direction before you swipe, wait where other riders are present, avoid empty cars, and move early if a platform or car feels wrong.",
+    "how_the_system_works": "The NYC subway runs 24/7, carries over 3.5 million riders daily, and connects Manhattan, Brooklyn, Queens, and the Bronx across 472 stations. For visitors, the safety basics are simple: know your direction before you tap in, wait where other riders are present, avoid empty cars, and move early if a platform or car feels wrong.",
     "peak_vs_off_peak": {
       "peak": "7-10 AM and 4-7 PM are crowded, loud, and fast-moving. Crowds can feel intense, but foot traffic usually makes stations and cars feel safer for tourists.",
       "off_peak": "Late night and early morning service is quieter, with longer waits and fewer riders. Use busier entrances, wait near station staff or Help Points, and ride in the conductor car when possible."
     },
-    "fare_basics": "Tap with OMNY or use a MetroCard. One fare covers one subway ride, and free transfers are available within the allowed transfer window. Have your payment ready before the turnstile so you are not distracted at the entrance.",
+    "fare_basics": "Tap a contactless bank card, phone, watch or OMNY Card at the turnstile. A ride costs $3, and if you tap the same card or phone every time, you never pay more than $35 in 7 days. You get one free transfer to a bus (or from a bus) within two hours. MetroCards can no longer be bought or refilled. Have your card or phone ready before the turnstile so you are not distracted at the entrance.",
     "station_layouts": "Many stations have multiple entrances, mezzanines, and exits that lead to different blocks. If you are unsure, choose the brighter exit with more foot traffic and verify your direction before leaving the paid area.",
     "train_types": "Local trains stop at every station. Express trains skip stops and can move you far past your destination quickly. Check the letter/number, direction, and local-vs-express status before boarding."
   },
@@ -369,7 +369,7 @@
       "Expect heavy crowds and limited personal space",
       "Move to the center of the car instead of hovering near doors",
       "Remove backpacks and hold them low",
-      "Prepare your MetroCard/OMNY before entering",
+      "Have your card or phone ready before you reach the turnstile",
       "Step aside quickly when the train arrives"
     ],
     "unspoken_norms": [
@@ -558,7 +558,7 @@
       "title": "Common Subway Scams and Theft Risks",
       "body": "Most tourist problems are practical: pickpocketing in crowds, distraction near turnstiles, aggressive solicitation, fake swipe offers, or pressure for money. Decline, keep moving, protect your bag, and do not argue. If behavior turns threatening, move toward riders, staff, police, or a Help Point and call 911.",
       "bullets": [
-        "Avoid buying swipes or MetroCards from strangers near station entrances.",
+        "Never buy a ride or a \"swipe\" from strangers near station entrances; tap your own card or phone.",
         "Keep phones and wallets secure around doors, stairs, and crowded platforms.",
         "Do not stop to negotiate with aggressive solicitors."
       ]

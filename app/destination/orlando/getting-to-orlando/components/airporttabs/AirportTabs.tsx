@@ -19,7 +19,7 @@ const airports = [
         badge: 'Most Popular',
         badgeColor: 'green',
         description:
-          'The majority of Orlando visitors rent a car. All major rental companies operate from Terminal B and the Terminal C Rental Car Center. A car gives you flexibility for grocery stops, dining, and day trips beyond the resort areas.',
+          'The majority of Orlando visitors rent a car. The major companies pick up at the airport itself: in the Terminal A and B garage (Level R1 or R2, depending on the company) or in Parking Garage C for Terminal C. Before you drive off, ask how your company bills tolls. A car gives you flexibility for grocery stops, dining, and day trips beyond the resort areas.',
       },
       {
         icon: '📱',
@@ -30,7 +30,7 @@ const airports = [
         badge: '',
         badgeColor: '',
         description:
-          'Follow signs to Ride App Pickup on Level 1 of Terminal B or Terminal C. Cost varies significantly by destination and time of day. Check both apps before confirming — pricing can differ.',
+          'Ride app pick-up is on the Arrivals Curb: Level 2 at Terminals A and B, Level 6 at Terminal C. Cost varies significantly by destination and time of day. Check both apps before confirming — pricing can differ.',
       },
       {
         icon: '🚌',
@@ -59,11 +59,11 @@ const airports = [
         name: 'Lynx Bus (Public Transit)',
         cost: '$2 / person',
         time: '90–120+ min',
-        bestFor: 'Downtown Orlando, not resorts',
+        bestFor: 'Budget trips with light bags',
         badge: '',
         badgeColor: '',
         description:
-          'Lynx operates public bus service from MCO into downtown Orlando. It is not practical for reaching the theme park corridor directly. Consider only if your destination is downtown or the surrounding area.',
+          'LYNX buses leave from the A side of the terminal, Level 1 (spaces A38–A41), for Downtown Orlando, the Orange County Convention Center, SeaWorld and the Sand Lake Road SunRail station. It is the cheapest option, but slow with luggage and not direct to most hotels or to Disney and Universal.',
       },
     ],
   },
@@ -147,7 +147,7 @@ const airports = [
         badge: 'Most Popular',
         badgeColor: 'green',
         description:
-          'After arriving on Brightline at MCO Terminal C, head to the Terminal C Rental Car Center or the rental car shuttle to Terminal B facilities. This is the most flexible option for theme park visitors.',
+          'After arriving on Brightline, walk from the train station to Parking Garage C, where the major rental companies pick up (Level C1 or C2, depending on the company). This is the most flexible option for theme park visitors.',
       },
       {
         icon: '📱',
@@ -158,7 +158,7 @@ const airports = [
         badge: '',
         badgeColor: '',
         description:
-          'After arriving on Brightline, take the MCO connector to the main terminal and follow Ride App Pickup signs to the rideshare zones. Same cost and timing as a regular MCO arrival.',
+          'After arriving on Brightline, walk to Terminal C and follow signs for ride app pick-up on the Arrivals Curb, Level 6. Same cost and timing as a regular MCO arrival.',
       },
       {
         icon: '🚌',
