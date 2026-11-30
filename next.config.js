@@ -76,6 +76,11 @@ const csp = `
 // duplicating across both files causes confusion.
 const nextConfig = {
   reactStrictMode: true,
+  // The planning guide pages read content/planning-guide/guide.txt at request time.
+  outputFileTracingIncludes: {
+    "/email/guide/[token]": ["./content/planning-guide/guide.txt"],
+    "/profile/guide": ["./content/planning-guide/guide.txt"],
+  },
   async headers() {
     return [
       {

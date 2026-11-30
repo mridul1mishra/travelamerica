@@ -46,3 +46,13 @@
   cursor: pointer;
 }
 .confirmation p.deleteError { color: #8a1820; }
+
+.secondaryLink {
+  margin: 14px 0 0;
+  font-size: 0.9rem;
+}
+
+.secondaryLink a {
+  color: #8b3f31;
+  font-weight: 650;
+}

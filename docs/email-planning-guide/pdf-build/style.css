@@ -1,0 +1,84 @@
+@page { size: Letter; margin: 0.8in 0.75in 0.85in 0.75in; }
+@font-face { font-family: "Inter"; src: url(fonts/Inter-Regular.ttf); font-weight: 400; }
+@font-face { font-family: "Inter"; src: url(fonts/Inter-Italic.ttf); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Inter"; src: url(fonts/Inter-Medium.ttf); font-weight: 500; }
+@font-face { font-family: "Inter"; src: url(fonts/Inter-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url(fonts/Inter-Bold.ttf); font-weight: 700; }
+@font-face { font-family: "TA Display"; src: url(fonts/InterDisplay-SemiBold.ttf); font-weight: 600; }
+@font-face { font-family: "TA Display"; src: url(fonts/InterDisplay-Bold.ttf); font-weight: 700; }
+:root { --navy:#1B2A5E; --red:#C8102E; --ink:#1d2433; --muted:#5b6478; --line:#dde2ec; --tint:#f3f5fa; }
+* { box-sizing: border-box; }
+html { font-family: "Inter", "DejaVu Sans", sans-serif; font-size: 10.5pt; color: var(--ink); line-height: 1.5; }
+body { margin: 0; }
+a { color: var(--navy); text-decoration: underline; text-decoration-color: #9aa6c8; text-underline-offset: 2px; }
+p { margin: 0 0 8pt; }
+ul, ol { margin: 0 0 9pt; padding-left: 16pt; }
+li { margin-bottom: 3pt; }
+strong { font-weight: 600; }
+
+/* cover */
+.cover { height: 9.3in; display: flex; flex-direction: column; page-break-after: always; }
+.brand { font-family: "TA Display","Inter"; font-weight: 700; font-size: 13pt; color: var(--navy); letter-spacing: .02em; border-left: 4pt solid var(--red); padding-left: 8pt; }
+.cover h1 { font-family: "TA Display","Inter"; font-weight: 700; font-size: 38pt; line-height: 1.08; color: var(--navy); margin: 2.2in 0 14pt; letter-spacing: -.01em; }
+.cities { font-size: 13pt; color: var(--muted); }
+.cover-rule { width: 64pt; height: 3pt; background: var(--red); margin: 22pt 0 18pt; }
+.cover-lede { font-size: 12pt; max-width: 4.6in; }
+.cover-foot { margin-top: auto; border-top: 1px solid var(--line); padding-top: 12pt; font-size: 10pt; color: var(--muted); }
+.cover-foot .version { font-weight: 600; color: var(--ink); margin-bottom: 4pt; }
+.cover-foot .share { margin: 0; }
+
+/* contents */
+.toc { page-break-after: always; }
+.toc-title { font-family: "TA Display","Inter"; font-size: 22pt; color: var(--navy); margin: 0 0 18pt; }
+.toc ul { list-style: none; padding: 0; }
+.toc li { border-bottom: 1px solid var(--line); padding: 8pt 0; margin: 0; }
+.toc-part a { font-weight: 600; font-size: 12pt; text-decoration: none; color: var(--navy); }
+.toc-city { padding-left: 16pt !important; }
+.toc-city a { text-decoration: none; color: var(--ink); font-size: 11pt; }
+
+/* headings */
+h2 { font-family: "TA Display","Inter"; color: var(--navy); margin: 0 0 12pt; line-height: 1.15; }
+h2.part { font-size: 22pt; break-before: page; padding-bottom: 6pt; border-bottom: 3pt solid var(--red); }
+h2.part2 { margin-bottom: 18pt; }
+h2.city { font-size: 24pt; break-before: page; }
+h2.part2 + h2.city { break-before: avoid; }
+h3 { font-size: 13pt; color: var(--navy); margin: 18pt 0 7pt; break-after: avoid; }
+h3 + * { break-before: avoid; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; margin: 0 0 12pt; font-size: 9.5pt; break-inside: auto; }
+th { text-align: left; background: var(--navy); color: #fff; font-weight: 600; padding: 5pt 7pt; }
+td { padding: 5pt 7pt; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr { break-inside: avoid; }
+tbody tr:nth-child(even) td { background: var(--tint); }
+table.kv td:first-child { width: 1.45in; color: var(--navy); }
+table.kv tbody tr td { background: none; }
+table.kv { border-top: 2px solid var(--navy); }
+
+/* at-a-glance cards */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10pt; margin-bottom: 8pt; }
+.card { border: 1px solid var(--line); border-top: 3pt solid var(--navy); padding: 9pt 11pt 6pt; break-inside: avoid; }
+.card-city { font-weight: 700; color: var(--navy); font-size: 12pt; margin-bottom: 5pt; }
+.card dl { margin: 0; font-size: 9pt; }
+.card dt { color: var(--muted); font-size: 7.8pt; text-transform: uppercase; letter-spacing: .04em; margin-top: 4pt; }
+.card dd { margin: 0; }
+
+/* sign-up prompts */
+.cta { break-inside: avoid; margin: 16pt 0 0; background: var(--tint); border-left: 4pt solid var(--red); padding: 10pt 13pt; }
+.cta-title { font-weight: 700; color: var(--navy); font-size: 11.5pt; margin-bottom: 3pt; }
+.cta p { margin: 0 0 4pt; }
+.cta-link a { font-weight: 600; }
+.cta-big { margin-top: 18pt; padding: 14pt 16pt; }
+.cta-big .cta-link { font-size: 14pt; }
+
+blockquote { margin: 0 0 10pt; padding: 6pt 10pt; border-left: 3pt solid var(--line); color: var(--muted); }
+h3.glance { break-before: page; margin-top: 0; font-size: 16pt; margin-bottom: 12pt; }
+.cards { gap: 14pt; }
+.card { padding: 12pt 14pt 10pt; }
+.card dl { font-size: 10pt; }
+.card dt { font-size: 8pt; margin-top: 7pt; }
+.keep { break-inside: avoid; }
+.cover-foot .copy { margin: 4pt 0 0; }
+.legal { break-inside: avoid; margin-top: 28pt; padding-top: 10pt; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--muted); }
+.legal p { margin: 0 0 4pt; }
+.legal strong { color: var(--ink); }

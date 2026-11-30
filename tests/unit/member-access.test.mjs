@@ -6,7 +6,7 @@ const { MEMBER_RETURN_TO, safeMemberReturnTo, memberSignInUrl, memberRegisterUrl
   await loadTypescriptModule("../../app/lib/member-access.ts");
 
 test("member return links preserve hotels, a selected price endpoint, or the private profile", () => {
-  for (const value of [MEMBER_RETURN_TO, `${MEMBER_RETURN_TO}?from=female-solo&tier=Premium`, "/destination/la/hotel", "/destination/orlando/hotel?from=hub", "/destination/lasvegas/hotel", "/api/hotel-prices/42", "/profile"]) {
+  for (const value of [MEMBER_RETURN_TO, `${MEMBER_RETURN_TO}?from=female-solo&tier=Premium`, "/destination/la/hotel", "/destination/orlando/hotel?from=hub", "/destination/lasvegas/hotel", "/api/hotel-prices/42", "/profile", "/profile/guide"]) {
     assert.equal(safeMemberReturnTo(value), value);
   }
 });

@@ -19,7 +19,7 @@ export function safeMemberReturnTo(value: string | null | undefined): string {
     }
   }
 
-  if (value === "/profile" || /^\/api\/hotel-prices\/[1-9]\d*$/.test(value)) return value;
+  if (value === "/profile" || value === "/profile/guide" || /^\/api\/hotel-prices\/[1-9]\d*$/.test(value)) return value;
   if (/^\/destination\/(nyc|la|orlando|lasvegas)\/hotel(?:\/[1-9]\d*)?(?:\?.*)?$/.test(value)) {
     return value;
   }

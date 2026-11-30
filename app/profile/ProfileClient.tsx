@@ -66,7 +66,8 @@ export default function ProfileClient() {
         <dd>{phone || "Not provided"}</dd>
       </div>
     </dl>
-    <Link prefetch={false} href="/destination/nyc/hotel" className={sharedStyles.primaryButton}>Explore NYC hotels</Link>
+    <Link prefetch={false} href="/profile/guide" className={sharedStyles.primaryButton}>Open your planning guide</Link>
+    <p className={styles.secondaryLink}><Link prefetch={false} href="/destination/nyc/hotel">Explore NYC hotels</Link></p>
     <div className={styles.accountActions}>
       <button type="button" className={styles.deleteButton} onClick={() => {
         setError("");

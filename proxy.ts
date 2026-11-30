@@ -4,6 +4,14 @@ import { memberTag, recordVisit, visitContext, visitLogEnabled } from "@/app/lib
 // Logs every page view (see app/lib/visit-log.ts). Runs before Vercel's cache, so
 // cached pages are still counted. Logging happens after the response is sent and
 // never blocks or breaks the page.
+// Personal email links carry a signed token in the path (e.g. /email/guide/[token], see
+// app/lib/email-link-token.ts); log the route, not the token, so the visit log never holds a
+// working personal link.
+export function loggedPath(pathname: string): string {
+  if (!pathname.startsWith("/email/")) return pathname;
+  return pathname.split("/").map(part => /^[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}$/.test(part) ? "[token]" : part).join("/");
+}
+
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const h = request.headers;
   const prefetch = h.has("next-router-prefetch") || /prefetch/i.test(h.get("purpose") ?? "") || /prefetch/i.test(h.get("sec-purpose") ?? "");
@@ -12,7 +20,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     // signed-in members (analytics cookie set by MemberProvider).
     const c = visitContext(h);
     event.waitUntil(
-      recordVisit(c.ip, request.nextUrl.pathname, c.userAgent, c.location, c.referrer, memberTag(h.get("cookie")))
+      recordVisit(c.ip, loggedPath(request.nextUrl.pathname), c.userAgent, c.location, c.referrer, memberTag(h.get("cookie")))
         .catch(error => console.warn("Visit log failed", error instanceof Error ? error.message : error)),
     );
   }
