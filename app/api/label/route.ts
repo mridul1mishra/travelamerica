@@ -1,4 +1,4 @@
-import { LABEL_MAX_LENGTH, readSavedLabel, writeSavedLabel } from "@/app/lib/saved-label";
+import { LABEL_MAX_LENGTH, LABEL_PAGE_ENABLED, readSavedLabel, writeSavedLabel } from "@/app/lib/saved-label";
 
 // GET: the saved label. POST { text }: save it. No sign-in needed.
 export const runtime = "nodejs";
@@ -7,11 +7,15 @@ export const dynamic = "force-dynamic";
 const NO_STORE = { "Cache-Control": "no-store" };
 const reply = (body: unknown, status = 200) => Response.json(body, { status, headers: NO_STORE });
 
+const notFound = () => new Response("Not Found", { status: 404 }); // switch: app/lib/saved-label.ts
+
 export async function GET() {
+  if (!LABEL_PAGE_ENABLED) return notFound();
   return reply({ label: await readSavedLabel() });
 }
 
 export async function POST(request: Request) {
+  if (!LABEL_PAGE_ENABLED) return notFound();
   if (request.headers.get("origin") !== new URL(request.url).origin) return reply({ message: "Untrusted origin." }, 403);
   const body = await request.json().catch(() => null) as { text?: unknown } | null;
   const text = typeof body?.text === "string" ? body.text.trim() : "";

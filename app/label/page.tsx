@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Footer from "../components/Header/Footer/footer";
 import SimpleHeader from "../components/Header/SimpleHeader";
-import { readSavedLabel } from "../lib/saved-label";
+import { LABEL_PAGE_ENABLED, readSavedLabel } from "../lib/saved-label";
 import LabelBox from "./LabelBox";
 import styles from "./label.module.css";
 
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function LabelPage() {
+  if (!LABEL_PAGE_ENABLED) notFound(); // switch: app/lib/saved-label.ts
   const label = await readSavedLabel();
   return (
     <>
