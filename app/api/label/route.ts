@@ -15,8 +15,9 @@ export async function POST(request: Request) {
   if (request.headers.get("origin") !== new URL(request.url).origin) return reply({ message: "Untrusted origin." }, 403);
   const body = await request.json().catch(() => null) as { text?: unknown } | null;
   const text = typeof body?.text === "string" ? body.text.trim() : "";
-  if (!text || text.length > LABEL_MAX_LENGTH || /[\u0000-\u001f\u007f]/.test(text)) {
-    return reply({ message: `Enter 1 to ${LABEL_MAX_LENGTH} characters.` }, 400);
+  // Line breaks and tabs are allowed; other control characters are not.
+  if (!text || text.length > LABEL_MAX_LENGTH || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(text)) {
+    return reply({ message: `Enter 1 to ${LABEL_MAX_LENGTH.toLocaleString("en-US")} characters.` }, 400);
   }
   try {
     await writeSavedLabel(text);

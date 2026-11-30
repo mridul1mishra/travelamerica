@@ -3,7 +3,7 @@
 import { useId, useState, type FormEvent } from "react";
 import styles from "./label.module.css";
 
-const MAX_LENGTH = 200;
+const MAX_LENGTH = 750_000; // about 100,000+ words; matches LABEL_MAX_LENGTH on the server
 
 // Saves the label on the server (/api/label); everyone sees the saved label.
 export default function LabelBox({ initialLabel }: { initialLabel: string }) {
@@ -39,12 +39,15 @@ export default function LabelBox({ initialLabel }: { initialLabel: string }) {
       <form className={styles.form} onSubmit={save}>
         <label htmlFor={inputId} className={styles.fieldLabel}>Text</label>
         <div className={styles.row}>
-          <input id={inputId} className={styles.input} type="text" value={text} maxLength={MAX_LENGTH}
-            onChange={(e) => setText(e.target.value)} placeholder="Type something" disabled={status === "saving"} />
+          <textarea id={inputId} className={styles.input} value={text} maxLength={MAX_LENGTH} rows={10}
+            onChange={(e) => setText(e.target.value)} placeholder="Type or paste your text" disabled={status === "saving"} />
           <button type="submit" className={styles.button} disabled={!text.trim() || status === "saving"}>
             {status === "saving" ? "Saving…" : "Save"}
           </button>
         </div>
+        <p className={styles.count}>
+          {text.trim() ? text.trim().split(/\s+/).length.toLocaleString("en-US") : 0} words · {text.length.toLocaleString("en-US")} / {MAX_LENGTH.toLocaleString("en-US")} characters
+        </p>
         {error && <p role="alert" className={styles.error}>{error}</p>}
       </form>
       <p className={styles.saved} aria-live="polite">
