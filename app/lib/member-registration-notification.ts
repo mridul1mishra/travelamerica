@@ -4,7 +4,7 @@ type NewMember = { name: string; email: string };
 
 export async function notifyMemberRegistration(member: NewMember, fetcher: typeof fetch = fetch, env: NodeJS.ProcessEnv = process.env): Promise<void> {
   const apiKey = env.SMTP2GO_API_KEY?.trim();
-  const fromEmail = env.SMTP2GO_FROM_EMAIL?.trim() || "hello@travelsamericas.com";
+  const fromEmail = env.SMTP2GO_FROM_EMAIL?.trim() || "info@travelsamericas.com";
   const fromName = env.SMTP2GO_FROM_NAME?.trim() || "Travels Americas";
   try {
     if (!apiKey || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(fromEmail)
@@ -45,7 +45,7 @@ function describeError(error: unknown): string {
 export async function notifyRegistrationFailure(member: FailedRegistration, fetcher: typeof fetch = fetch,
   env: NodeJS.ProcessEnv = process.env): Promise<void> {
   const apiKey = env.SMTP2GO_API_KEY?.trim();
-  const fromEmail = env.SMTP2GO_FROM_EMAIL?.trim() || "hello@travelsamericas.com";
+  const fromEmail = env.SMTP2GO_FROM_EMAIL?.trim() || "info@travelsamericas.com";
   const fromName = env.SMTP2GO_FROM_NAME?.trim() || "Travels Americas";
   const when = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", dateStyle: "medium", timeStyle: "short" }).format(new Date());
   try {

@@ -86,3 +86,6 @@ next-env.d.ts
 
 # Local AdSense to-do tracker (kept out of git; use its Export button to back it up)
 /app/adsense-todo.html
+
+# rendered test previews of emails
+/content/emails/preview/

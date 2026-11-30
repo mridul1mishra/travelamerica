@@ -62,7 +62,7 @@ export function memberAuthConfigurationIssues(env: NodeJS.ProcessEnv = process.e
     catch { issues.push("DATABASE_URL_INVALID"); }
   }
   if (!env.SMTP2GO_API_KEY?.trim()) issues.push("SMTP2GO_API_KEY_MISSING");
-  const fromEmail = env.SMTP2GO_FROM_EMAIL?.trim() || "hello@travelsamericas.com";
+  const fromEmail = env.SMTP2GO_FROM_EMAIL?.trim() || "info@travelsamericas.com";
   const fromName = env.SMTP2GO_FROM_NAME?.trim() || "Travels Americas";
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(fromEmail)) issues.push("SMTP2GO_FROM_EMAIL_INVALID");
   if (fromName.length > 128 || /[\r\n<>]/.test(fromName)) issues.push("SMTP2GO_FROM_NAME_INVALID");
@@ -395,7 +395,7 @@ function memberDatabase(connectionString: string): Pool {
 
 function smtpSender() {
   const apiKey = process.env.SMTP2GO_API_KEY?.trim();
-  const fromEmail = process.env.SMTP2GO_FROM_EMAIL?.trim() || "hello@travelsamericas.com";
+  const fromEmail = process.env.SMTP2GO_FROM_EMAIL?.trim() || "info@travelsamericas.com";
   const fromName = process.env.SMTP2GO_FROM_NAME?.trim() || "Travels Americas";
   if (!apiKey || !/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(fromEmail)
     || fromName.length > 128 || /[\r\n<>]/.test(fromName)) {

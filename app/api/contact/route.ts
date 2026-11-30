@@ -79,7 +79,7 @@ function singleLine(value: string): string {
 
 async function sendContactEmail(msg: { name: string; email: string; topic: string; message: string; ip: string }): Promise<boolean> {
   const apiKey = process.env.SMTP2GO_API_KEY?.trim();
-  const fromEmail = process.env.SMTP2GO_FROM_EMAIL?.trim() || 'hello@travelsamericas.com';
+  const fromEmail = process.env.SMTP2GO_FROM_EMAIL?.trim() || 'info@travelsamericas.com';
   const fromName = process.env.SMTP2GO_FROM_NAME?.trim() || 'Travels Americas';
   const toEmail = process.env.CONTACT_TO_EMAIL?.trim() || 'info@travelsamericas.com';
   if (!apiKey || !EMAIL_PATTERN.test(fromEmail) || !EMAIL_PATTERN.test(toEmail) || /[\r\n<>]/.test(fromName)) {
