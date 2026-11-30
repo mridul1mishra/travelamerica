@@ -9,7 +9,8 @@ import { memberTag, recordVisit, visitContext, visitLogEnabled } from "@/app/lib
 // working personal link.
 export function loggedPath(pathname: string): string {
   if (!pathname.startsWith("/email/")) return pathname;
-  return pathname.split("/").map(part => /^[A-Za-z0-9_-]{16,}\.[A-Za-z0-9_-]{16,}$/.test(part) ? "[token]" : part).join("/");
+  // Tokens always contain dots; route words under /email/ (guide, answer, city...) never do.
+  return pathname.split("/").map(part => part.includes(".") ? "[token]" : part).join("/");
 }
 
 export function proxy(request: NextRequest, event: NextFetchEvent) {
