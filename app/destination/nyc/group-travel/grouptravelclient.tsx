@@ -347,6 +347,10 @@ export default function GroupTravelPage() {
             <Link href="/destination/nyc/hotel?from=group-travel" className={styles.bookingButton}>
               Compare group stays
             </Link>
+            <Link href="/destination/nyc/flight?from=group-travel" className={styles.bookingButtonSecondary}
+              data-booking-type="flight" data-cta-placement="booking_panel">
+              Compare flights to NYC
+            </Link>
           </div>
         </section>
 

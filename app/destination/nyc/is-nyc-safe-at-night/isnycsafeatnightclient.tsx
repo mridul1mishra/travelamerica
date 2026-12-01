@@ -481,10 +481,16 @@ export default function Page() {
               forces long late-night transfers.
             </p>
           </div>
-          <Link href="/destination/nyc/hotel?from=is-nyc-safe-at-night" className={styles.bookingButton}
-            data-hotel-cta="true" data-cta-id="safe-area-hotels-bottom" data-cta-placement="bottom_booking_band">
-            See safe-area hotels
-          </Link>
+          <div className={styles.bookingActions}>
+            <Link href="/destination/nyc/hotel?from=is-nyc-safe-at-night" className={styles.bookingButton}
+              data-hotel-cta="true" data-cta-id="safe-area-hotels-bottom" data-cta-placement="bottom_booking_band">
+              See safe-area hotels
+            </Link>
+            <Link href="/destination/nyc/flight?from=is-nyc-safe-at-night" className={styles.secondaryButton}
+              data-booking-type="flight" data-cta-placement="bottom_booking_band">
+              Compare flights to NYC
+            </Link>
+          </div>
         </section>
 
         <section aria-label="About the author" style={{ width: "min(1120px, calc(100% - 2rem))", margin: "0 auto", padding: "1.25rem", border: "1px solid #e5e7eb", borderRadius: "8px", background: "#ffffff" }}>

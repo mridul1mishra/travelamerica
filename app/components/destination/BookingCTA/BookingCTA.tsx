@@ -1,4 +1,5 @@
 import styles from "./BookingCTA.module.css";
+import CompanionBookingLink from "@/app/components/destination/BookingCTA/CompanionBookingLink";
 
 export interface BookingCTAProps {
   text: string;
@@ -30,6 +31,7 @@ export default function BookingCTA({
         >
           {label}
         </a>
+        <CompanionBookingLink href={href} variant="slim" />
       </div>
     );
   }
@@ -50,6 +52,7 @@ export default function BookingCTA({
         >
           {label}
         </a>
+        <CompanionBookingLink href={href} variant="full" />
       </div>
     </div>
   );

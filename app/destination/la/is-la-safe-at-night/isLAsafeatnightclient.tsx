@@ -169,6 +169,8 @@ export default function Page() {
           <h2 id="planning-heading">Pick a hotel base that makes evenings simpler</h2>
           <p>Choose the accommodation that fits your evenings, then verify the property’s entrance, arrival arrangements and the route back.</p>
           <HotelLink placement="article_end">Compare Los Angeles hotels</HotelLink>
+          <Link href="/destination/la/flight?from=is-la-safe-at-night" className={styles.button} style={{ marginLeft: "0.5rem" }}
+            data-booking-type="flight" data-cta-label="Compare flights to LA" data-cta-placement="article_end">Compare flights to LA</Link>
           <nav className={styles.related} aria-label="Related Los Angeles planning guides">{related.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}</nav>
         </section>
       </article>

@@ -476,6 +476,22 @@
   border-radius: 999px;
 }
 
+.bookingButtonSecondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1rem;
+  color: #1d4ed8;
+  background: #ffffff;
+  border: 1.5px solid #1d4ed8;
+  border-radius: 6px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
 .bookingButton {
   display: inline-flex;
   align-items: center;
