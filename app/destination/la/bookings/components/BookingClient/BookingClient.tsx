@@ -415,19 +415,28 @@ function BookingClientInner({ config, faqSection, editorialSection }: { config: 
                         </div>
                         <div className={styles.priceBlock}>
                           <strong>{row.price}</strong>
+                          <small className={styles.fareNote}>sample one-way fare</small>
                           <a
                             href={row.buttonUrl}
                             target="_blank"
-                            rel="noopener noreferrer"
+                            rel="noopener noreferrer sponsored"
+                            aria-label={`${row.buttonText} on Booking.com: ${row.airline.name}, ${row.departure.city} to ${row.arrival.city} (opens in a new tab)`}
                             data-booking-type="flight"
+                            data-track="booking_cta"
+                            data-cta-label={row.buttonText}
                             data-item-name={`${row.airline.name} ${row.departure.city} to ${row.arrival.city}`}
                           >
-                            {row.buttonText}
+                            {row.buttonText} <span aria-hidden="true">↗</span>
                           </a>
+                          <small className={styles.fareNote}>on Booking.com</small>
                         </div>
                       </article>
                     ))}
                   </div>
+                  <p className={styles.flightDisclosure}>
+                    Fares are sample nonstop one-way prices found when this page was last updated, so the price on Booking.com may differ.
+                    We may earn a commission if you book through these links.
+                  </p>
                 </>
               )}
 

@@ -120,6 +120,17 @@ function googleFlightsUrl(origin) {
   return `https://www.google.com/travel/flights?hl=en&gl=us&curr=USD&q=${encodeURIComponent(q)}`;
 }
 
+// Book-now link: Booking.com flight search for the same route and date, wrapped
+// in the same CJ affiliate link the hotel pages use (app/lib/hotels.ts), so
+// completed flight bookings earn a commission.
+const CJ_BOOKING_LINK = "https://www.anrdoezrs.net/click-101909153-17293132?url=";
+function bookingUrl(origin, destId) {
+  const from = `${origin}.AIRPORT`, to = `${destId}.AIRPORT`;
+  const dest = `https://flights.booking.com/flights/${from}-${to}/?type=ONEWAY&adults=1&cabinClass=ECONOMY` +
+    `&from=${from}&to=${to}&depart=${OUTBOUND_DATE}&sort=BEST`;
+  return CJ_BOOKING_LINK + encodeURIComponent(dest);
+}
+
 async function cheapestFor(origin) {
   const params = new URLSearchParams({
     engine: "google_flights",
@@ -175,8 +186,8 @@ function buildRow({ origin, option }) {
     },
     duration: fmtDuration(option.total_duration ?? seg.duration),
     price: `from $${Math.round(option.price)}`,
-    buttonText: "View Prices",
-    buttonUrl: googleFlightsUrl(origin),
+    buttonText: "Book now",
+    buttonUrl: bookingUrl(origin, destId),
   };
 }
 
