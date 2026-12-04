@@ -77,6 +77,7 @@ const config: CityBookingConfig = {
     { heading: "Activities", text: "Book Sphere, Cirque, clubs, and pool parties earlier than casual attractions." },
   ],
   flights: bookFlights as CityBookingConfig["flights"],
+  flightSearchUrl: "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2F-LAS.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26to%3DLAS.AIRPORT%26sort%3DBEST",
   hotels: [],
   hotelListingHref: "/destination/lasvegas/hotel",
   hotelCount: 50,

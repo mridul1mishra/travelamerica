@@ -107,6 +107,7 @@ export interface CityBookingConfig {
   relatedGroups: RelatedGroup[];
   bookingTips?: BookingTip[];
   flights: { title: string; header: string[]; rows: FlightRow[] };
+  flightSearchUrl?: string;
   hotels: Hotel[];
   activities: Activity[];
 }
@@ -166,7 +167,7 @@ const fallbackTips: BookingTip[] = [
 
 function BookingClientInner({ config, faqSection, editorialSection }: { config: CityBookingConfig; faqSection?: React.ReactNode; editorialSection?: React.ReactNode }) {
   const { member, pending: memberPending, signIn } = useMember();
-  const { cityName, cityHref, headerImage, bannerText, pageTitle, tabs, tabRail, relatedGroups, flights, hotels, activities } = config;
+  const { cityName, cityHref, headerImage, bannerText, pageTitle, tabs, tabRail, relatedGroups, flights, flightSearchUrl, hotels, activities } = config;
   const validTabs = new Set<TabKey>(tabs.map((tab) => tab.key));
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -437,6 +438,21 @@ function BookingClientInner({ config, faqSection, editorialSection }: { config: 
                     Fares are sample nonstop one-way prices found when this page was last updated, so the price on Booking.com may differ.
                     We may earn a commission if you book through these links.
                   </p>
+                  {flightSearchUrl && (
+                    <a
+                      className={styles.flightSearchCta}
+                      href={flightSearchUrl}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      data-booking-type="flight"
+                      data-track="booking_cta"
+                      data-cta-label="Search all flights"
+                      data-item-name={`Search all flights to ${cityName}`}
+                    >
+                      <span>Don&apos;t see your route? <strong>Search all flights to {cityName}</strong> on Booking.com</span>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
                 </>
               )}
 

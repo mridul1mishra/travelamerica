@@ -543,6 +543,31 @@
   font-size: 0.8rem;
 }
 
+.flightSearchCta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 14px 18px;
+  color: #b54f3a;
+  background: #fff;
+  border: 1px solid #b54f3a;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  text-decoration: none;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.flightSearchCta:hover {
+  color: #fff;
+  background: #b54f3a;
+}
+
+.flightSearchCta span:last-child {
+  font-size: 1.1rem;
+}
+
 .priceBlock a {
   display: inline-flex;
   align-items: center;

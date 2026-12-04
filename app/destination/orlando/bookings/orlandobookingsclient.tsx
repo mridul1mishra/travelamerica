@@ -77,6 +77,7 @@ const config: CityBookingConfig = {
     { heading: "Hotels", text: "Hotel fees, parking and park transport vary by hotel, so compare the full price and the route to the parks." },
   ],
   flights: bookFlights as CityBookingConfig["flights"],
+  flightSearchUrl: "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2F-MCO.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26to%3DMCO.AIRPORT%26sort%3DBEST",
   hotels: [],
   hotelListingHref: "/destination/orlando/hotel",
   hotelCount: 50,
