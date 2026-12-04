@@ -6,6 +6,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { authClient } from "@/app/lib/auth-client";
 import { memberRegisterUrl, memberSignInUrl, safeMemberReturnTo } from "@/app/lib/member-access";
 import { useMember } from "@/app/components/auth/MemberProvider";
+import { trackEvent } from "@/app/lib/track";
 import styles from "./MemberAuthForm.module.css";
 
 type Mode = "register" | "signin";
@@ -80,6 +81,14 @@ export default function MemberAuthForm({ returnTo, mode, action, verified = fals
   const emailInput = useRef<HTMLInputElement>(null);
   // True while a new registration waits in Upstash for its email code (see /api/register).
   const registering = useRef(false);
+  // Site analytics: the visitor began filling in the registration form (sent once per page).
+  const started = useRef(false);
+  const markStarted = () => {
+    if (started.current) return;
+    started.current = true;
+    const source = new URLSearchParams(window.location.search).get("source") ?? "";
+    trackEvent("signup_started", { source: /^[a-z0-9][a-z0-9-]{0,79}$/.test(source) ? source : "register" });
+  };
   const target = safeMemberReturnTo(returnTo);
   const verifying = stage === "verify-email" || stage === "verify-signin" || stage === "reset-confirm";
 
@@ -326,7 +335,7 @@ export default function MemberAuthForm({ returnTo, mode, action, verified = fals
   const errorBox = <p id="member-form-error" className={styles.formError} role={error ? "alert" : undefined} aria-live="assertive">{error}</p>;
 
   return <>
-    {stage === "details" && mode === "register" && <form className={styles.form} onSubmit={register} aria-busy={busy}>
+    {stage === "details" && mode === "register" && <form className={styles.form} onSubmit={register} onInput={markStarted} aria-busy={busy}>
       <label htmlFor="member-name">Full name</label>
       <input id="member-name" name="name" type="text" autoComplete="name" required maxLength={100}
         value={name} disabled={busy} onChange={event => setName(event.target.value)} aria-describedby="member-form-error" />

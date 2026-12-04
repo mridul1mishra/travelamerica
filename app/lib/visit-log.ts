@@ -63,6 +63,50 @@ export function memberTag(cookieHeader: string | null): string {
   return value ?? "";
 }
 
+// Personal email links carry a signed token in the path (e.g. /email/guide/[token], see
+// app/lib/email-link-token.ts); log the route, not the token, so the visit log never holds a
+// working personal link.
+export function loggedPath(pathname: string): string {
+  if (!pathname.startsWith("/email/")) return pathname;
+  // Tokens always contain dots; route words under /email/ (guide, answer, city...) never do.
+  return pathname.split("/").map(part => part.includes(".") ? "[token]" : part).join("/");
+}
+
+/**
+ * True only for a full page load (typed address, link from another site, reload).
+ * Requests made by the Next.js router inside an open page (RSC requests: prefetches of links
+ * on screen, and client-side navigations) are skipped here: prefetches used to slip through and
+ * showed up as page views nobody made (Home, About, hotel list...). Real client-side moves are
+ * reported by the browser instead, once the page has actually changed (PageViewTracker ->
+ * /api/collect). Browser speculative prefetches are skipped too.
+ */
+export function isPageLoad(headers: Headers, searchParams: URLSearchParams): boolean {
+  if (headers.has("rsc") || headers.has("next-router-prefetch") || headers.has("next-router-state-tree")
+    || headers.has("next-router-segment-prefetch") || searchParams.has("_rsc")) return false;
+  return !/prefetch|prerender/i.test(`${headers.get("purpose") ?? ""} ${headers.get("sec-purpose") ?? ""}`);
+}
+
+// Checks for page views and events the browser reports to /api/collect (see app/lib/track.ts).
+
+/** Up to 8 short fields: lowercase keys, strings of at most 200 characters or finite numbers. */
+export function cleanData(value: unknown): Record<string, string | number> {
+  const out: Record<string, string | number> = {};
+  if (!value || typeof value !== "object" || Array.isArray(value)) return out;
+  for (const [key, v] of Object.entries(value as Record<string, unknown>).slice(0, 8)) {
+    if (!/^[a-z][a-z_]{0,29}$/.test(key)) continue;
+    if (typeof v === "string") out[key] = v.replace(/[\u0000-\u001f\u007f]/g, "").slice(0, 200);
+    else if (typeof v === "number" && Number.isFinite(v)) out[key] = v;
+  }
+  return out;
+}
+
+/** A site page path worth logging: starts with "/", no query, not an API, internal or admin path. */
+export function cleanPath(value: unknown): string | null {
+  if (typeof value !== "string" || !/^\/[^\s?#]{0,199}$/.test(value)) return null;
+  if (/^\/(api|_next|admin)(\/|$)/.test(value) || value.startsWith("/.well-known/")) return null;
+  return value;
+}
+
 export async function recordVisit(ip: string, path: string, userAgent: string, location: string, referrer = "", member = ""): Promise<void> {
   const key = logKey(visitDay());
   const entry = JSON.stringify({ t: new Date().toISOString(), ip, l: location.slice(0, 100), p: path.slice(0, 200), ua: userAgent.slice(0, 300), r: referrer.slice(0, 300), ...(member ? { m: member } : {}) });

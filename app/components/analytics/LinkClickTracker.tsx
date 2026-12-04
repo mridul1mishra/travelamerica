@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { trackEvent } from "@/app/lib/track";
 
 declare global {
   interface Window {
@@ -38,7 +39,6 @@ export default function LinkClickTracker() {
 
       const link = target.closest("a[href]");
       if (!(link instanceof HTMLAnchorElement)) return;
-      if (typeof window.gtag !== "function") return;
 
       const rawHref = link.getAttribute("href");
       if (!rawHref || rawHref.startsWith("#") || rawHref.startsWith("mailto:") || rawHref.startsWith("tel:")) {
@@ -51,6 +51,17 @@ export default function LinkClickTracker() {
       } catch {
         return;
       }
+
+      // The site's own analytics: every click that leaves the site (hotel, tour and flight
+      // partners included), whether or not Google Analytics has loaded.
+      if (/^https?:$/.test(url.protocol) && url.origin !== window.location.origin) {
+        trackEvent("outbound_click", {
+          domain: url.hostname.replace(/^www\./, "").slice(0, 120),
+          type: link.dataset.bookingType || getPartner(url, link.getAttribute("rel") || ""),
+          page: window.location.pathname,
+        });
+      }
+      if (typeof window.gtag !== "function") return;
 
       const rel = link.getAttribute("rel") || "";
       const isExternal = url.origin !== window.location.origin;

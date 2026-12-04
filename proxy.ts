@@ -1,22 +1,15 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
-import { memberTag, recordVisit, visitContext, visitLogEnabled } from "@/app/lib/visit-log";
+import { isPageLoad, loggedPath, memberTag, recordVisit, visitContext, visitLogEnabled } from "@/app/lib/visit-log";
 
-// Logs every page view (see app/lib/visit-log.ts). Runs before Vercel's cache, so
+export { isPageLoad, loggedPath };
+
+// Logs every full page load (see app/lib/visit-log.ts; client-side moves come from PageViewTracker). Runs before Vercel's cache, so
 // cached pages are still counted. Logging happens after the response is sent and
 // never blocks or breaks the page.
-// Personal email links carry a signed token in the path (e.g. /email/guide/[token], see
-// app/lib/email-link-token.ts); log the route, not the token, so the visit log never holds a
-// working personal link.
-export function loggedPath(pathname: string): string {
-  if (!pathname.startsWith("/email/")) return pathname;
-  // Tokens always contain dots; route words under /email/ (guide, answer, city...) never do.
-  return pathname.split("/").map(part => part.includes(".") ? "[token]" : part).join("/");
-}
 
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const h = request.headers;
-  const prefetch = h.has("next-router-prefetch") || /prefetch/i.test(h.get("purpose") ?? "") || /prefetch/i.test(h.get("sec-purpose") ?? "");
-  if (!prefetch && request.method === "GET" && visitLogEnabled()) {
+  if (request.method === "GET" && isPageLoad(h, request.nextUrl.searchParams) && visitLogEnabled()) {
     // IP, browser, Vercel's approximate location and the referrer; plus the member ID for
     // signed-in members (analytics cookie set by MemberProvider).
     const c = visitContext(h);

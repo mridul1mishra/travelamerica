@@ -4,6 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { useRouter } from "next/navigation";
 import { authClient } from "@/app/lib/auth-client";
 import { memberSignInUrl } from "@/app/lib/member-access";
+import { trackEvent } from "@/app/lib/track";
 
 type Member = { email: string; name: string | null; phone: string | null; expiresAt: number };
 type MemberContextValue = {
@@ -106,6 +107,8 @@ export default function MemberProvider({ children }: { children: React.ReactNode
   }, [current, invalidate, refresh]);
 
   const signIn = useCallback((returnTo?: string, reason?: "rating" | "prices") => {
+    // Site analytics: a hotel rating or price gate sent this visitor to sign in.
+    if (reason) trackEvent("prompt_clicked", { prompt: `hotel-${reason}` });
     router.push(memberSignInUrl(returnTo, reason));
   }, [router]);
 

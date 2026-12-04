@@ -1,9 +1,10 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import styles from './EmailSignup.module.css';
 import { useMember } from '@/app/components/auth/MemberProvider';
 import MemberGuideCard from './MemberGuideCard';
+import { trackEvent } from '@/app/lib/track';
 
 // Sign-ups happen on /register (the one signup form). The box passes on the email and the page
 // it was on, so the form is pre-filled and the guide matches what the visitor was reading.
@@ -51,6 +52,21 @@ export default function EmailSignup({
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [hasStarted, setHasStarted] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const isMember = Boolean(member && memberEmail);
+
+  // Funnel step 1 (site analytics): the offer was actually on screen, once per page view.
+  useEffect(() => {
+    const el = box.current;
+    if (!el || isMember || typeof IntersectionObserver === 'undefined') return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      trackEvent('prompt_shown', { prompt: 'guide-box', source, city });
+      observer.disconnect();
+    }, { threshold: 0.5 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [isMember, source, city]);
 
 
   function track(eventName: 'email_signup_start' | 'email_signup' | 'email_signup_error') {
@@ -87,6 +103,7 @@ export default function EmailSignup({
     setErrorMsg('');
 
     track('email_signup');
+    trackEvent('prompt_clicked', { prompt: 'guide-box', source, city });
     window.location.assign(registerLink(email, source));
   }
 
@@ -112,7 +129,7 @@ export default function EmailSignup({
   }
 
   return (
-    <div className={styles.wrapper}>
+    <div className={styles.wrapper} ref={box}>
       <div className={styles.card}>
         <div className={styles.pdfIcon} aria-hidden="true">📄</div>
         <div className={styles.copy}>

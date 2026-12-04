@@ -498,7 +498,7 @@ export type VerifiedRegistration = {
  * Marking the email verified sends the welcome guide, as before.
  */
 export async function createVerifiedMember(member: VerifiedRegistration, password: string, headers: Headers,
-  auth: ReturnType<typeof createMemberAuth> = getAuth()): Promise<{ status: "created"; cookies: string[] } | { status: "exists" }> {
+  auth: ReturnType<typeof createMemberAuth> = getAuth()): Promise<{ status: "created"; cookies: string[]; userId: string } | { status: "exists" }> {
   const { internalAdapter } = await auth.$context;
   if (await internalAdapter.findUserByEmail(member.email)) return { status: "exists" };
   const user = await internalAdapter.createUser({
@@ -520,7 +520,7 @@ export async function createVerifiedMember(member: VerifiedRegistration, passwor
   await internalAdapter.updateUser(user.id, { emailVerified: true });
   const response = await auth.api.signInEmail({ body: { email: member.email, password }, headers, asResponse: true });
   if (!response.ok) throw new Error("SIGN_IN_AFTER_REGISTRATION_FAILED");
-  return { status: "created", cookies: response.headers.getSetCookie() };
+  return { status: "created", cookies: response.headers.getSetCookie(), userId: String(user.id) };
 }
 
 /** Emails a sign-in code through the normal mail provider (used by the Upstash fallback). */
