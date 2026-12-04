@@ -12,119 +12,119 @@
     {
       "airline": {
         "name": "Frontier",
-        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
+        "logo": "https://pics.avs.io/120/120/F9.png"
       },
       "departure": {
-        "time": "06:55",
-        "date": "Dec 29",
-        "city": "Las Vegas (LAS)"
-      },
-      "arrival": {
-        "time": "08:01",
-        "city": "Los Angeles (ONT)"
-      },
-      "duration": "1h 06m",
-      "price": "from $24",
-      "buttonText": "Book now",
-      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FLAS.AIRPORT-ONT.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DLAS.AIRPORT%26to%3DONT.AIRPORT%26depart%3D2026-12-29%26sort%3DBEST",
-      "highlight": true
-    },
-    {
-      "airline": {
-        "name": "Frontier",
-        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
-      },
-      "departure": {
-        "time": "22:21",
-        "date": "Dec 29",
+        "time": "08:00",
+        "date": "Jan 5",
         "city": "San Francisco (SFO)"
       },
       "arrival": {
-        "time": "23:49",
+        "time": "09:33",
         "city": "Los Angeles (LAX)"
       },
-      "duration": "1h 28m",
-      "price": "from $33",
+      "duration": "1h 33m",
+      "price": "from $20",
       "buttonText": "Book now",
-      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FSFO.AIRPORT-LAX.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DSFO.AIRPORT%26to%3DLAX.AIRPORT%26depart%3D2026-12-29%26sort%3DBEST"
+      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FSFO.AIRPORT-LAX.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DSFO.AIRPORT%26to%3DLAX.AIRPORT%26depart%3D2027-01-05%26sort%3DBEST",
+      "highlight": true
     },
     {
       "airline": {
         "name": "Frontier",
-        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
+        "logo": "https://pics.avs.io/120/120/F9.png"
       },
       "departure": {
-        "time": "10:33",
-        "date": "Dec 29",
+        "time": "06:00",
+        "date": "Jan 5",
+        "city": "Las Vegas (LAS)"
+      },
+      "arrival": {
+        "time": "07:19",
+        "city": "Los Angeles (LAX)"
+      },
+      "duration": "1h 19m",
+      "price": "from $21",
+      "buttonText": "Book now",
+      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FLAS.AIRPORT-LAX.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DLAS.AIRPORT%26to%3DLAX.AIRPORT%26depart%3D2027-01-05%26sort%3DBEST"
+    },
+    {
+      "airline": {
+        "name": "Frontier",
+        "logo": "https://pics.avs.io/120/120/F9.png"
+      },
+      "departure": {
+        "time": "07:00",
+        "date": "Jan 5",
         "city": "Phoenix (PHX)"
       },
       "arrival": {
-        "time": "10:58",
-        "city": "Los Angeles (SNA)"
+        "time": "07:29",
+        "city": "Los Angeles (LAX)"
       },
-      "duration": "1h 25m",
-      "price": "from $86",
+      "duration": "1h 29m",
+      "price": "from $33",
       "buttonText": "Book now",
-      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FPHX.AIRPORT-SNA.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DPHX.AIRPORT%26to%3DSNA.AIRPORT%26depart%3D2026-12-29%26sort%3DBEST",
+      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FPHX.AIRPORT-LAX.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DPHX.AIRPORT%26to%3DLAX.AIRPORT%26depart%3D2027-01-05%26sort%3DBEST",
       "highlight": true
     },
     {
       "airline": {
         "name": "Frontier",
-        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
+        "logo": "https://pics.avs.io/120/120/F9.png"
       },
       "departure": {
-        "time": "09:19",
-        "date": "Dec 29",
+        "time": "09:40",
+        "date": "Jan 5",
+        "city": "Denver (DEN)"
+      },
+      "arrival": {
+        "time": "11:18",
+        "city": "Los Angeles (LAX)"
+      },
+      "duration": "2h 38m",
+      "price": "from $69",
+      "buttonText": "Book now",
+      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FDEN.AIRPORT-LAX.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DDEN.AIRPORT%26to%3DLAX.AIRPORT%26depart%3D2027-01-05%26sort%3DBEST"
+    },
+    {
+      "airline": {
+        "name": "Frontier",
+        "logo": "https://pics.avs.io/120/120/F9.png"
+      },
+      "departure": {
+        "time": "10:29",
+        "date": "Jan 5",
         "city": "Salt Lake City (SLC)"
       },
       "arrival": {
-        "time": "10:32",
+        "time": "11:41",
         "city": "Los Angeles (LAX)"
       },
-      "duration": "2h 13m",
-      "price": "from $125",
+      "duration": "2h 12m",
+      "price": "from $79",
       "buttonText": "Book now",
-      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FSLC.AIRPORT-LAX.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DSLC.AIRPORT%26to%3DLAX.AIRPORT%26depart%3D2026-12-29%26sort%3DBEST"
-    },
-    {
-      "airline": {
-        "name": "United",
-        "logo": "https://www.gstatic.com/flights/airline_logos/70px/UA.png"
-      },
-      "departure": {
-        "time": "17:34",
-        "date": "Dec 29",
-        "city": "Seattle (SEA)"
-      },
-      "arrival": {
-        "time": "20:22",
-        "city": "Los Angeles (LAX)"
-      },
-      "duration": "2h 48m",
-      "price": "from $129",
-      "buttonText": "Book now",
-      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FSEA.AIRPORT-LAX.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DSEA.AIRPORT%26to%3DLAX.AIRPORT%26depart%3D2026-12-29%26sort%3DBEST",
+      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FSLC.AIRPORT-LAX.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DSLC.AIRPORT%26to%3DLAX.AIRPORT%26depart%3D2027-01-05%26sort%3DBEST",
       "highlight": true
     },
     {
       "airline": {
-        "name": "Frontier",
-        "logo": "https://www.gstatic.com/flights/airline_logos/70px/F9.png"
+        "name": "Alaska",
+        "logo": "https://pics.avs.io/120/120/AS.png"
       },
       "departure": {
-        "time": "07:52",
-        "date": "Dec 29",
-        "city": "Dallas (DFW)"
+        "time": "11:29",
+        "date": "Jan 5",
+        "city": "Seattle (SEA)"
       },
       "arrival": {
-        "time": "09:28",
-        "city": "Los Angeles (LAX)"
+        "time": "14:05",
+        "city": "Los Angeles (LGB)"
       },
-      "duration": "3h 36m",
-      "price": "from $129",
+      "duration": "2h 36m",
+      "price": "from $99",
       "buttonText": "Book now",
-      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FDFW.AIRPORT-LAX.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DDFW.AIRPORT%26to%3DLAX.AIRPORT%26depart%3D2026-12-29%26sort%3DBEST"
+      "buttonUrl": "https://www.anrdoezrs.net/click-101909153-17293132?url=https%3A%2F%2Fflights.booking.com%2Fflights%2FSEA.AIRPORT-LGB.AIRPORT%2F%3Ftype%3DONEWAY%26adults%3D1%26cabinClass%3DECONOMY%26from%3DSEA.AIRPORT%26to%3DLGB.AIRPORT%26depart%3D2027-01-05%26sort%3DBEST"
     }
   ]
 }
