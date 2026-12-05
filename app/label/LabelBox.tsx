@@ -12,6 +12,17 @@ export default function LabelBox({ initialLabel }: { initialLabel: string }) {
   const [label, setLabel] = useState(initialLabel);
   const [status, setStatus] = useState<"idle" | "saving">("idle");
   const [error, setError] = useState("");
+  const [copied, setCopied] = useState(false);
+
+  async function copyLabel() {
+    try {
+      await navigator.clipboard.writeText(label);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setError("Couldn't copy to the clipboard.");
+    }
+  }
 
   async function save(event: FormEvent) {
     event.preventDefault();
@@ -50,9 +61,21 @@ export default function LabelBox({ initialLabel }: { initialLabel: string }) {
         </p>
         {error && <p role="alert" className={styles.error}>{error}</p>}
       </form>
-      <p className={styles.saved} aria-live="polite">
-        {label ? <>Saved label: <span className={styles.label}>{label}</span></> : "Nothing saved yet."}
-      </p>
+      <div className={styles.saved} aria-live="polite">
+        {label ? (
+          <>
+            <div className={styles.savedHead}>
+              <span>Saved label:</span>
+              <button type="button" className={styles.copyButton} onClick={copyLabel}>
+                {copied ? "Copied!" : "Copy text"}
+              </button>
+            </div>
+            <span className={styles.label}>{label}</span>
+          </>
+        ) : (
+          "Nothing saved yet."
+        )}
+      </div>
     </>
   );
 }
