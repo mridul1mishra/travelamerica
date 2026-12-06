@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { headers } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import NavigationHeader from "@/app/components/Header/NavigationHeader";
 import Footer from "@/app/components/Header/Footer/footer";
 import sharedStyles from "@/app/components/auth/MemberAuthForm.module.css";
@@ -9,8 +9,8 @@ import { getMemberSession } from "@/app/lib/auth";
 import { memberRegisterUrl, memberSignInUrl } from "@/app/lib/member-access";
 import { ITINERARIES, isItineraryCity } from "@/app/lib/itineraries";
 
-// Where members get their 3-day itinerary PDF any time: signed in, a download button; signed out,
-// a sign-in prompt. Expired or broken personal email links (/email/itinerary/[token]) land here.
+// Signed out: a sign-in prompt for the 3-day itinerary. Signed in: redirects to the member home (/profile).
+// Expired or broken personal email links (/email/itinerary/[token]) land here.
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
@@ -29,20 +29,15 @@ export default async function ItineraryPage({ params, searchParams }: {
   const itinerary = ITINERARIES[city];
   const here = `/guides/${city}`;
   const session = await getMemberSession(await headers()).catch(() => null);
+  // Signed-in members get their guides on the member home (with the expired-link note if they came from one).
+  if (session) redirect(link === "expired" ? `/profile?guide=${city}&link=expired` : "/profile");
 
   return <div className={sharedStyles.page}>
     <NavigationHeader prefetch={false} memberReturnTo={here} />
     <main className={sharedStyles.main}>
       <section className={sharedStyles.card} aria-labelledby="itinerary-heading">
         <p className={sharedStyles.eyebrow}>Your free guide</p>
-        {session ? <>
-          <h1 id="itinerary-heading">Your {itinerary.name} 3-day itinerary</h1>
-          <p className={sharedStyles.intro}>
-            A day-by-day plan with costs and directions, a packing list, a budget breakdown and solo safety notes.
-          </p>
-          {/* A plain link: the PDF is a file, not a page the router should prefetch. */}
-          <a href={`${here}/pdf`} className={sharedStyles.primaryButton}>Download the PDF</a>
-        </> : <>
+        <>
           <h1 id="itinerary-heading">
             {link === "expired" ? "This link has expired" : link === "invalid" ? "This link isn't working" : `Your ${itinerary.name} 3-day itinerary`}
           </h1>
@@ -59,7 +54,7 @@ export default async function ItineraryPage({ params, searchParams }: {
           <p className={sharedStyles.intro}>
             New here? <Link prefetch={false} href={memberRegisterUrl(here)}>Create a free account</Link> to get the guide.
           </p>
-        </>}
+        </>
       </section>
     </main>
     <Footer prefetch={false} />

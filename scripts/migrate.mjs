@@ -36,6 +36,7 @@ const migrations = [
   { name: "seed_requested_tags", sql: readFileSync(new URL("./tags-seed.sql", import.meta.url), "utf8") },
   { name: "create_hotel_rating_limits", sql: readFileSync(new URL("./hotel-rating-limits-schema.sql", import.meta.url), "utf8") },
   { name: "create_member_auth", sql: readFileSync(new URL("./member-auth-schema.sql", import.meta.url), "utf8") },
+  { name: "create_member_profile", sql: readFileSync(new URL("./member-profile-schema.sql", import.meta.url), "utf8") },
   {
     name: 'create_subscribers_table',
     sql: `
