@@ -63,7 +63,7 @@ export async function POST(req: NextRequest) {
     const member = rows[0];
     if (!member) return NextResponse.json({ message: 'Please sign in first.' }, { status: 401, headers: NO_STORE });
 
-    if (!(await sendWelcomeEmail(member.email, source))) {
+    if (!(await sendWelcomeEmail(member.email, source, userId))) {
       return NextResponse.json({ message: 'We couldn’t send the guide right now. Please try again in a moment.' }, { status: 503, headers: NO_STORE });
     }
     // For member profiles (local analytics): which guide this member asked for.

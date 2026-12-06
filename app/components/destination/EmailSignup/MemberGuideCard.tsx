@@ -1,6 +1,7 @@
 'use client';
 import { useId, useState } from 'react';
 import styles from './MemberGuideCard.module.css';
+import { guideSourceFor } from '@/app/lib/guide-source';
 
 // Signed-in members: the guide box as a single card with one button (no email field).
 // Sends this page's guide to the account email via /api/guide-request.
@@ -30,7 +31,7 @@ export default function MemberGuideCard({
     setMessage('');
     try {
       const res = await fetch('/api/guide-request', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ source: guideSourceFor(source, city) }),
       });
       const data = await res.json().catch(() => ({})) as { message?: string };
       if (!res.ok) { setStatus('error'); setMessage(data.message || 'Something went wrong. Please try again.'); return; }

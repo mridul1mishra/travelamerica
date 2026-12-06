@@ -3,6 +3,8 @@
 // them is a verified row in member_user with guide_emails_consent_at set; unsubscribing sets
 // unsubscribed_at.
 import { createUnsubscribeToken } from "./unsubscribeToken";
+import { cityForSource, type ItineraryCity } from "./guide-source";
+import { itineraryLinkPath, itineraryPagePath } from "./itineraries";
 
 const siteUrl = 'https://www.travelsamericas.com';
 
@@ -21,6 +23,8 @@ type SignupOffer = {
   secondaryHeading: string;
   secondaryText: string;
   secondaryLinks: EmailLink[];
+  /** Header image; leave out for no image. */
+  image?: { url: string; alt: string };
 };
 
 function unsubscribeUrl(email: string): string {
@@ -32,8 +36,60 @@ function guideLink(label: string, path: string): EmailLink {
   return { label, url: `${siteUrl}${path}` };
 }
 
+// Orlando signups (sources start with "orlando-", see app/lib/guide-source.ts) get the Orlando pack.
+function orlandoOffer(source: string): SignupOffer {
+  const offer: SignupOffer = {
+    subject: 'Your Orlando planning pack is ready',
+    preheader: 'Your 3-day Orlando itinerary PDF is inside, plus the guide links that match what you requested.',
+    heading: 'Your Orlando planning pack is ready',
+    intro:
+      'Thanks for signing up. Start with the printable 3-day Orlando itinerary PDF: a Universal day with single-rider tips, a Kennedy Space Center day trip and a slower local day. Then use the guide links below to plan the part of your trip you were researching.',
+    bullets: [
+      'A printable 3-day Orlando itinerary PDF',
+      'Times, costs and directions for every stop',
+      'A packing list and a budget breakdown',
+      'Solo safety notes for this route',
+    ],
+    primaryLabel: 'Download the 3-day Orlando itinerary PDF',
+    secondaryHeading: 'Useful next reads',
+    secondaryText: 'These are the most relevant Orlando planning guides based on where you signed up.',
+    secondaryLinks: [
+      guideLink('Open the Orlando solo itinerary', '/destination/orlando/solo-itinerary'),
+      guideLink('Compare the best areas to stay', '/destination/orlando/best-areas-to-stay'),
+      guideLink('Check the Orlando safety guide', '/destination/orlando/safety-guide'),
+    ],
+  };
+  if (source.includes('female-solo')) {
+    offer.secondaryLinks = [
+      guideLink('Read the Orlando female solo travel guide', '/destination/orlando/orlando-female-solo-travel-guide'),
+      guideLink('Check the Orlando safety guide', '/destination/orlando/safety-guide'),
+      guideLink('Compare the best areas to stay', '/destination/orlando/best-areas-to-stay'),
+    ];
+  } else if (source.includes('getting-to')) {
+    offer.secondaryLinks = [
+      guideLink('Plan getting to Orlando', '/destination/orlando/getting-to-orlando'),
+      guideLink('Compare the best areas to stay', '/destination/orlando/best-areas-to-stay'),
+      guideLink('Open the Orlando solo itinerary', '/destination/orlando/solo-itinerary'),
+    ];
+  } else if (source.includes('best-time')) {
+    offer.secondaryLinks = [
+      guideLink('Compare the best time to visit Orlando', '/destination/orlando/best-time-to-visit'),
+      guideLink('Open the Orlando solo itinerary', '/destination/orlando/solo-itinerary'),
+      guideLink('Compare the best areas to stay', '/destination/orlando/best-areas-to-stay'),
+    ];
+  } else if (source.includes('free-things')) {
+    offer.secondaryLinks = [
+      guideLink('Browse free things to do in Orlando', '/destination/orlando/free-things-to-do'),
+      guideLink('Open the Orlando solo itinerary', '/destination/orlando/solo-itinerary'),
+      guideLink('Compare the best areas to stay', '/destination/orlando/best-areas-to-stay'),
+    ];
+  }
+  return offer;
+}
+
 function offerForSource(source?: string): SignupOffer {
   const normalizedSource = (source ?? '').toLowerCase();
+  if (cityForSource(normalizedSource) === 'orlando') return orlandoOffer(normalizedSource);
 
   const defaultLinks = [
     guideLink('Open the 3-day NYC solo itinerary', '/destination/nyc/solo-itinerary'),
@@ -58,6 +114,7 @@ function offerForSource(source?: string): SignupOffer {
     secondaryHeading: 'Useful next reads',
     secondaryText: 'These are the most relevant NYC planning guides based on where you signed up.',
     secondaryLinks: defaultLinks,
+    image: { url: `${siteUrl}/email/NYC-Itinerary.jpg`, alt: 'NYC itinerary - Empire State Building at golden hour' },
   };
 
   if (normalizedSource.includes('female-solo')) {
@@ -250,7 +307,20 @@ function offerForSource(source?: string): SignupOffer {
   return baseOffer;
 }
 
-export async function sendWelcomeEmail(email: string, source?: string): Promise<boolean> {
+/**
+ * The itinerary button: the member's personal link (opens the PDF for 30 days without signing in),
+ * or, without a member ID, the itinerary page where members sign in to download it.
+ */
+export function itineraryButtonUrl(city: ItineraryCity, memberId?: string): string {
+  try {
+    if (memberId) return `${siteUrl}${itineraryLinkPath(memberId, city)}`;
+  } catch (error) {
+    console.error('Itinerary link failed', error instanceof Error ? error.message : error);
+  }
+  return `${siteUrl}${itineraryPagePath(city)}`;
+}
+
+export async function sendWelcomeEmail(email: string, source?: string, memberId?: string): Promise<boolean> {
   const apiKey = process.env.SMTP2GO_API_KEY;
   const fromEmail = process.env.SMTP2GO_FROM_EMAIL;
   const fromName = process.env.SMTP2GO_FROM_NAME ?? 'Travels Americas';
@@ -261,7 +331,7 @@ export async function sendWelcomeEmail(email: string, source?: string): Promise<
   }
 
   const offer = offerForSource(source);
-  const pdfUrl = process.env.NYC_ITINERARY_PDF_URL ?? `${siteUrl}/nyc-3-day-itinerary.pdf`;
+  const pdfUrl = itineraryButtonUrl(cityForSource(source), memberId);
   const unsub = unsubscribeUrl(email);
   const bulletItems = offer.bullets.map((bullet) => `<li>${bullet}</li>`).join('');
   const secondaryLinks = offer.secondaryLinks
@@ -284,7 +354,7 @@ export async function sendWelcomeEmail(email: string, source?: string): Promise<
     <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#fff;padding:32px 24px;color:#111827">
       <p style="margin:0 0 4px;font-size:13px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em">Travels Americas</p>
       <hr style="border:none;border-top:2px solid #2563eb;margin:0 0 24px"/>
-      <img src="${siteUrl}/email/NYC-Itinerary.jpg" alt="NYC itinerary - Empire State Building at golden hour" width="560" style="width:100%;max-width:560px;height:auto;display:block;border-radius:8px;margin:0 0 24px"/>
+      ${offer.image ? `<img src="${offer.image.url}" alt="${offer.image.alt}" width="560" style="width:100%;max-width:560px;height:auto;display:block;border-radius:8px;margin:0 0 24px"/>` : ''}
 
       <h2 style="color:#2563eb;margin:0 0 8px;font-size:22px">${offer.heading}</h2>
       <p style="margin:0 0 16px;line-height:1.6">${offer.intro}</p>
@@ -300,6 +370,9 @@ export async function sendWelcomeEmail(email: string, source?: string): Promise<
           ${offer.primaryLabel}
         </a>
       </p>
+      <p style="margin:-12px 0 24px;color:#6b7280;font-size:13px;line-height:1.5">
+        This is your personal link and works for 30 days. After that, sign in at TravelsAmericas.com to download your itinerary any time.
+      </p>
 
       <div style="background:#f9fafb;border-radius:8px;padding:16px 20px;margin:0 0 24px">
         <p style="margin:0 0 8px;font-weight:700;color:#111827">${offer.secondaryHeading}</p>
@@ -313,7 +386,7 @@ export async function sendWelcomeEmail(email: string, source?: string): Promise<
 
       <hr style="border:none;border-top:1px solid #e5e7eb;margin:0 0 16px"/>
       <p style="color:#9ca3af;font-size:12px;margin:0;line-height:1.6">
-        You signed up at TravelsAmericas.com. We'll only ever send you useful NYC travel content - no spam.<br/>
+        You signed up at TravelsAmericas.com. We'll only ever send you useful travel content - no spam.<br/>
         <a href="${unsub}" style="color:#9ca3af">Unsubscribe</a>
       </p>
     </div>
@@ -347,7 +420,7 @@ type Db = { query: (sql: string, values?: unknown[]) => Promise<{ rows: Array<Re
 
 /** Send the welcome guide and start the drip series (drip_step 2 = first follow-up is next). */
 export async function startGuideEmails(db: Db, id: string, email: string, source: string): Promise<boolean> {
-  const accepted = await sendWelcomeEmail(email, source);
+  const accepted = await sendWelcomeEmail(email, source, id);
   if (accepted) {
     await db.query(
       `UPDATE member_user SET drip_step = 2, updated_at = NOW()

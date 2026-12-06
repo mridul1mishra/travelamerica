@@ -67,6 +67,7 @@ export default function ProfileClient() {
       </div>
     </dl>
     <Link prefetch={false} href="/profile/guide" className={sharedStyles.primaryButton}>Open your planning guide</Link>
+    <p className={styles.secondaryLink}>3-day itineraries: <Link prefetch={false} href="/guides/nyc">New York City</Link> · <Link prefetch={false} href="/guides/orlando">Orlando</Link></p>
     <p className={styles.secondaryLink}><Link prefetch={false} href="/destination/nyc/hotel">Explore NYC hotels</Link></p>
     <div className={styles.accountActions}>
       <button type="button" className={styles.deleteButton} onClick={() => {

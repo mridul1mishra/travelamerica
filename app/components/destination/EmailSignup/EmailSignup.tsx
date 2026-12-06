@@ -5,6 +5,7 @@ import styles from './EmailSignup.module.css';
 import { useMember } from '@/app/components/auth/MemberProvider';
 import MemberGuideCard from './MemberGuideCard';
 import { trackEvent } from '@/app/lib/track';
+import { guideSourceFor } from '@/app/lib/guide-source';
 
 // Sign-ups happen on /register (the one signup form). The box passes on the email and the page
 // it was on, so the form is pre-filled and the guide matches what the visitor was reading.
@@ -104,7 +105,8 @@ export default function EmailSignup({
 
     track('email_signup');
     trackEvent('prompt_clicked', { prompt: 'guide-box', source, city });
-    window.location.assign(registerLink(email, source));
+    // Orlando boxes send an "orlando-" source so the Orlando guide is emailed (app/lib/guide-source.ts).
+    window.location.assign(registerLink(email, guideSourceFor(source, city)));
   }
 
   if (status === 'success') {

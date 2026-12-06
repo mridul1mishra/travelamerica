@@ -201,6 +201,11 @@
       "source": "/majorcities/orlando/:path*",
       "destination": "/destination/orlando/:path*",
       "permanent": true
+    },
+    {
+      "source": "/nyc-3-day-itinerary.pdf",
+      "destination": "/guides/nyc",
+      "permanent": false
     }
   ]
 }

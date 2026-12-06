@@ -80,6 +80,9 @@ const nextConfig = {
   outputFileTracingIncludes: {
     "/email/guide/[token]": ["./content/planning-guide/guide.txt"],
     "/profile/guide": ["./content/planning-guide/guide.txt"],
+    // 3-day itinerary PDFs: served only through these routes, never from public/.
+    "/email/itinerary/[token]": ["./content/itineraries/*.pdf"],
+    "/guides/[city]/pdf": ["./content/itineraries/*.pdf"],
   },
   async headers() {
     return [

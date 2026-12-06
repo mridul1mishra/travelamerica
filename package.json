@@ -16,6 +16,7 @@
     "test:hotel-ratings": "node --test tests/unit/google-hotel-ratings.test.mjs tests/unit/google-hotel-rating-providers.test.mjs tests/unit/google-hotel-rating-budget.test.mjs",
     "test:members": "node --test tests/unit/member*.test.mjs",
     "test:visits": "node --test tests/unit/visit-collect.test.mjs",
+    "test:itineraries": "node --test tests/unit/itinerary-links.test.mjs",
     "test:planning-guide": "node --test tests/unit/planning-guide.test.mjs tests/unit/email-link-token.test.mjs",
     "prepare": "cp scripts/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit || true",
     "import:nyc-hotels": "node scripts/import-nyc-hotels.mjs",

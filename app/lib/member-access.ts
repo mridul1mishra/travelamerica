@@ -20,6 +20,8 @@ export function safeMemberReturnTo(value: string | null | undefined): string {
   }
 
   if (value === "/profile" || value === "/profile/guide" || /^\/api\/hotel-prices\/[1-9]\d*$/.test(value)) return value;
+  // The 3-day itinerary pages (where expired email links send members to sign in).
+  if (/^\/guides\/(nyc|orlando)$/.test(value)) return value;
   if (/^\/destination\/(nyc|la|orlando|lasvegas)\/hotel(?:\/[1-9]\d*)?(?:\?.*)?$/.test(value)) {
     return value;
   }
