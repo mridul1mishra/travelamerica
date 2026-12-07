@@ -20,7 +20,7 @@ const orlandoNeighborhoods: Neighborhood[] = [
     why: "30-min Early Park Entry every day — the most valuable perk in Orlando for serious Disney visitors.",
     image: "/data/majorcities/losangeles/assets/bestareas/disney.jpg",
     color: "var(--tint-blue)",
-    safety: "ðŸŸ¢ Very Safe",
+    safety: "🟢 Very Safe",
     vibe: "Family-friendly, immersive, convenient",
     transit: "Free Skyliner, buses, monorail",
     bestFor: ["Disney-focused trips", "Families", "Guests maximizing park time"],
@@ -34,7 +34,7 @@ const orlandoNeighborhoods: Neighborhood[] = [
     why: "30–50% cheaper than Disney resorts with free Disney shuttle — the smart value play.",
     image: "/data/majorcities/losangeles/assets/bestareas/lakebuena.jpg",
     color: "var(--tint-green)",
-    safety: "ðŸŸ¢ Safe",
+    safety: "🟢 Safe",
     vibe: "Convenient, budget-friendly, family-focused",
     transit: "Free Disney shuttle, 10-min drive",
     bestFor: ["Budget-conscious Disney visitors", "Families", "Value seekers"],
@@ -48,7 +48,7 @@ const orlandoNeighborhoods: Neighborhood[] = [
     why: "1-hour Early Park Admission to Harry Potter areas — genuinely valuable on busy days.",
     image: "/data/majorcities/losangeles/assets/bestareas/howgart.jpg",
     color: "var(--tint-purple)",
-    safety: "ðŸŸ¢ Very Safe",
+    safety: "🟢 Very Safe",
     vibe: "Themed, fun, walkable to parks",
     transit: "Walk to Universal parks",
     bestFor: ["Universal-focused trips", "Harry Potter fans", "Couples"],
@@ -62,7 +62,7 @@ const orlandoNeighborhoods: Neighborhood[] = [
     why: "Central location between parks with the best budget hotel density in Orlando.",
     image: "/data/majorcities/losangeles/assets/bestareas/universal.jpg",
     color: "var(--tint-yellow)",
-    safety: "ðŸŸ¢ Safe",
+    safety: "🟢 Safe",
     vibe: "Touristy, central, walkable to dining",
     transit: "Free shuttle options to both parks",
     bestFor: ["Budget trips", "Flexible itineraries", "Visitors splitting time across parks"],
@@ -123,10 +123,10 @@ export default function OrlandoBestAreasClient() {
           "Budget strategies that actually work",
         ]}
         cards={[
-          { icon: "ðŸ°", title: "For Disney", description: "On-site perks, Early Entry, and the best resort tiers explained.", cta: "Disney guide" },
-          { icon: "ðŸ§™", title: "For Universal", description: "Harry Potter Early Admission and on-site hotel value compared.", cta: "Universal guide" },
-          { icon: "ðŸ’¸", title: "On a Budget", description: "I-Drive and Kissimmee options - real savings without sacrificing access.", cta: "Budget guide" },
-          { icon: "ðŸ‘¨â€ðŸ‘©â€ðŸ‘§", title: "For Families", description: "Which areas work best for kids - parks, pools, and early bedtimes.", cta: "Family guide" },
+          { icon: "🏰", title: "For Disney", description: "On-site perks, Early Entry, and the best resort tiers explained.", cta: "Disney guide" },
+          { icon: "🧙", title: "For Universal", description: "Harry Potter Early Admission and on-site hotel value compared.", cta: "Universal guide" },
+          { icon: "💸", title: "On a Budget", description: "I-Drive and Kissimmee options - real savings without sacrificing access.", cta: "Budget guide" },
+          { icon: "👨‍👩‍👧", title: "For Families", description: "Which areas work best for kids - parks, pools, and early bedtimes.", cta: "Family guide" },
         ]}
       />
       <SectionSafestNeighborhoods
