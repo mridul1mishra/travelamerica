@@ -478,6 +478,13 @@ function offerForSource(source?: string): SignupOffer {
  * The itinerary button: the member's personal link (opens the PDF for 30 days without signing in),
  * or, without a member ID, the itinerary page where members sign in to download it.
  */
+/** What a signup from this source is promised (the welcome email's heading and list), for /register to show. */
+export function signupOfferSummary(source?: string): { heading: string; bullets: string[] } {
+  const checklist = checklistForSource(source);
+  const offer = checklist ? checklistOffer(checklist, (source ?? '').toLowerCase()) : offerForSource(source);
+  return { heading: offer.heading, bullets: offer.bullets };
+}
+
 export function itineraryButtonUrl(city: ItineraryCity, memberId?: string): string {
   try {
     if (memberId) return `${siteUrl}${itineraryLinkPath(memberId, city)}`;

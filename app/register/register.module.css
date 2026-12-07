@@ -1,0 +1,56 @@
+/* /register: the guide they're getting beside the form. Desktop: offer | form, with "how it works" under
+   the offer. Phone: offer, form, then how it works. Brand: ink #172033, rust #8b3f31, green #2f6b4f. */
+main.main { align-items: flex-start; padding-top: 160px; }
+.layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+  grid-template-areas: "offer form" "details form" "extras form" ". form"; grid-template-rows: auto auto auto 1fr;
+  align-items: start; gap: 22px 36px;
+  width: 100%; max-width: 980px;
+}
+.offer { grid-area: offer; }
+.layout .formCard { grid-area: form; max-width: none; }
+.layout .formCard h1 { font-size: clamp(1.6rem, 3.4vw, 2.05rem); }
+.details { grid-area: details; }
+.details .subhead { margin-top: 0; }
+.extras { grid-area: extras; }
+
+.panel { color: #172033; }
+.panel > p:first-child { margin-top: 0; }
+.guideHead { display: flex; gap: 18px; align-items: flex-start; margin-top: 14px; }
+.preview {
+  flex: none; width: 120px; height: auto; border-radius: 6px; background: #fff;
+  box-shadow: 0 1px 2px rgba(23, 32, 51, 0.12), 0 12px 28px rgba(23, 32, 51, 0.16); transform: rotate(-2deg);
+}
+.badge { display: inline-block; margin: 2px 0 8px; padding: 3px 9px; border-radius: 999px; background: #e7f2ec; color: #2f6b4f; font-size: 0.72rem; font-weight: 700; }
+.guideTitle { margin: 0 0 6px; font-size: clamp(1.3rem, 3vw, 1.6rem); line-height: 1.2; letter-spacing: -0.02em; }
+.guideText { margin: 0; color: #576277; font-size: 0.9rem; line-height: 1.6; }
+.subhead { margin: 22px 0 10px; font-size: 0.8rem; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: #435066; }
+.ticks { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; font-size: 0.9rem; line-height: 1.5; }
+.ticks li { position: relative; padding-left: 26px; }
+.ticks li::before { content: "✓"; position: absolute; left: 0; top: 0; color: #2f6b4f; font-weight: 800; }
+.ticks b { font-weight: 700; }
+.delivery { margin: 16px 0 0; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid rgba(23, 32, 51, 0.1); color: #435066; font-size: 0.84rem; line-height: 1.55; }
+.bonus { display: flex; gap: 14px; align-items: center; margin-top: 18px; padding: 12px 14px; border-radius: 10px; background: #fff; border: 1px solid rgba(23, 32, 51, 0.1); }
+.bonus p { margin: 0; color: #435066; font-size: 0.86rem; line-height: 1.5; }
+.previewSmall { flex: none; width: 56px; height: auto; border-radius: 4px; box-shadow: 0 6px 14px rgba(23, 32, 51, 0.15); }
+
+.extras .subhead { margin-top: 0; }
+.steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps li { position: relative; display: grid; padding-left: 40px; counter-increment: step; font-size: 0.88rem; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 28px; height: 28px;
+  border-radius: 50%; background: #172033; color: #fff; font-size: 0.8rem; font-weight: 800;
+}
+.steps span { color: #576277; font-size: 0.84rem; }
+.trust { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.trust li { padding: 5px 10px; border-radius: 999px; background: #ebe5d9; color: #435066; font-size: 0.75rem; font-weight: 650; }
+
+@media (max-width: 820px) {
+  main.main { padding-top: 120px; }
+  .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "offer" "form" "details" "extras"; grid-template-rows: none; max-width: 520px; gap: 22px; }
+  .preview { width: 92px; }
+}
+@media (max-width: 420px) {
+  .guideHead { gap: 14px; }
+  .preview { width: 76px; }
+}
