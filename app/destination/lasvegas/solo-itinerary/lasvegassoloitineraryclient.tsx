@@ -6,6 +6,7 @@ import styles from './lasvegassoloitinerary.module.css';
 import Footer from "@/app/components/Header/Footer/footer";
 import BookingCTA from './components/BookingCTA/BookingCTA';
 import FAQ from "./components/FAQ/FAQ";
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 interface FaqItem {
   id?: string;
@@ -34,6 +35,15 @@ export default function LasVegasSoloItineraryClient({ grouped }: SoloItineraryCl
           <p className={styles.introText}>A solo-friendly route built around walkable days, easy food stops, safe late-night movement, and one desert escape.</p>
         </div>
       </section>
+      <EmailSignup
+        source="lasvegas-solo-itinerary"
+        city="Las Vegas"
+        headline="Get the free 3-day Las Vegas itinerary"
+        subheadline="A printable day-by-day plan: the Center Strip on foot, Downtown and Fremont Street, then Red Rock Canyon, with Monorail and car options, costs and a budget."
+        buttonLabel="Send me the itinerary"
+        offerName="3-day Las Vegas itinerary"
+        successMessage="Your 3-day Las Vegas itinerary is on its way."
+      />
       <section className={styles.splitSection}>
         <div className={styles.imageWrapper}>
           <Image

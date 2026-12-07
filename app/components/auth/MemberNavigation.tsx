@@ -2,18 +2,24 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { UserRound } from "lucide-react";
 import { authClient } from "@/app/lib/auth-client";
 import { memberRegisterUrl, memberSignInUrl } from "@/app/lib/member-access";
+import { cityHotelsPathFor } from "@/app/lib/guide-source";
 import { useMember } from "./MemberProvider";
 import styles from "./MemberNavigation.module.css";
 
-export default function MemberNavigation({ onNavigate, returnTo, action }: {
+export default function MemberNavigation({ onNavigate, returnTo: returnToProp, action }: {
   onNavigate?: () => void;
   returnTo?: string;
   action?: "rating" | "prices";
 }) {
   const { member, pending, name, email, invalidate, refresh } = useMember();
+  // On a city page without its own return link, sign-in and sign-up come back to that city's hotels,
+  // and a new member gets that city's welcome email (guideSourceFromRegisterUrl).
+  const pathname = usePathname();
+  const returnTo = returnToProp ?? cityHotelsPathFor(pathname);
   const [signingOut, setSigningOut] = useState(false);
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);

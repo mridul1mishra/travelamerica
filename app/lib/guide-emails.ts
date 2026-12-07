@@ -206,10 +206,57 @@ function laOffer(source: string): SignupOffer {
   return offer;
 }
 
+// Las Vegas signups (sources start with "lasvegas-", see app/lib/guide-source.ts) get the Las Vegas pack:
+// Las Vegas links only. No safety-guide link: that page still lists "areas to avoid" (docs/Pending/pending-guides.md).
+function lasVegasOffer(source: string): SignupOffer {
+  const offer: SignupOffer = {
+    subject: 'Your Las Vegas planning pack is ready',
+    preheader: 'Your 3-day Las Vegas itinerary PDF is inside, plus the Las Vegas guide links that match what you requested.',
+    heading: 'Your Las Vegas planning pack is ready',
+    intro:
+      'Thanks for signing up. Start with the printable 3-day Las Vegas itinerary PDF: the Center Strip on foot, Downtown and Fremont Street, then Red Rock Canyon, with Monorail, rideshare and car options. Then use the guide links below to plan the part of your trip you were researching.',
+    bullets: [
+      'A printable 3-day Las Vegas itinerary PDF',
+      'What to book ahead, and how to get around each day',
+      'A packing list and a budget breakdown',
+      'Solo safety notes for this route',
+    ],
+    primaryLabel: 'Download the 3-day Las Vegas itinerary PDF',
+    secondaryHeading: 'Useful next reads',
+    secondaryText: 'These are the most relevant Las Vegas planning guides based on where you signed up.',
+    secondaryLinks: [
+      guideLink('Open the Las Vegas solo itinerary', '/destination/lasvegas/solo-itinerary'),
+      guideLink('Compare the best areas to stay in Las Vegas', '/destination/lasvegas/best-areas-to-stay'),
+      guideLink('Browse things to do in Las Vegas', '/destination/lasvegas/things-to-do'),
+    ],
+  };
+  if (source.includes('best-areas')) {
+    offer.secondaryLinks = [
+      guideLink('Compare the best areas to stay in Las Vegas', '/destination/lasvegas/best-areas-to-stay'),
+      guideLink('Getting around the Strip', '/destination/lasvegas/strip-transportation-map'),
+      guideLink('Browse things to do in Las Vegas', '/destination/lasvegas/things-to-do'),
+    ];
+  } else if (source.includes('things-to-do')) {
+    offer.secondaryLinks = [
+      guideLink('Browse things to do in Las Vegas', '/destination/lasvegas/things-to-do'),
+      guideLink('Open the Las Vegas solo itinerary', '/destination/lasvegas/solo-itinerary'),
+      guideLink('Compare the best areas to stay in Las Vegas', '/destination/lasvegas/best-areas-to-stay'),
+    ];
+  } else if (source.includes('solo-trip')) {
+    offer.secondaryLinks = [
+      guideLink('Read the solo trip to Las Vegas guide', '/destination/lasvegas/solo-trip-to-lasvegas'),
+      guideLink('Open the Las Vegas solo itinerary', '/destination/lasvegas/solo-itinerary'),
+      guideLink('Compare the best areas to stay in Las Vegas', '/destination/lasvegas/best-areas-to-stay'),
+    ];
+  }
+  return offer;
+}
+
 function offerForSource(source?: string): SignupOffer {
   const normalizedSource = (source ?? '').toLowerCase();
   if (cityForSource(normalizedSource) === 'orlando') return orlandoOffer(normalizedSource);
   if (cityForSource(normalizedSource) === 'la') return laOffer(normalizedSource);
+  if (cityForSource(normalizedSource) === 'lasvegas') return lasVegasOffer(normalizedSource);
 
   const defaultLinks = [
     guideLink('Open the 3-day NYC solo itinerary', '/destination/nyc/solo-itinerary'),
@@ -542,8 +589,9 @@ type Db = { query: (sql: string, values?: unknown[]) => Promise<{ rows: Array<Re
 /** Send the welcome guide and start the drip series (drip_step 2 = first follow-up is next). */
 export async function startGuideEmails(db: Db, id: string, email: string, source: string): Promise<boolean> {
   const accepted = await sendWelcomeEmail(email, source, id);
-  if (accepted && (checklistForSource(source) === 'la' || cityForSource(source) === 'la')) {
-    // The drip series (app/api/drip) is about planning NYC, so LA signups (checklist or itinerary) finish after the welcome email.
+  if (accepted && (checklistForSource(source) === 'la' || cityForSource(source) === 'la' || cityForSource(source) === 'lasvegas')) {
+    // The drip series (app/api/drip) is about planning NYC, so LA signups (checklist or itinerary) and Las Vegas
+    // signups finish after the welcome email.
     await db.query(
       `UPDATE member_user SET drip_step = 6, updated_at = NOW()
        WHERE id = $1 AND drip_step <= 1 AND unsubscribed_at IS NULL`,

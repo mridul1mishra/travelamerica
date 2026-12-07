@@ -9,6 +9,7 @@ import SoloTripIntro from "./components/SoloTripIntro/SoloTripIntro";
 import SectionSafestNeighborhoods from "./components/SectionSafestNeighborhoods/SectionSafestNeighborhoods";
 import NeighborhoodRankingCards, { Neighborhood } from "./components/NeighborhoodRankingCards/NeighborhoodRankingCards";
 import faqData from "@/content/destination/lasvegas/bestplacetostay/faqsection.json";
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 const lasvegasNeighborhoods: Neighborhood[] = [
   {
@@ -173,6 +174,15 @@ export default function LasVegasBestAreasClient() {
         ]}
         tip="Wherever you stay, plan your late-night route back to the hotel before you go out."
         warning="Check recent local advice and your hotel's surroundings before booking, and avoid unfamiliar areas late at night."
+      />
+      <EmailSignup
+        source="lasvegas-best-areas-to-stay"
+        city="Las Vegas"
+        headline="Get the free 3-day Las Vegas itinerary"
+        subheadline="A printable 3-day route to test hotel locations against, planned from a Center Strip base with Monorail and rideshare options."
+        buttonLabel="Send me the itinerary"
+        offerName="3-day Las Vegas itinerary"
+        successMessage="Your 3-day Las Vegas itinerary is on its way."
       />
       <NeighborhoodRankingCards cityName="Las Vegas" neighborhoods={lasvegasNeighborhoods} />
       <section aria-labelledby="areas-lv" className={styles.section}>

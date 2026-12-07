@@ -24,6 +24,7 @@ import SoloLasVegasQa from './components/aisnippet/cardqanda';
 import SoloTripNarrative from './components/solotripnarrative/SoloTripNarrative';
 import BookingCTA from './components/BookingCTA/BookingCTA';
 import HeroSection from './components/herosection/HeroSection';
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 
 export default function SoloTripToLasVegasClient() {
@@ -33,6 +34,15 @@ export default function SoloTripToLasVegasClient() {
         <>
         <LasVegasNavHeader />
         <HeroSection />
+        <EmailSignup
+          source="lasvegas-solo-trip-to-lasvegas"
+          city="Las Vegas"
+          headline="Get the free 3-day Las Vegas itinerary"
+          subheadline="A printable 3-day route for a first solo trip, with Monorail and rideshare tips, solo safety notes and a budget."
+          buttonLabel="Send me the itinerary"
+          offerName="3-day Las Vegas itinerary"
+          successMessage="Your 3-day Las Vegas itinerary is on its way."
+        />
         <BookingCTA variant="slim" text="Book your Las Vegas trip →" href="/destination/lasvegas/flight?from=solo-trip-to-lasvegas" label="Book your trip" />
         <QuickActionBar />
         <InfoSection sections={sectionsData.sections} />

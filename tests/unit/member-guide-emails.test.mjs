@@ -47,6 +47,13 @@ test("the guide topic comes from the /register link a guide box sent the visitor
   assert.equal(field(users(f)[0], "guideEmailsSource", "guide_emails_source"), "nyc-safety-guide-checklist");
 });
 
+test("without a guide box, the guide matches the city of the hotel page they registered from", async () => {
+  const f = fixture();
+  assert.equal((await f.request("/sign-up/email", { name: "Morgan Taylor", email, password },
+    `${baseURL}/register?next=%2Fdestination%2Flasvegas%2Fhotel%2F12&action=prices`)).status, 200);
+  assert.equal(field(users(f)[0], "guideEmailsSource", "guide_emails_source"), "lasvegas-register");
+});
+
 test("an unusable source falls back to the general guide", async () => {
   const f = fixture();
   assert.equal((await f.request("/sign-up/email", { name: "Morgan Taylor", email, password },

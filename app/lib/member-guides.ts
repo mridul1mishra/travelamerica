@@ -5,7 +5,7 @@
 const PLANNING_GUIDE_PDF = "/profile/guide/pdf";
 
 export type MemberGuide = {
-  id: string; city: string | null; title: string; cover: "orlando" | "nyc" | "la" | "plan" | "soon"; label: string;
+  id: string; city: string | null; title: string; cover: "orlando" | "nyc" | "la" | "lasvegas" | "plan" | "soon"; label: string;
   description: string; meta: string; href?: string; buttonLabel?: string; pdfHref?: string; comingSoon?: boolean;
 };
 export type PlacedGuide = MemberGuide & { tag?: "sent" | "trip" };
@@ -20,6 +20,9 @@ export const MEMBER_GUIDES: MemberGuide[] = [
   { id: "itinerary-la", city: "la", title: "LA 3-Day Itinerary", cover: "la", label: "Los Angeles · 3 days",
     description: "Hollywood and Griffith Observatory, Santa Monica and Venice, then Downtown. Metro and car options, costs and a budget.",
     meta: "PDF · 7 pages", href: "/guides/la/pdf", buttonLabel: "View itinerary" },
+  { id: "itinerary-lasvegas", city: "lasvegas", title: "Las Vegas 3-Day Itinerary", cover: "lasvegas", label: "Las Vegas · 3 days",
+    description: "The Center Strip on foot, Downtown and Fremont Street, then Red Rock Canyon. Monorail and car options, costs and a budget.",
+    meta: "PDF · 7 pages", href: "/guides/lasvegas/pdf", buttonLabel: "View itinerary" },
   { id: "planning-guide", city: null, title: "Planning Guide", cover: "plan", label: "All four cities",
     description: "How to plan a trip to New York, Los Angeles, Orlando or Las Vegas: when to go, where to stay, getting around.",
     meta: "Web + PDF", href: "/profile/guide", buttonLabel: "Read online", pdfHref: PLANNING_GUIDE_PDF },

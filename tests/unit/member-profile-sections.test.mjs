@@ -73,15 +73,19 @@ test("answers are checked against the config", () => {
 
 test("guides: requested first, then the next-trip city, then everything else", () => {
   const ids = ({ top, more }) => [top.map((g) => `${g.id}:${g.tag ?? ""}`), more.map((g) => g.id)];
-  assert.deepEqual(ids(orderGuides("orlando", null)), [["itinerary-orlando:sent"], ["itinerary-nyc", "itinerary-la", "planning-guide", "safety-checklist-nyc", "safety-checklist-la"]]);
-  assert.deepEqual(ids(orderGuides("orlando", "nyc")), [["itinerary-orlando:sent", "itinerary-nyc:trip"], ["itinerary-la", "planning-guide", "safety-checklist-nyc", "safety-checklist-la"]]);
-  assert.deepEqual(ids(orderGuides("nyc", "nyc")), [["itinerary-nyc:sent"], ["itinerary-orlando", "itinerary-la", "planning-guide", "safety-checklist-nyc", "safety-checklist-la"]]);
-  // A trip city without its own guide yet (Las Vegas) doesn't add a card.
-  assert.deepEqual(ids(orderGuides("nyc", "lasvegas")), [["itinerary-nyc:sent"], ["itinerary-orlando", "itinerary-la", "planning-guide", "safety-checklist-nyc", "safety-checklist-la"]]);
+  const rest = ["planning-guide", "safety-checklist-nyc", "safety-checklist-la"];
+  assert.deepEqual(ids(orderGuides("orlando", null)), [["itinerary-orlando:sent"], ["itinerary-nyc", "itinerary-la", "itinerary-lasvegas", ...rest]]);
+  assert.deepEqual(ids(orderGuides("orlando", "nyc")), [["itinerary-orlando:sent", "itinerary-nyc:trip"], ["itinerary-la", "itinerary-lasvegas", ...rest]]);
+  assert.deepEqual(ids(orderGuides("nyc", "nyc")), [["itinerary-nyc:sent"], ["itinerary-orlando", "itinerary-la", "itinerary-lasvegas", ...rest]]);
   // No requested guide and no trip: the itineraries lead, untagged.
-  assert.deepEqual(ids(orderGuides(null, null)), [["itinerary-orlando:", "itinerary-nyc:"], ["itinerary-la", "planning-guide", "safety-checklist-nyc", "safety-checklist-la"]]);
-  assert.deepEqual(ids(orderGuides(null, "nyc")), [["itinerary-nyc:trip"], ["itinerary-orlando", "itinerary-la", "planning-guide", "safety-checklist-nyc", "safety-checklist-la"]]);
-  // LA has its own itinerary now: an LA signup gets it as "Sent to you", an LA trip as "For your next trip".
-  assert.deepEqual(ids(orderGuides("la", null)), [["itinerary-la:sent"], ["itinerary-orlando", "itinerary-nyc", "planning-guide", "safety-checklist-nyc", "safety-checklist-la"]]);
-  assert.deepEqual(ids(orderGuides("nyc", "la")), [["itinerary-nyc:sent", "itinerary-la:trip"], ["itinerary-orlando", "planning-guide", "safety-checklist-nyc", "safety-checklist-la"]]);
+  assert.deepEqual(ids(orderGuides(null, null)), [["itinerary-orlando:", "itinerary-nyc:"], ["itinerary-la", "itinerary-lasvegas", ...rest]]);
+  assert.deepEqual(ids(orderGuides(null, "nyc")), [["itinerary-nyc:trip"], ["itinerary-orlando", "itinerary-la", "itinerary-lasvegas", ...rest]]);
+  // LA has its own itinerary: an LA signup gets it as "Sent to you", an LA trip as "For your next trip".
+  assert.deepEqual(ids(orderGuides("la", null)), [["itinerary-la:sent"], ["itinerary-orlando", "itinerary-nyc", "itinerary-lasvegas", ...rest]]);
+  assert.deepEqual(ids(orderGuides("nyc", "la")), [["itinerary-nyc:sent", "itinerary-la:trip"], ["itinerary-orlando", "itinerary-lasvegas", ...rest]]);
+  // So does Las Vegas now.
+  assert.deepEqual(ids(orderGuides("lasvegas", null)), [["itinerary-lasvegas:sent"], ["itinerary-orlando", "itinerary-nyc", "itinerary-la", ...rest]]);
+  assert.deepEqual(ids(orderGuides("nyc", "lasvegas")), [["itinerary-nyc:sent", "itinerary-lasvegas:trip"], ["itinerary-orlando", "itinerary-la", ...rest]]);
+  // A trip city without its own guide doesn't add a card.
+  assert.deepEqual(ids(orderGuides("nyc", "not-sure")), [["itinerary-nyc:sent"], ["itinerary-orlando", "itinerary-la", "itinerary-lasvegas", ...rest]]);
 });

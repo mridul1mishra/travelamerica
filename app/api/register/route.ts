@@ -5,6 +5,7 @@ import {
   checkRegistrationCode, finishRegistration, firstFailureAlert, registrationAvailable, resendRegistrationCode,
   startRegistration, type RegistrationResult,
 } from "@/app/lib/pending-registration";
+import { guideSourceFromRegisterUrl } from "@/app/lib/guide-source";
 
 // Registration held in Upstash until the email is verified (see app/lib/pending-registration.ts).
 // POST { action: "start", name, email, password, phone? } -> emails a code
@@ -25,14 +26,9 @@ function clientIp(request: Request): string | null {
   return /^[0-9a-f.:]{3,45}$/i.test(ip) ? ip : null;
 }
 
-/** Which guide a new member gets: ?source= on the /register page they signed up from. */
+/** Which guide a new member gets: ?source= on the /register page they signed up from, else its ?next= city. */
 function guideSource(request: Request): string {
-  try {
-    const source = new URL(request.headers.get("referer") ?? "").searchParams.get("source")?.trim().toLowerCase() ?? "";
-    return /^[a-z0-9][a-z0-9-]{0,79}$/.test(source) ? source : "register";
-  } catch {
-    return "register";
-  }
+  return guideSourceFromRegisterUrl(request.headers.get("referer"));
 }
 
 const validEmail = (email: string) => email.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);

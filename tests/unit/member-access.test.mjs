@@ -70,9 +70,10 @@ test("checklist return links bring members back to the NYC or LA safety checklis
   assert.equal(memberSignInUrl("/guides/checklists/la"), "/signin?next=%2Fguides%2Fchecklists%2Fla");
 });
 
-test("the LA itinerary sign-in page is a valid return link", () => {
+test("the LA and Las Vegas itinerary sign-in pages are valid return links", () => {
   assert.equal(safeMemberReturnTo("/guides/la"), "/guides/la");
-  assert.equal(safeMemberReturnTo("/guides/lasvegas"), MEMBER_RETURN_TO);
+  assert.equal(safeMemberReturnTo("/guides/lasvegas"), "/guides/lasvegas");
+  for (const value of ["/guides/miami", "/guides/lasvegas/x", "/guides/lasvegas?x=1"]) assert.equal(safeMemberReturnTo(value), MEMBER_RETURN_TO, value);
 });
 
 test("sign-in and register pages say which guide the visitor is signing in for", async () => {
@@ -82,6 +83,7 @@ test("sign-in and register pages say which guide the visitor is signing in for",
   assert.equal(memberReturnPurpose("/guides/nyc"), "your free NYC 3-day itinerary");
   assert.equal(memberReturnPurpose("/guides/orlando"), "your free Orlando 3-day itinerary");
   assert.equal(memberReturnPurpose("/guides/la"), "your free LA 3-day itinerary");
+  assert.equal(memberReturnPurpose("/guides/lasvegas"), "your free Las Vegas 3-day itinerary");
   assert.equal(memberReturnPurpose("/profile/guide"), "your free travel planning guide");
   for (const hotelOrHome of ["/profile", MEMBER_RETURN_TO, "/destination/la/hotel", "/api/hotel-prices/42"]) {
     assert.equal(memberReturnPurpose(hotelOrHome), null, hotelOrHome);

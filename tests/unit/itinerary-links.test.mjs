@@ -6,7 +6,7 @@ import { loadTypescriptModule } from "./load-typescript-module.mjs";
 process.env.EMAIL_LINK_SECRET = "itinerary-link-test-secret-with-at-least-32-characters";
 process.env.UNSUBSCRIBE_SECRET ??= "unsubscribe-test-secret-with-at-least-32-characters-x";
 process.env.BETTER_AUTH_SECRET ??= "auth-test-secret-with-at-least-32-characters-1234567";
-const { guideSourceFor, cityForSource } = await loadTypescriptModule("../../app/lib/guide-source.ts");
+const { guideSourceFor, cityForSource, checklistForSource, guideSourceFromRegisterUrl, cityHotelsPathFor } = await loadTypescriptModule("../../app/lib/guide-source.ts");
 const { itineraryLinkPath, itineraryForEmailId, ITINERARIES, isItineraryCity } = await loadTypescriptModule("../../app/lib/itineraries.ts", { resolveImports: true });
 const { readEmailLinkToken } = await loadTypescriptModule("../../app/lib/email-link-token.ts");
 const { sendWelcomeEmail } = await loadTypescriptModule("../../app/lib/guide-emails.ts", { resolveImports: true });
@@ -39,9 +39,10 @@ test("tampered or other-email tokens never open an itinerary", () => {
   const forged = token.replace(".itin-nyc.", ".itin-orlando.");
   assert.equal(readEmailLinkToken(forged, { now }).status, "invalid");
   assert.equal(itineraryForEmailId("O0"), null, "the planning guide link is not an itinerary link");
-  assert.equal(isItineraryCity("lasvegas"), false);
+  assert.equal(isItineraryCity("lasvegas"), true);
   assert.equal(isItineraryCity("la"), true);
-  assert.deepEqual(Object.keys(ITINERARIES).sort(), ["la", "nyc", "orlando"]);
+  assert.equal(isItineraryCity("miami"), false);
+  assert.deepEqual(Object.keys(ITINERARIES).sort(), ["la", "lasvegas", "nyc", "orlando"]);
 });
 
 async function capturedEmail(source, memberId) {
@@ -87,7 +88,7 @@ test("LA boxes send an la- source; LA signups get the LA itinerary, never NYC", 
   assert.equal(cityForSource("la-best-areas-to-stay"), "la");
   assert.equal(cityForSource("orlando-solo-itinerary"), "orlando");
   assert.equal(cityForSource("solo-itinerary"), "nyc", "unprefixed sources stay NYC");
-  assert.equal(cityForSource("lasvegas-safety-guide"), "nyc", "Las Vegas has no itinerary yet; 'lasvegas' is not 'la-'");
+  assert.equal(cityForSource("lasvegas-safety-guide"), "lasvegas", "'lasvegas-' is not 'la-'");
 });
 
 test("LA signups get the LA email with a personal LA link and only LA guide links", async () => {
@@ -112,4 +113,74 @@ test("LA checklist signups still get the checklist, not the LA itinerary", async
 test("without a member ID the LA button points to the LA sign-in page", async () => {
   const email = await capturedEmail("la-things-to-do");
   assert.equal(buttonLink(email.html_body), "https://www.travelsamericas.com/guides/la");
+});
+
+test("Las Vegas boxes send a lasvegas- source that never mixes with LA", () => {
+  assert.equal(guideSourceFor("solo-itinerary", "Las Vegas"), "lasvegas-solo-itinerary");
+  assert.equal(guideSourceFor("lasvegas-things-to-do", "Las Vegas"), "lasvegas-things-to-do");
+  for (const s of ["lasvegas-solo-itinerary", "lasvegas-solo-trip-to-lasvegas", "lasvegas-best-areas-to-stay", "lasvegas-things-to-do"]) {
+    assert.equal(cityForSource(s), "lasvegas", s);
+    assert.equal(checklistForSource(s), null, s);
+  }
+  assert.equal(cityForSource("la-solo-itinerary"), "la");
+  assert.equal(checklistForSource("lasvegas-safety-checklist"), null, "Las Vegas has no checklist: never the NYC one");
+  assert.equal(cityForSource("safety-guide"), "nyc", "unprefixed hotel sources are unchanged");
+});
+
+test("Las Vegas signups get the Las Vegas email with a personal Las Vegas link and only Las Vegas guide links", async () => {
+  for (const source of ["lasvegas-solo-itinerary", "lasvegas-solo-trip-to-lasvegas", "lasvegas-best-areas-to-stay", "lasvegas-things-to-do"]) {
+    const email = await capturedEmail(source, "member_lv1");
+    assert.equal(email.subject, "Your Las Vegas planning pack is ready", source);
+    assert.doesNotMatch(email.html_body, /NYC|New York|Los Angeles|Orlando|Empire State|safety-guide/, source);
+    const link = buttonLink(email.html_body);
+    assert.match(link, /^https:\/\/www\.travelsamericas\.com\/email\/itinerary\//);
+    assert.equal(itineraryForEmailId(readEmailLinkToken(link.split("/email/itinerary/")[1]).claims.emailId), "lasvegas");
+    const links = [...email.html_body.matchAll(/href="https:\/\/www\.travelsamericas\.com(\/destination\/[^"]+)"/g)].map((m) => m[1]);
+    assert.ok(links.length >= 3 && links.every((l) => l.startsWith("/destination/lasvegas/")), `${source}: ${links}`);
+  }
+});
+
+test("without a member ID the Las Vegas button points to the Las Vegas sign-in page", async () => {
+  const email = await capturedEmail("lasvegas-things-to-do");
+  assert.equal(buttonLink(email.html_body), "https://www.travelsamericas.com/guides/lasvegas");
+});
+
+test("sign-ups without a guide box get the welcome email for the city they came from", async () => {
+  const reg = (q) => guideSourceFromRegisterUrl(`https://www.travelsamericas.com/register?${q}`);
+  const next = (path) => reg(new URLSearchParams({ next: path }).toString());
+  // Hotel pages (rating and price buttons) and the menu on city pages send ?next=/destination/<city>/hotel...
+  assert.equal(next("/destination/la/hotel/42"), "la-register");
+  assert.equal(next("/destination/la/hotel"), "la-register");
+  assert.equal(next("/destination/lasvegas/hotel/7?from=safety-guide"), "lasvegas-register");
+  assert.equal(next("/destination/orlando/hotel"), "orlando-register");
+  assert.equal(next("/destination/nyc/hotel/3"), "register", "NYC is unchanged");
+  // Itinerary and checklist sign-in pages.
+  assert.equal(next("/guides/la"), "la-register");
+  assert.equal(next("/guides/lasvegas"), "lasvegas-register");
+  assert.equal(next("/guides/checklists/la"), "la-checklist-register");
+  assert.equal(next("/guides/checklists/nyc"), "checklist-register");
+  for (const other of ["/profile", "/destination/la/things-to-do", "/destination/lahotel", "/destination/la/hotelx", "/guides/la/pdf", "https://evil.example/destination/la/hotel"]) {
+    assert.equal(next(other), "register", other);
+  }
+  // A guide box source always wins; a bad one is ignored, as before.
+  assert.equal(reg("source=lasvegas-things-to-do&next=%2Fdestination%2Fla%2Fhotel"), "lasvegas-things-to-do");
+  assert.equal(reg("source=%3Cscript%3E&next=%2Fdestination%2Fla%2Fhotel"), "register");
+  assert.equal(guideSourceFromRegisterUrl(null), "register");
+  assert.equal(guideSourceFromRegisterUrl("not a url"), "register");
+
+  // Each of those sources gets the right welcome email.
+  assert.equal(cityForSource("la-register"), "la");
+  assert.equal(cityForSource("lasvegas-register"), "lasvegas");
+  assert.equal(checklistForSource("la-checklist-register"), "la");
+  assert.equal(checklistForSource("checklist-register"), "nyc");
+  assert.equal((await capturedEmail("la-register", "member_r1")).subject, "Your Los Angeles planning pack is ready");
+  assert.equal((await capturedEmail("lasvegas-register", "member_r2")).subject, "Your Las Vegas planning pack is ready");
+  assert.equal((await capturedEmail("la-checklist-register", "member_r3")).subject, "Your LA safety checklist is ready");
+});
+
+test("the menu on a city page returns to that city's hotels", () => {
+  assert.equal(cityHotelsPathFor("/destination/la/things-to-do"), "/destination/la/hotel");
+  assert.equal(cityHotelsPathFor("/destination/lasvegas"), "/destination/lasvegas/hotel");
+  assert.equal(cityHotelsPathFor("/destination/nyc/nyc-safety-guide"), "/destination/nyc/hotel");
+  for (const p of ["/", "/profile", "/destination/lahotel", null, undefined]) assert.equal(cityHotelsPathFor(p), undefined, String(p));
 });

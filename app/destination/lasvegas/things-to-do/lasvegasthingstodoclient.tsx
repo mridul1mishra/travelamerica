@@ -5,6 +5,7 @@ import styles from './lasvegasthingstodo.module.css';
 import LasVegasNavHeader from '../solo-trip-to-lasvegas/components/lasvegasnavheader/LasVegasNavHeader';
 import Footer from '../../../../app/components/Header/Footer/footer';
 import BookingCTA from './components/BookingCTA/BookingCTA';
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 const categories = [
   { title: 'Shows & Residencies', blurb: 'Choose a headline show such as "O" at Bellagio or "Mystère" at Treasure Island, or check the residency calendars at Caesars Palace, Park MGM and Sphere. Reserve ahead when a particular performance matters; availability and prices depend on the show, date and seat.', href: '/destination/lasvegas/tours-and-tickets?from=things-to-do' },
@@ -193,6 +194,16 @@ export default function LasVegasThingsToDoClient() {
           </nav>
         </div>
       </section>
+
+      <EmailSignup
+        source="lasvegas-things-to-do"
+        city="Las Vegas"
+        headline="Get the free 3-day Las Vegas itinerary"
+        subheadline="Bellagio, The Venetian, The Mob Museum, Fremont Street and Red Rock Canyon in a printable 3-day plan, with costs and a budget."
+        buttonLabel="Send me the itinerary"
+        offerName="3-day Las Vegas itinerary"
+        successMessage="Your 3-day Las Vegas itinerary is on its way."
+      />
 
       {/* ── Category grid ── */}
       <section className={styles.gridSection}>

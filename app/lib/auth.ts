@@ -8,6 +8,7 @@ import { Pool } from "pg";
 import { readFallbackSession } from "./auth-fallback";
 import { notifyMemberRegistration } from "./member-registration-notification";
 import { sendGuideWelcomeIfDue } from "./guide-emails";
+import { guideSourceFromRegisterUrl } from "./guide-source";
 
 const PRODUCTION_ORIGINS = [
   "https://www.travelsamericas.com",
@@ -355,12 +356,8 @@ function requestIp(headers: Headers | undefined): string | null {
  * the /register page on this site, so its Referer carries that link.
  */
 function guideSourceFromReferer(headers: Headers | undefined): string {
-  try {
-    const source = new URL(headers?.get("referer") ?? "").searchParams.get("source")?.trim().toLowerCase() ?? "";
-    return /^[a-z0-9][a-z0-9-]{0,79}$/.test(source) ? source : "register";
-  } catch {
-    return "register";
-  }
+  // Without a ?source=, the city of the page they'll return to (see guideSourceFromRegisterUrl).
+  return guideSourceFromRegisterUrl(headers?.get("referer"));
 }
 
 const globalDatabase = globalThis as typeof globalThis & { memberAuthPool?: Pool };

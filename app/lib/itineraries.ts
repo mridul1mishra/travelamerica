@@ -19,10 +19,12 @@ export const ITINERARIES: Record<ItineraryCity, Itinerary> = {
     downloadName: "Travels-Americas-Orlando-3-Day-Itinerary.pdf", emailId: "itin-orlando" },
   la: { city: "la", name: "Los Angeles", file: "la-3-day-itinerary.pdf",
     downloadName: "Travels-Americas-LA-3-Day-Itinerary.pdf", emailId: "itin-la" },
+  lasvegas: { city: "lasvegas", name: "Las Vegas", file: "lasvegas-3-day-itinerary.pdf",
+    downloadName: "Travels-Americas-Las-Vegas-3-Day-Itinerary.pdf", emailId: "itin-lasvegas" },
 };
 
 export function isItineraryCity(value: string): value is ItineraryCity {
-  return value === "nyc" || value === "orlando" || value === "la";
+  return value === "nyc" || value === "orlando" || value === "la" || value === "lasvegas";
 }
 
 /** The itinerary a personal link is for (its email ID), or null if the token is for something else. */

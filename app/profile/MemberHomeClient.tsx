@@ -28,7 +28,7 @@ function nextTripText(a: ProfileAnswers): string | null {
   return a.timing && TIMING[a.timing] ? `${city}, ${TIMING[a.timing]}` : city;
 }
 
-const COVER: Record<PlacedGuide["cover"], string> = { orlando: styles.cOrl, nyc: styles.cNyc, la: styles.cLa, plan: styles.cPlan, soon: styles.cSoon };
+const COVER: Record<PlacedGuide["cover"], string> = { orlando: styles.cOrl, nyc: styles.cNyc, la: styles.cLa, lasvegas: styles.cLv, plan: styles.cPlan, soon: styles.cSoon };
 
 function GuideCard({ g, highlight }: { g: PlacedGuide; highlight: boolean }) {
   return <article className={`${styles.card} ${styles.guide} ${highlight ? styles.target : ""}`}>
