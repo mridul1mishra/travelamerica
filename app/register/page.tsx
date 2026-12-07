@@ -4,7 +4,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import NavigationHeader from "@/app/components/Header/NavigationHeader";
 import Footer from "@/app/components/Header/Footer/footer";
-import { memberSignInUrl, safeMemberReturnTo } from "@/app/lib/member-access";
+import { memberReturnPurpose, memberSignInUrl, safeMemberReturnTo } from "@/app/lib/member-access";
 import MemberAuthForm from "@/app/components/auth/MemberAuthForm";
 import SignOutToRegister from "@/app/components/auth/SignOutToRegister";
 import { getMemberSession } from "@/app/lib/auth";
@@ -12,7 +12,7 @@ import styles from "@/app/components/auth/MemberAuthForm.module.css";
 
 export const metadata: Metadata = {
   title: "Create Account | Travels Americas",
-  description: "Create your free account to view hotel ratings and prices.",
+  description: "Create your free Travels Americas account for free guides, hotel ratings and prices.",
   robots: { index: false, follow: false },
 };
 
@@ -68,7 +68,9 @@ export default async function RegisterPage({ searchParams }: {
           {fromGuide ? "Create your free account and we'll email you the travel guide."
             : action === "rating" ? "Create your free account to view this hotel's Google rating and reviews."
             : action === "prices" ? "Create your free account to check this hotel's prices and availability."
-              : "Create your free account to view hotel ratings and check prices."}
+              : memberReturnPurpose(next) ? `Create your free account to download ${memberReturnPurpose(next)}.`
+                : next === "/profile" ? "Create your free account to get free guides, hotel ratings and prices."
+                  : "Create your free account to view hotel ratings and check prices."}
         </p>
         <MemberAuthForm mode="register" returnTo={next} action={action} initialEmail={initialEmail} />
       </section>

@@ -1,7 +1,8 @@
 // The guides on the member home, ordered by relevance: the one they signed up for ("Sent to you"),
 // then the guide for their next trip's city ("For your next trip"), then everything else.
 // Same path as PLANNING_GUIDE_PDF in planning-guide-content.ts (server-only); this file is client-safe.
-const PLANNING_GUIDE_PDF = "/guides/travels-americas-planning-guide.pdf";
+// Members only: signed-out visitors are sent to sign in (app/profile/guide/pdf/route.ts).
+const PLANNING_GUIDE_PDF = "/profile/guide/pdf";
 
 export type MemberGuide = {
   id: string; city: string | null; title: string; cover: "orlando" | "nyc" | "la" | "plan" | "soon"; label: string;
@@ -16,6 +17,9 @@ export const MEMBER_GUIDES: MemberGuide[] = [
   { id: "itinerary-nyc", city: "nyc", title: "NYC 3-Day Itinerary", cover: "nyc", label: "New York City · 3 days",
     description: "The iconic highlights in three days, planned by area: Central Park, Midtown, Lower Manhattan and Brooklyn.",
     meta: "PDF · 5 pages", href: "/guides/nyc/pdf", buttonLabel: "View itinerary" },
+  { id: "itinerary-la", city: "la", title: "LA 3-Day Itinerary", cover: "la", label: "Los Angeles · 3 days",
+    description: "Hollywood and Griffith Observatory, Santa Monica and Venice, then Downtown. Metro and car options, costs and a budget.",
+    meta: "PDF · 7 pages", href: "/guides/la/pdf", buttonLabel: "View itinerary" },
   { id: "planning-guide", city: null, title: "Planning Guide", cover: "plan", label: "All four cities",
     description: "How to plan a trip to New York, Los Angeles, Orlando or Las Vegas: when to go, where to stay, getting around.",
     meta: "Web + PDF", href: "/profile/guide", buttonLabel: "Read online", pdfHref: PLANNING_GUIDE_PDF },

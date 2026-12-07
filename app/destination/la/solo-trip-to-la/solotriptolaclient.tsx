@@ -23,6 +23,7 @@ import { SoloTripNarrative } from './components/solotripnarrative/SoloTripNarrat
 import BookingCTA from './components/BookingCTA/BookingCTA';
 import { HeroSection } from './components/herosection/HeroSection';
 import { SoloQuickVerdict } from './components/SoloQuickVerdict/SoloQuickVerdict';
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 
 export default function SoloTripToLAClient() {
@@ -32,6 +33,15 @@ export default function SoloTripToLAClient() {
         <>
         <LaNavHeader />
         <HeroSection />
+        <EmailSignup
+          source="la-solo-trip-to-la"
+          city="LA"
+          headline="Get the free 3-day LA itinerary"
+          subheadline="A printable 3-day route for a first solo trip, with Metro and car options, solo safety notes and a budget."
+          buttonLabel="Send me the itinerary"
+          offerName="3-day LA itinerary"
+          successMessage="Your 3-day LA itinerary is on its way."
+        />
         <BookingCTA variant="slim" text="Book hotels for your Los Angeles trip →" href="/destination/la/hotel?from=solo-trip-to-la" label="Book your trip" />
         <QuickActionBar />
         <SoloQuickVerdict />

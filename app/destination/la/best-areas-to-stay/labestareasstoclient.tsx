@@ -12,6 +12,7 @@ import AreasCompared from "./components/AreasCompared/AreasCompared";
 import LogisticsSections from "./components/LogisticsSections/LogisticsSections";
 import HotelBookingTips from "./components/HotelBookingTips/HotelBookingTips";
 import faqData from "@/content/destination/la/bestplacetostay/faqsection.json";
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 const laNeighborhoods: Neighborhood[] = [
   {
@@ -124,6 +125,15 @@ export default function LABestAreasClient() {
         ]}
         tip="Check your hotel's surroundings and your route home before you book, whichever area you choose."
         warning="Avoid unfamiliar areas late at night, and check recent local advice before choosing a hotel."
+      />
+      <EmailSignup
+        source="la-best-areas-to-stay"
+        city="LA"
+        headline="Get the free 3-day LA itinerary"
+        subheadline="A printable 3-day route to test hotel locations against, with drive and Metro times from a Hollywood base."
+        buttonLabel="Send me the itinerary"
+        offerName="3-day LA itinerary"
+        successMessage="Your 3-day LA itinerary is on its way."
       />
       <NeighborhoodRankingCards cityName="Los Angeles" neighborhoods={laNeighborhoods} />
       <AreasCompared />

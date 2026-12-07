@@ -69,3 +69,21 @@ test("checklist return links bring members back to the NYC or LA safety checklis
   }
   assert.equal(memberSignInUrl("/guides/checklists/la"), "/signin?next=%2Fguides%2Fchecklists%2Fla");
 });
+
+test("the LA itinerary sign-in page is a valid return link", () => {
+  assert.equal(safeMemberReturnTo("/guides/la"), "/guides/la");
+  assert.equal(safeMemberReturnTo("/guides/lasvegas"), MEMBER_RETURN_TO);
+});
+
+test("sign-in and register pages say which guide the visitor is signing in for", async () => {
+  const { memberReturnPurpose } = await loadTypescriptModule("../../app/lib/member-access.ts");
+  assert.equal(memberReturnPurpose("/guides/checklists/la"), "your free LA safety checklist");
+  assert.equal(memberReturnPurpose("/guides/checklists/nyc"), "your free NYC safety checklist");
+  assert.equal(memberReturnPurpose("/guides/nyc"), "your free NYC 3-day itinerary");
+  assert.equal(memberReturnPurpose("/guides/orlando"), "your free Orlando 3-day itinerary");
+  assert.equal(memberReturnPurpose("/guides/la"), "your free LA 3-day itinerary");
+  assert.equal(memberReturnPurpose("/profile/guide"), "your free travel planning guide");
+  for (const hotelOrHome of ["/profile", MEMBER_RETURN_TO, "/destination/la/hotel", "/api/hotel-prices/42"]) {
+    assert.equal(memberReturnPurpose(hotelOrHome), null, hotelOrHome);
+  }
+});

@@ -39,8 +39,9 @@ test("tampered or other-email tokens never open an itinerary", () => {
   const forged = token.replace(".itin-nyc.", ".itin-orlando.");
   assert.equal(readEmailLinkToken(forged, { now }).status, "invalid");
   assert.equal(itineraryForEmailId("O0"), null, "the planning guide link is not an itinerary link");
-  assert.equal(isItineraryCity("la"), false);
-  assert.deepEqual(Object.keys(ITINERARIES).sort(), ["nyc", "orlando"]);
+  assert.equal(isItineraryCity("lasvegas"), false);
+  assert.equal(isItineraryCity("la"), true);
+  assert.deepEqual(Object.keys(ITINERARIES).sort(), ["la", "nyc", "orlando"]);
 });
 
 async function capturedEmail(source, memberId) {
@@ -78,4 +79,37 @@ test("NYC signups keep the NYC email, now with a personal NYC link instead of th
 test("without a member ID the button points to the sign-in page for that itinerary", async () => {
   const email = await capturedEmail("orlando-safety-guide");
   assert.equal(buttonLink(email.html_body), "https://www.travelsamericas.com/guides/orlando");
+});
+
+test("LA boxes send an la- source; LA signups get the LA itinerary, never NYC", () => {
+  assert.equal(guideSourceFor("solo-itinerary", "LA"), "la-solo-itinerary");
+  assert.equal(cityForSource("la-solo-itinerary"), "la");
+  assert.equal(cityForSource("la-best-areas-to-stay"), "la");
+  assert.equal(cityForSource("orlando-solo-itinerary"), "orlando");
+  assert.equal(cityForSource("solo-itinerary"), "nyc", "unprefixed sources stay NYC");
+  assert.equal(cityForSource("lasvegas-safety-guide"), "nyc", "Las Vegas has no itinerary yet; 'lasvegas' is not 'la-'");
+});
+
+test("LA signups get the LA email with a personal LA link and only LA guide links", async () => {
+  for (const source of ["la-solo-itinerary", "la-solo-trip-to-la", "la-best-areas-to-stay", "la-things-to-do"]) {
+    const email = await capturedEmail(source, "member_la1");
+    assert.equal(email.subject, "Your Los Angeles planning pack is ready", source);
+    assert.doesNotMatch(email.html_body, /NYC|New York|\/destination\/nyc\/|Orlando|Empire State/, source);
+    const link = buttonLink(email.html_body);
+    assert.match(link, /^https:\/\/www\.travelsamericas\.com\/email\/itinerary\//);
+    assert.equal(itineraryForEmailId(readEmailLinkToken(link.split("/email/itinerary/")[1]).claims.emailId), "la");
+    const links = [...email.html_body.matchAll(/href="https:\/\/www\.travelsamericas\.com(\/destination\/[^"]+)"/g)].map((m) => m[1]);
+    assert.ok(links.length >= 3 && links.every((l) => l.startsWith("/destination/la/")), `${source}: ${links}`);
+  }
+});
+
+test("LA checklist signups still get the checklist, not the LA itinerary", async () => {
+  const email = await capturedEmail("la-metro-safety-hero-checklist", "member_la2");
+  assert.equal(email.subject, "Your LA safety checklist is ready");
+  assert.match(buttonLink(email.html_body), /\/email\/checklist\//);
+});
+
+test("without a member ID the LA button points to the LA sign-in page", async () => {
+  const email = await capturedEmail("la-things-to-do");
+  assert.equal(buttonLink(email.html_body), "https://www.travelsamericas.com/guides/la");
 });

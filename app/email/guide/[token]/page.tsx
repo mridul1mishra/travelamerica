@@ -10,7 +10,7 @@ import sharedStyles from "@/app/components/auth/MemberAuthForm.module.css";
 import { readEmailLinkToken, type EmailLinkResult } from "@/app/lib/email-link-token";
 import { getMemberSession } from "@/app/lib/auth";
 import { memberRegisterUrl, memberSignInUrl } from "@/app/lib/member-access";
-import { loadPlanningGuide, PLANNING_GUIDE_PDF, PLANNING_GUIDE_UPDATED } from "@/app/lib/planning-guide-content";
+import { loadPlanningGuide, planningGuideEmailPdfPath, PLANNING_GUIDE_UPDATED } from "@/app/lib/planning-guide-content";
 
 // The personal guide link in the welcome email (O0 in content/emails/nurturing/onboarding.md).
 // A valid token shows the guide without signing in. Once the token expires the guide lives at
@@ -42,7 +42,7 @@ export default async function EmailGuidePage({ params }: { params: Promise<{ tok
     return <div className={styles.page}>
       <NavigationHeader prefetch={false} memberReturnTo="/profile/guide" />
       <main className={styles.main}>
-        <PlanningGuideArticle guide={loadPlanningGuide()} pdfHref={PLANNING_GUIDE_PDF} updated={PLANNING_GUIDE_UPDATED}
+        <PlanningGuideArticle guide={loadPlanningGuide()} pdfHref={planningGuideEmailPdfPath(token)} updated={PLANNING_GUIDE_UPDATED}
           notice={<p>This is your personal link. You can also find this guide in your profile whenever you&apos;re signed in.</p>} />
       </main>
       <Footer prefetch={false} />

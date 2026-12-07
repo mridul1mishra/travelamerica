@@ -1,8 +1,8 @@
 // Which city a guide signup belongs to. Guide boxes on different city pages share topic names
-// ("best-areas-to-stay", "safety-guide"...), so Orlando boxes prefix their source with "orlando-".
-// NYC sources stay unprefixed, as they always were. Safe to import in the browser.
+// ("best-areas-to-stay", "safety-guide"...), so Orlando boxes prefix their source with "orlando-" and
+// LA boxes with "la-". NYC sources stay unprefixed, as they always were. Safe to import in the browser.
 
-export type ItineraryCity = "nyc" | "orlando";
+export type ItineraryCity = "nyc" | "orlando" | "la";
 /** Cities with a printable safety checklist (app/lib/checklists.ts). */
 export type ChecklistCity = "nyc" | "la";
 
@@ -27,7 +27,14 @@ export function checklistForSource(source?: string | null): ChecklistCity | null
   return clean.startsWith("la-") ? "la" : "nyc";
 }
 
-/** The itinerary city for a stored guide source: Orlando sources start with "orlando", everything else is NYC. */
+/**
+ * The itinerary city for a stored guide source: Orlando sources start with "orlando", LA sources with "la-",
+ * everything else is NYC. (LA checklist sources also start with "la-", but they never get an itinerary:
+ * check checklistForSource first.)
+ */
 export function cityForSource(source?: string | null): ItineraryCity {
-  return (source ?? "").trim().toLowerCase().startsWith("orlando") ? "orlando" : "nyc";
+  const clean = (source ?? "").trim().toLowerCase();
+  if (clean.startsWith("orlando")) return "orlando";
+  if (clean.startsWith("la-")) return "la";
+  return "nyc";
 }

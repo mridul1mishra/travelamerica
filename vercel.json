@@ -206,6 +206,11 @@
       "source": "/nyc-3-day-itinerary.pdf",
       "destination": "/guides/nyc",
       "permanent": false
+    },
+    {
+      "source": "/guides/travels-americas-planning-guide.pdf",
+      "destination": "/profile/guide/pdf",
+      "permanent": false
     }
   ]
 }

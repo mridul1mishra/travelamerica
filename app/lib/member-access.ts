@@ -21,7 +21,7 @@ export function safeMemberReturnTo(value: string | null | undefined): string {
 
   if (value === "/profile" || value === "/profile/guide" || /^\/api\/hotel-prices\/[1-9]\d*$/.test(value)) return value;
   // The 3-day itinerary pages (where expired email links send members to sign in).
-  if (/^\/guides\/(nyc|orlando)$/.test(value)) return value;
+  if (/^\/guides\/(nyc|orlando|la)$/.test(value)) return value;
   // The members-only safety checklist PDFs (signed-out visitors sign in, then download).
   if (/^\/guides\/checklists\/(nyc|la)$/.test(value)) return value;
   if (/^\/destination\/(nyc|la|orlando|lasvegas)\/hotel(?:\/[1-9]\d*)?(?:\?.*)?$/.test(value)) {
@@ -38,6 +38,22 @@ function memberAuthUrl(
   const parameters = new URLSearchParams({ next: safeMemberReturnTo(returnTo) });
   if (action && /^[a-z][a-z0-9-]{0,31}$/.test(action)) parameters.set("action", action);
   return `/${route}?${parameters.toString()}`;
+}
+
+const GUIDE_CITY_NAMES: Record<string, string> = { nyc: "NYC", la: "LA", orlando: "Orlando" };
+
+/**
+ * The guide a visitor is signing in (or registering) to download, from the page they'll return to, e.g.
+ * "your free LA safety checklist". Null for the member home, hotel pages and anything else.
+ * Only ever called with a value that already passed safeMemberReturnTo.
+ */
+export function memberReturnPurpose(next: string): string | null {
+  let m = next.match(/^\/guides\/checklists\/(nyc|la)$/);
+  if (m) return `your free ${GUIDE_CITY_NAMES[m[1]]} safety checklist`;
+  m = next.match(/^\/guides\/(nyc|orlando|la)$/);
+  if (m) return `your free ${GUIDE_CITY_NAMES[m[1]]} 3-day itinerary`;
+  if (next === "/profile/guide") return "your free travel planning guide";
+  return null;
 }
 
 export function memberSignInUrl(returnTo: string | null | undefined, action?: string): string {

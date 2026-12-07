@@ -248,7 +248,7 @@ export default function NYCSafetyGuideClient() {
           source="nyc-safety-guide-hero-checklist"
           city="NYC"
           headline="Get the NYC solo safety checklist"
-          subheadline="Get hotel area checks, subway defaults, late-night return tips, and scam warnings in one quick PDF."
+          subheadline="Airport arrivals, subway tips, late-night returns, scam warnings and who to call, in one printable 2-page PDF."
           buttonLabel="Send me the checklist"
           offerName="NYC solo safety checklist"
           successMessage="Your NYC solo safety checklist is on its way."
