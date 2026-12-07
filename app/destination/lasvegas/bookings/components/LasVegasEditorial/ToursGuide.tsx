@@ -3,7 +3,7 @@ import styles from "./editorial.module.css";
 import Byline from "@/app/components/Byline/Byline";
 
 // Fact-checked 29 Nov 2026 against each attraction's official site, see
-// docs/lasvegas-tours-guide-fact-check-2026-11-29.md. The names come from
+// docs/cities/lasvegas/fact-checks/lasvegas-tours-guide-fact-check-2026-11-29.md. The names come from
 // content/cities/lasvegas/thingstodo.json. No prices, hours or ticket terms are given on purpose.
 // Items the official sites did not state (timed tickets, age rules, entrances for most attractions)
 // are left out of this page.

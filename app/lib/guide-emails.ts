@@ -3,8 +3,9 @@
 // them is a verified row in member_user with guide_emails_consent_at set; unsubscribing sets
 // unsubscribed_at.
 import { createUnsubscribeToken } from "./unsubscribeToken";
-import { cityForSource, type ItineraryCity } from "./guide-source";
+import { checklistForSource, cityForSource, type ChecklistCity, type ItineraryCity } from "./guide-source";
 import { itineraryLinkPath, itineraryPagePath } from "./itineraries";
+import { checklistLinkPath, checklistPath } from "./checklists";
 
 const siteUrl = 'https://www.travelsamericas.com';
 
@@ -25,6 +26,8 @@ type SignupOffer = {
   secondaryLinks: EmailLink[];
   /** Header image; leave out for no image. */
   image?: { url: string; alt: string };
+  /** What the button downloads, for the "works for 30 days" note. Default: "itinerary". */
+  pdfName?: string;
 };
 
 function unsubscribeUrl(email: string): string {
@@ -85,6 +88,77 @@ function orlandoOffer(source: string): SignupOffer {
     ];
   }
   return offer;
+}
+
+// Checklist boxes (source contains "checklist", see checklistForSource) get the safety checklist only.
+function checklistOffer(city: ChecklistCity, source: string): SignupOffer {
+  if (city === 'la') {
+    const female = source.includes('female');
+    return {
+      subject: 'Your LA safety checklist is ready',
+      preheader: 'Your printable 2-page LA safety checklist is inside: LAX, driving, Metro, nights out and earthquakes.',
+      heading: 'Your LA safety checklist is ready',
+      intro:
+        'Thanks for signing up. Here is the printable 2-page Los Angeles safety checklist you asked for. Tick it off before you go and keep it on your phone while you are there.',
+      bullets: [
+        'Arriving at LAX: LAX-it pickups and getting to Metro',
+        'Driving and parking: how to avoid car break-ins',
+        'LA Metro: where to ride at night and how to report a problem',
+        'Heat, wildfire smoke and earthquake basics, plus who to call',
+      ],
+      primaryLabel: 'Download the LA safety checklist',
+      secondaryHeading: 'Useful next reads',
+      secondaryText: 'The full guides behind the checklist.',
+      secondaryLinks: female ? [
+        guideLink('Read the LA solo female travel guide', '/destination/la/la-female-solo-travel-guide'),
+        guideLink('Check the LA safety guide', '/destination/la/safety-guide'),
+        guideLink('Is LA safe at night?', '/destination/la/is-la-safe-at-night'),
+      ] : [
+        guideLink('Check the LA safety guide', '/destination/la/safety-guide'),
+        guideLink('Is the LA Metro safe?', '/destination/la/metro-safety-guide'),
+        guideLink('Is LA safe at night?', '/destination/la/is-la-safe-at-night'),
+      ],
+      pdfName: 'checklist',
+    };
+  }
+  const first = source.includes('subway')
+    ? guideLink('Read the NYC subway safety guide', '/destination/nyc/subway-safety-guide')
+    : source.includes('female')
+      ? guideLink('Read the solo female NYC guide', '/destination/nyc/nyc-female-solo-travel-guide')
+      : guideLink('Read the NYC safety guide', '/destination/nyc/nyc-safety-guide');
+  const rest = [
+    guideLink('Read the NYC safety guide', '/destination/nyc/nyc-safety-guide'),
+    guideLink('Read the NYC subway safety guide', '/destination/nyc/subway-safety-guide'),
+    guideLink('Is NYC safe at night?', '/destination/nyc/is-nyc-safe-at-night'),
+  ].filter((l) => l.url !== first.url);
+  return {
+    subject: 'Your NYC safety checklist is ready',
+    preheader: 'Your printable 2-page NYC safety checklist is inside: airports, the subway, nights out and who to call.',
+    heading: 'Your NYC safety checklist is ready',
+    intro:
+      'Thanks for signing up. Here is the printable 2-page New York City safety checklist you asked for. Tick it off before you go and keep it on your phone while you are there.',
+    bullets: [
+      'Arriving at JFK, LaGuardia or Newark without the ride scams',
+      'The subway: where to ride late, paying with OMNY, getting help',
+      'Nights out, common scams, and a section for solo and solo female travelers',
+      'Who to call if something goes wrong: 911, 311, 988 and more',
+    ],
+    primaryLabel: 'Download the NYC safety checklist',
+    secondaryHeading: 'Useful next reads',
+    secondaryText: 'The full guides behind the checklist.',
+    secondaryLinks: [first, ...rest.slice(0, 2)],
+    pdfName: 'checklist',
+  };
+}
+
+/** The checklist button: the member's personal link (30 days, no sign-in), or the members-only checklist link. */
+export function checklistButtonUrl(city: ChecklistCity, memberId?: string): string {
+  try {
+    if (memberId) return `${siteUrl}${checklistLinkPath(memberId, city)}`;
+  } catch (error) {
+    console.error('Checklist link failed', error instanceof Error ? error.message : error);
+  }
+  return `${siteUrl}${checklistPath(city)}`;
 }
 
 function offerForSource(source?: string): SignupOffer {
@@ -330,8 +404,9 @@ export async function sendWelcomeEmail(email: string, source?: string, memberId?
     return false;
   }
 
-  const offer = offerForSource(source);
-  const pdfUrl = itineraryButtonUrl(cityForSource(source), memberId);
+  const checklist = checklistForSource(source);
+  const offer = checklist ? checklistOffer(checklist, (source ?? '').toLowerCase()) : offerForSource(source);
+  const pdfUrl = checklist ? checklistButtonUrl(checklist, memberId) : itineraryButtonUrl(cityForSource(source), memberId);
   const unsub = unsubscribeUrl(email);
   const bulletItems = offer.bullets.map((bullet) => `<li>${bullet}</li>`).join('');
   const secondaryLinks = offer.secondaryLinks
@@ -371,7 +446,7 @@ export async function sendWelcomeEmail(email: string, source?: string, memberId?
         </a>
       </p>
       <p style="margin:-12px 0 24px;color:#6b7280;font-size:13px;line-height:1.5">
-        This is your personal link and works for 30 days. After that, sign in at TravelsAmericas.com to download your itinerary any time.
+        This is your personal link and works for 30 days. After that, sign in at TravelsAmericas.com to download your ${offer.pdfName ?? 'itinerary'} any time.
       </p>
 
       <div style="background:#f9fafb;border-radius:8px;padding:16px 20px;margin:0 0 24px">
@@ -421,7 +496,14 @@ type Db = { query: (sql: string, values?: unknown[]) => Promise<{ rows: Array<Re
 /** Send the welcome guide and start the drip series (drip_step 2 = first follow-up is next). */
 export async function startGuideEmails(db: Db, id: string, email: string, source: string): Promise<boolean> {
   const accepted = await sendWelcomeEmail(email, source, id);
-  if (accepted) {
+  if (accepted && checklistForSource(source) === 'la') {
+    // The drip series (app/api/drip) is about planning NYC, so LA checklist signups finish after the welcome email.
+    await db.query(
+      `UPDATE member_user SET drip_step = 6, updated_at = NOW()
+       WHERE id = $1 AND drip_step <= 1 AND unsubscribed_at IS NULL`,
+      [id],
+    );
+  } else if (accepted) {
     await db.query(
       `UPDATE member_user SET drip_step = 2, updated_at = NOW()
        WHERE id = $1 AND drip_step <= 1 AND unsubscribed_at IS NULL`,

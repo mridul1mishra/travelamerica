@@ -35,11 +35,11 @@ export default function FreeThingsToDoClient() {
       <EmailSignup
         source="free-things-to-do"
         city="NYC"
-        headline="Get the NYC free-things planning list"
-        subheadline="Save free sights, museum notes, rainy-day ideas, and the 3-day itinerary in one planning email."
-        buttonLabel="Send me the list"
-        offerName="NYC free things planning list"
-        successMessage="Your NYC planning list is on its way."
+        headline="Get the free 3-day NYC itinerary"
+        subheadline="A printable 3-day route to fit free sights around, plus links to our free things to do guides."
+        buttonLabel="Send me the itinerary"
+        offerName="3-day NYC itinerary"
+        successMessage="Your 3-day NYC itinerary is on its way."
       />
       <SeasonalEvents />
       <SavingsTips />

@@ -33,11 +33,11 @@ export default function GettingToNYCClient() {
       <EmailSignup
         source="getting-to-nyc"
         city="NYC"
-        headline="Get the NYC arrival planning PDF"
-        subheadline="Save airport transfer notes, first-day route checks, and the 3-day itinerary in one planning email."
-        buttonLabel="Send me the PDF"
-        offerName="NYC arrival planning PDF"
-        successMessage="Your NYC arrival planning PDF is on its way."
+        headline="Get the free 3-day NYC itinerary"
+        subheadline="A printable 3-day route for after you land, plus links to our airport transfer and stay-area guides."
+        buttonLabel="Send me the itinerary"
+        offerName="3-day NYC itinerary"
+        successMessage="Your 3-day NYC itinerary is on its way."
       />
       <ScamWarning />
       <ArrivalTips />

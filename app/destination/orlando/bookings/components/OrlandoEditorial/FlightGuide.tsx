@@ -3,7 +3,7 @@ import styles from "./editorial.module.css";
 import Byline from "@/app/components/Byline/Byline";
 
 // Fact-checked 29 Nov 2026 against official pages, see
-// docs/orlando-flight-guide-fact-check-2026-11-29.md.
+// docs/cities/orlando/fact-checks/orlando-flight-guide-fact-check-2026-11-29.md.
 // - MCO ride share: https://flymco.com/ground-transportation/ride-share/
 // - MCO taxis and shuttles: https://flymco.com/customs/
 // - Lynx routes: https://www.golynx.com/maps-schedules/routes-schedules.stml

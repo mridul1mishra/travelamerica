@@ -28,9 +28,13 @@ export const MEMBER_GUIDES: MemberGuide[] = [
     meta: "PDF · 2 pages", href: "/guides/checklists/la", buttonLabel: "View checklist" },
 ];
 
-/** requestedCity: the city of the guide they signed up for; tripCity: the city of their next trip (profile). */
-export function orderGuides(requestedCity: string | null, tripCity: string | null, guides = MEMBER_GUIDES): { top: PlacedGuide[]; more: PlacedGuide[] } {
-  const sent = requestedCity ? guides.find((g) => g.city === requestedCity && !g.comingSoon) : undefined;
+/**
+ * requested: the guide they signed up for, as a guide ID (e.g. "safety-checklist-la") or a city (its itinerary);
+ * tripCity: the city of their next trip (profile).
+ */
+export function orderGuides(requested: string | null, tripCity: string | null, guides = MEMBER_GUIDES): { top: PlacedGuide[]; more: PlacedGuide[] } {
+  const sent = requested ? (guides.find((g) => g.id === requested && !g.comingSoon)
+    ?? guides.find((g) => g.city === requested && !g.comingSoon)) : undefined;
   const trip = tripCity ? guides.find((g) => g.city === tripCity && !g.comingSoon && g !== sent) : undefined;
   const top: PlacedGuide[] = [...(sent ? [{ ...sent, tag: "sent" as const }] : []), ...(trip ? [{ ...trip, tag: "trip" as const }] : [])];
   // Nobody to place on top (e.g. registered without a guide box, no trip yet): the itineraries lead.

@@ -3,7 +3,7 @@ import styles from "./editorial.module.css";
 import Byline from "@/app/components/Byline/Byline";
 
 // Fact-checked 29 Nov 2026: hotel addresses, resort fees and parking confirmed from each hotel's own
-// pages, see docs/orlando-hotel-guide-fact-check-2026-11-29.md (page URLs are listed there).
+// pages, see docs/cities/orlando/fact-checks/orlando-hotel-guide-fact-check-2026-11-29.md (page URLs are listed there).
 // Hyatt Regency Grand Cypress parking and the Hard Rock Hotel resort fee were NOT FOUND, so no
 // claim is made for them. Hotels named come from
 // content/cities/orlando/hotel-neighborhood-assignments.json.

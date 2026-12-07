@@ -77,7 +77,7 @@ export default function MemberHomeClient({ home, fallback, expiredGuide, now }: 
   const email = home?.email || fallback.email;
   const eff = effectiveAnswers(answers, now);
   const tripCity = eff.destination && eff.destination !== "not-sure" ? eff.destination : null;
-  const requested = home?.requestedCity ?? expiredGuide;
+  const requested = home?.requestedGuide ?? home?.requestedCity ?? expiredGuide;
   const { top, more } = orderGuides(requested, tripCity);
   const expiredName = expiredGuide ? CITY_NAMES[expiredGuide] : null;
   const doneSections = PROFILE_SECTIONS.filter(s => sectionDone(s, eff));

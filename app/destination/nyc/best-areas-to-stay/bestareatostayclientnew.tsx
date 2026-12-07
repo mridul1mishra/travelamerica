@@ -90,11 +90,11 @@ export default function Home() {
       <EmailSignup
         source="best-areas-to-stay"
         city="NYC"
-        headline="Get the NYC stay-area planning PDF"
-        subheadline="Save the best neighborhoods, safety notes, and the 3-day itinerary before you compare hotels."
-        buttonLabel="Send me the PDF"
-        offerName="NYC stay-area planning PDF"
-        successMessage="Your NYC stay-area planning PDF is on its way."
+        headline="Get the free 3-day NYC itinerary"
+        subheadline="A printable 3-day route to test hotel locations against, plus links to our stay-area and safety guides."
+        buttonLabel="Send me the itinerary"
+        offerName="3-day NYC itinerary"
+        successMessage="Your 3-day NYC itinerary is on its way."
       />
       <div className={styles.container}>
         <FAQAccordion faqs={faqData} />

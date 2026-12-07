@@ -21,6 +21,7 @@ import { WhyTrustThisGuide } from "./components/WhyTrustThisGuide/WhyTrustThisGu
 import laWhyTrustData from "@/content/destination/la/la-female-solo-travel-guide/whyTrustItems/whyTrustItems.json";
 import FemaleSafetyNarrative from "./components/safetynarrative/FemaleSafetyNarrative";
 import BookingCTA from './components/BookingCTA/BookingCTA';
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 const headerLinks = [
   { href: "/destination/la/best-areas-to-stay", label: "Best Areas to Stay" },
@@ -36,6 +37,15 @@ export default function FemaleSoloTravelGuide() {
       <BookingCTA variant="slim" text="Book your Los Angeles trip →" href="/destination/la/hotel?from=female-solo" label="See LA hotels" />
       <div className={styles.container}>
       <Hero />
+      <EmailSignup
+        source="la-female-solo-guide-hero-checklist"
+        city="LA"
+        headline="Get the LA safety checklist for solo travelers"
+        subheadline="A solo and solo female section, plus rideshare, nights out, Metro and who to call, in one printable 2-page PDF."
+        buttonLabel="Send me the checklist"
+        offerName="LA safety checklist"
+        successMessage="Your LA safety checklist is on its way."
+      />
       <InfoSection sections={sectionsData.sections}/>
       <FemaleSafetyNarrative />
       <CoreSafetyPrinciplesGrid />

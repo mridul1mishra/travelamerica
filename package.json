@@ -17,6 +17,7 @@
     "test:members": "node --test tests/unit/member*.test.mjs",
     "test:visits": "node --test tests/unit/visit-collect.test.mjs",
     "test:itineraries": "node --test tests/unit/itinerary-links.test.mjs",
+    "test:checklists": "node --test tests/unit/checklist-links.test.mjs",
     "test:planning-guide": "node --test tests/unit/planning-guide.test.mjs tests/unit/email-link-token.test.mjs",
     "prepare": "cp scripts/pre-commit.sh .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit || true",
     "import:nyc-hotels": "node scripts/import-nyc-hotels.mjs",

@@ -3,7 +3,7 @@ import styles from "./editorial.module.css";
 import Byline from "@/app/components/Byline/Byline";
 
 // Fact-checked 29 Nov 2026 against each attraction's official site, see
-// docs/la-tours-guide-fact-check-2026-11-29.md. The names come from
+// docs/cities/la/fact-checks/la-tours-guide-fact-check-2026-11-29.md. The names come from
 // content/cities/losangeles/booking/thingstodo.json. Ticket policies the official sites did not
 // state (Ripley's, LACMA, Battleship IOWA) are left out. Parking and show prices are volatile.
 // - Getty Center: https://www.getty.edu/visit/center/ and /parking-and-transportation/

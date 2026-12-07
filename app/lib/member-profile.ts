@@ -1,6 +1,6 @@
 import "server-only";
 import { Pool } from "pg";
-import { cityForSource } from "./guide-source";
+import { checklistForSource, cityForSource } from "./guide-source";
 import { cleanAnswer, cleanTripDates, type ProfileAnswers } from "./profile-sections";
 
 // Member home data: the member's details, email state and profile answers, and saving answers.
@@ -14,7 +14,7 @@ function db(): Pool {
 
 export type MemberHome = {
   id: string; name: string; email: string; phone: string | null; memberSince: string | null;
-  guideEmails: boolean; requestedCity: string | null; answers: ProfileAnswers;
+  guideEmails: boolean; requestedCity: string | null; requestedGuide: string | null; answers: ProfileAnswers;
 };
 
 const iso = (d: unknown) => (d instanceof Date ? d.toISOString() : typeof d === "string" ? d : undefined);
@@ -44,6 +44,8 @@ export async function loadMemberHome(memberId: string): Promise<MemberHome | nul
     guideEmails: !!r.guide_emails_consent_at && !r.unsubscribed_at,
     // "register" means they signed up without a guide box, so no guide was requested.
     requestedCity: source && source !== "register" ? cityForSource(source) : null,
+    // A checklist box sent the safety checklist, not an itinerary (member-guides.ts IDs).
+    requestedGuide: source && checklistForSource(source) ? `safety-checklist-${checklistForSource(source)}` : null,
     answers,
   };
 }

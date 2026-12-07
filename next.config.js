@@ -85,6 +85,7 @@ const nextConfig = {
     "/guides/[city]/pdf": ["./content/itineraries/*.pdf"],
     // Safety checklist PDFs: members only, never from public/.
     "/guides/checklists/[city]": ["./content/checklists/*.pdf"],
+    "/email/checklist/[token]": ["./content/checklists/*.pdf"],
   },
   async headers() {
     return [

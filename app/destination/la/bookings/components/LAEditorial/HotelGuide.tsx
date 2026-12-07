@@ -3,8 +3,8 @@ import styles from "./editorial.module.css";
 import Byline from "@/app/components/Byline/Byline";
 
 // Fact-checked 29 Nov 2026: hotel locations confirmed from each hotel's own site, see
-// docs/la-hotel-guide-fact-check-2026-11-29.md. Parking and fee examples come from the hotels'
-// own pages, see docs/la-hotel-fees-official-urls-2026-11-29.md:
+// docs/cities/la/fact-checks/la-hotel-guide-fact-check-2026-11-29.md. Parking and fee examples come from the hotels'
+// own pages, see docs/cities/la/fact-checks/la-hotel-fees-official-urls-2026-11-29.md:
 // - Loews Hollywood: https://www.loewshotels.com/hollywood-hotel
 // - Hilton Universal City: https://www.hilton.com/en/hotels/buruchf-hilton-los-angeles-universal-city/hotel-info/
 // - Fairmont Miramar: https://www.fairmont.com/en/hotels/santa-monica/fairmont-miramar-hotel-bungalows/guest-services.html

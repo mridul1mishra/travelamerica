@@ -6,6 +6,7 @@ import data from "./is-la-safe-at-night.json";
 import styles from "./nightguide.module.css";
 import { laNightHotelAreas, laHotelAreasUrl } from "@/app/lib/laHotelAreas";
 import SafetyArticleTracker from "@/app/components/analytics/SafetyArticleTracker";
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 const hotelUrl = "/destination/la/hotel?from=is-la-safe-at-night";
 const navLinks = [
@@ -66,6 +67,16 @@ export default function Page() {
           <p>Consider Santa Monica for beach evenings, Hollywood for shows, West Hollywood for nightlife, or the relevant Downtown district for an event. Compare the actual hotel entrance and return route before booking.</p>
           <HotelLink placement="after_hero">Find a hotel for your LA itinerary</HotelLink>
         </aside>
+
+        <EmailSignup
+          source="la-safe-at-night-checklist"
+          city="LA"
+          headline="Get the LA safety checklist"
+          subheadline="Rideshare checks, nights out, getting back safely, and who to call, in one printable 2-page PDF."
+          buttonLabel="Send me the checklist"
+          offerName="LA safety checklist"
+          successMessage="Your LA safety checklist is on its way."
+        />
 
         <nav className={styles.contents} aria-label="Article contents">
           {contents.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}

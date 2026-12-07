@@ -19,6 +19,7 @@ import SafetyNarrative from './components/safetynarrative/SafetyNarrative';
 import BookingCTA from './components/BookingCTA/BookingCTA';
 import SafetyArticleTracker from '@/app/components/analytics/SafetyArticleTracker';
 import CitySafetyHotelCTA from '@/app/components/hotels/CitySafetyHotelCTA';
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 import { laRecommendedHotelAreas } from '@/app/lib/laHotelAreas';
 import laWhyTrustData from "@/content/destination/la/safety-guide/whyTrustItems/whyTrustItems.json";
 
@@ -39,6 +40,15 @@ export default function LASafetyClient() {
         <CitySafetyHotelCTA city="la" title="Stay close to your LA plans"
           intro="These areas put hotels near shows, dining and events, which keeps late returns short. Compare hotels there, then check the entrance and route back before you book."
           choices={laRecommendedHotelAreas} source="safety-guide" trackingId="recommended-la-hotel-areas" />
+        <EmailSignup
+          source="la-safety-guide-hero-checklist"
+          city="LA"
+          headline="Get the LA safety checklist"
+          subheadline="LAX pickups, car break-in prevention, Metro at night, and earthquake basics in one printable 2-page PDF."
+          buttonLabel="Send me the checklist"
+          offerName="LA safety checklist"
+          successMessage="Your LA safety checklist is on its way."
+        />
         <InfoSection sections={sectionsData.sections}  />
         <SafetyNarrative />
         <ScenarioSection />

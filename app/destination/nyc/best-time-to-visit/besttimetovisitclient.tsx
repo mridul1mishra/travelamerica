@@ -34,11 +34,11 @@ export default function BestTimeToVisitClient() {
       <EmailSignup
         source="best-time-to-visit"
         city="NYC"
-        headline="Get the NYC trip timing checklist"
-        subheadline="Use it with the 3-day itinerary to compare months, weather, crowds, and booking windows."
-        buttonLabel="Send me the checklist"
-        offerName="NYC trip timing checklist"
-        successMessage="Your NYC planning PDF is on its way."
+        headline="Get the free 3-day NYC itinerary"
+        subheadline="A printable 3-day route you can adapt to any season, plus links to our timing and stay-area guides."
+        buttonLabel="Send me the itinerary"
+        offerName="3-day NYC itinerary"
+        successMessage="Your 3-day NYC itinerary is on its way."
       />
       <TravelerTypes />
       <FAQAccordion faqs={faqData} />

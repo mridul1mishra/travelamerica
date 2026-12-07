@@ -18,6 +18,7 @@ import InternalLinks from "./components/Interlink/Interlink";
 import Footer from "../../../../app/components/Header/Footer/footer";
 import WhyTrustThisGuide from "./components/whytrustthisguide/whytrustthisguide";
 import BookingCTA from './components/BookingCTA/BookingCTA';
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 
 export default function LAMetroSafetyClient(){
@@ -45,6 +46,15 @@ export default function LAMetroSafetyClient(){
         <BookingCTA variant="slim" text="Browse Los Angeles hotels →" href="/destination/la/hotel?from=metro-safety-guide" label="See LA hotels" />
         <div className={styles.pageWrapper}>
       <MetroBanner hero={hero} />
+      <EmailSignup
+        source="la-metro-safety-hero-checklist"
+        city="LA"
+        headline="Get the LA safety checklist"
+        subheadline="Paying with TAP, where to ride at night, how to report a problem on Metro, plus LAX and driving tips in one printable 2-page PDF."
+        buttonLabel="Send me the checklist"
+        offerName="LA safety checklist"
+        successMessage="Your LA safety checklist is on its way."
+      />
 
       <WhyTrustThisGuide data={data.why_trust_this_guide} />
 

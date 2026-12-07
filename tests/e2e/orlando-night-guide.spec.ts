@@ -32,7 +32,7 @@ test('Orlando night guide preserves all nine section jumps on desktop and mobile
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
   await expect(page.locator('#faq')).toContainText('Safety information and research limitations');
   await page.evaluate(()=>document.fonts.ready);
-  await page.screenshot({path:`docs/screenshot/orlando-night-enriched-${name}.png`,fullPage:true});
+  await page.screenshot({path:`docs/cities/orlando/screenshots/orlando-night-enriched-${name}.png`,fullPage:true});
  }
 });
 

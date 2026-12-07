@@ -3,7 +3,7 @@ import styles from "./editorial.module.css";
 import Byline from "@/app/components/Byline/Byline";
 
 // Fact-checked 29 Nov 2026 against each attraction's own site. Full quotes and URLs:
-// docs/orlando-tours-guide-fact-check-2026-11-29.md
+// docs/cities/orlando/fact-checks/orlando-tours-guide-fact-check-2026-11-29.md
 // Rules that are not stated here were NOT FOUND on the official pages, so they are not claimed.
 // Not claimed on purpose: any price, a 15-day combination-ticket window (official pages differ),
 // free general admission, timed-entry rules for Ripley's, WonderWorks and Museum of Illusions.

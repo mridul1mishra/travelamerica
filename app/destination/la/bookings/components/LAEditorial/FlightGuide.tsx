@@ -3,7 +3,7 @@ import styles from "./editorial.module.css";
 import Byline from "@/app/components/Byline/Byline";
 
 // Fact-checked 29 Nov 2026 against official LAX, LAWA, Metro and airport pages, see
-// docs/la-flight-guide-fact-check-2026-11-29.md. Long Beach, Ontario and John Wayne airports were
+// docs/cities/la/fact-checks/la-flight-guide-fact-check-2026-11-29.md. Long Beach, Ontario and John Wayne airports were
 // not confirmed as describing themselves as serving Los Angeles, so they are not named here.
 // No fares (other than the confirmed FlyAway fare), times or distances are given on purpose.
 export default function FlightGuide() {

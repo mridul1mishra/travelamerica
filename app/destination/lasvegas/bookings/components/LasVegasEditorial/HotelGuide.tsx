@@ -6,7 +6,7 @@ import Byline from "@/app/components/Byline/Byline";
 // Area facts reuse the items already confirmed for /destination/lasvegas/best-areas-to-stay
 // (25 Nov 2026): north, mid and south Strip resorts, Downtown, Henderson and Summerlin locations.
 // Fee and parking examples reuse the 24 Nov 2026 verification, see
-// docs/lasvegas-best-areas-fee-verification-2026-11-24.md:
+// docs/cities/lasvegas/fact-checks/lasvegas-best-areas-fee-verification-2026-11-24.md:
 // - Wynn Las Vegas and Encore: resort fee $55 plus tax per night, includes self-parking up to two vehicles
 // - The Venetian: resort fee $55 plus tax; self-parking $20 a day for registered guests
 // - Golden Nugget Downtown: free self-parking for registered guests
