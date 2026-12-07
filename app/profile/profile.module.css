@@ -73,6 +73,7 @@
 .cover { display: flex; align-items: flex-end; height: 86px; margin: -2px -2px 14px; padding: 10px 12px; border-radius: 10px; color: #fff; font-size: 0.95rem; font-weight: 800; }
 .cOrl { background: linear-gradient(135deg, #2563eb, #1e40af); }
 .cNyc { background: linear-gradient(135deg, #334155, #172033); }
+.cLa { background: linear-gradient(135deg, #d97706, #9a3412); }
 .cPlan { background: linear-gradient(135deg, #98442e, #6f2f22); }
 .cSoon { background: repeating-linear-gradient(45deg, #e9e4da, #e9e4da 10px, #f1ece3 10px, #f1ece3 20px); color: var(--soft); }
 .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 12px; font-size: 0.7rem; font-weight: 700; }

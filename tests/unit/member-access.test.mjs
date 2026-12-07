@@ -59,3 +59,13 @@ for (const [pathname, createLink] of [["/signin", memberSignInUrl], ["/register"
     assert.deepEqual(Array.from(url.searchParams.keys()), ["next"]);
   });
 }
+
+test("checklist return links bring members back to the NYC or LA safety checklist", () => {
+  for (const value of ["/guides/checklists/nyc", "/guides/checklists/la"]) {
+    assert.equal(safeMemberReturnTo(value), value);
+  }
+  for (const value of ["/guides/checklists/orlando", "/guides/checklists/nyc/../x", "/guides/checklists/la?x=1"]) {
+    assert.equal(safeMemberReturnTo(value), MEMBER_RETURN_TO);
+  }
+  assert.equal(memberSignInUrl("/guides/checklists/la"), "/signin?next=%2Fguides%2Fchecklists%2Fla");
+});

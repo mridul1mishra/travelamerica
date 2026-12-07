@@ -28,7 +28,7 @@ function nextTripText(a: ProfileAnswers): string | null {
   return a.timing && TIMING[a.timing] ? `${city}, ${TIMING[a.timing]}` : city;
 }
 
-const COVER: Record<PlacedGuide["cover"], string> = { orlando: styles.cOrl, nyc: styles.cNyc, plan: styles.cPlan, soon: styles.cSoon };
+const COVER: Record<PlacedGuide["cover"], string> = { orlando: styles.cOrl, nyc: styles.cNyc, la: styles.cLa, plan: styles.cPlan, soon: styles.cSoon };
 
 function GuideCard({ g, highlight }: { g: PlacedGuide; highlight: boolean }) {
   return <article className={`${styles.card} ${styles.guide} ${highlight ? styles.target : ""}`}>
@@ -42,7 +42,7 @@ function GuideCard({ g, highlight }: { g: PlacedGuide; highlight: boolean }) {
     </div>
     <div className={styles.btns}>
       {/* Plain links: PDFs are files, not pages for the router to prefetch. */}
-      {g.href && (g.href.endsWith("/pdf") ? <a className={styles.btn} href={g.href}>{g.buttonLabel}</a>
+      {g.href && (g.href.endsWith("/pdf") || g.href.startsWith("/guides/checklists/") ? <a className={styles.btn} href={g.href}>{g.buttonLabel}</a>
         : <Link prefetch={false} className={styles.btn} href={g.href}>{g.buttonLabel}</Link>)}
       {g.pdfHref && <a className={`${styles.btn} ${styles.ghost}`} href={g.pdfHref}>PDF</a>}
     </div>
@@ -162,7 +162,7 @@ export default function MemberHomeClient({ home, fallback, expiredGuide, now }: 
             <span className={`${styles.mdot} ${COVER[g.cover]}`} aria-hidden="true" />
             <span className={styles.mtext}><b>{g.title}</b><small>{g.comingSoon ? g.description : g.meta}</small></span>
             {g.comingSoon ? <span className={styles.tag}>Coming soon</span>
-              : g.href?.endsWith("/pdf") ? <a className={`${styles.btn} ${styles.ghost}`} href={g.href}>{g.buttonLabel}</a>
+              : g.href?.endsWith("/pdf") || g.href?.startsWith("/guides/checklists/") ? <a className={`${styles.btn} ${styles.ghost}`} href={g.href}>{g.buttonLabel}</a>
                 : <Link prefetch={false} className={`${styles.btn} ${styles.ghost}`} href={g.href ?? "/profile"}>{g.buttonLabel}</Link>}
           </div>)}
         </div>

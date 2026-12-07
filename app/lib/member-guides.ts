@@ -4,7 +4,7 @@
 const PLANNING_GUIDE_PDF = "/guides/travels-americas-planning-guide.pdf";
 
 export type MemberGuide = {
-  id: string; city: string | null; title: string; cover: "orlando" | "nyc" | "plan" | "soon"; label: string;
+  id: string; city: string | null; title: string; cover: "orlando" | "nyc" | "la" | "plan" | "soon"; label: string;
   description: string; meta: string; href?: string; buttonLabel?: string; pdfHref?: string; comingSoon?: boolean;
 };
 export type PlacedGuide = MemberGuide & { tag?: "sent" | "trip" };
@@ -19,9 +19,13 @@ export const MEMBER_GUIDES: MemberGuide[] = [
   { id: "planning-guide", city: null, title: "Planning Guide", cover: "plan", label: "All four cities",
     description: "How to plan a trip to New York, Los Angeles, Orlando or Las Vegas: when to go, where to stay, getting around.",
     meta: "Web + PDF", href: "/profile/guide", buttonLabel: "Read online", pdfHref: PLANNING_GUIDE_PDF },
-  { id: "safety-checklists", city: null, title: "NYC & LA Safety Checklists", cover: "soon", label: "Coming soon",
-    description: "Printable checklists for the subway, nights out and getting home safely. We'll email you when they're ready.",
-    meta: "Coming soon", comingSoon: true },
+  // city: null keeps the checklists out of the "Sent to you" / "For your next trip" slots, which belong to the itineraries.
+  { id: "safety-checklist-nyc", city: null, title: "NYC Safety Checklist", cover: "nyc", label: "New York City · safety",
+    description: "Printable checklist for arriving, the subway, nights out and getting home safely.",
+    meta: "PDF · 2 pages", href: "/guides/checklists/nyc", buttonLabel: "View checklist" },
+  { id: "safety-checklist-la", city: null, title: "LA Safety Checklist", cover: "la", label: "Los Angeles · safety",
+    description: "Printable checklist for LAX, driving and parking, Metro, nights out and earthquakes.",
+    meta: "PDF · 2 pages", href: "/guides/checklists/la", buttonLabel: "View checklist" },
 ];
 
 /** requestedCity: the city of the guide they signed up for; tripCity: the city of their next trip (profile). */

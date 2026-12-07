@@ -83,6 +83,8 @@ const nextConfig = {
     // 3-day itinerary PDFs: served only through these routes, never from public/.
     "/email/itinerary/[token]": ["./content/itineraries/*.pdf"],
     "/guides/[city]/pdf": ["./content/itineraries/*.pdf"],
+    // Safety checklist PDFs: members only, never from public/.
+    "/guides/checklists/[city]": ["./content/checklists/*.pdf"],
   },
   async headers() {
     return [
