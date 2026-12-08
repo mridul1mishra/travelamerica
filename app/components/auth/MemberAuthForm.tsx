@@ -51,8 +51,10 @@ async function registerRequest(body: Record<string, string>): Promise<{ error: {
   }
 }
 
-export default function MemberAuthForm({ returnTo, mode, action, verified = false, initialEmail = "" }: {
+export default function MemberAuthForm({ returnTo, mode, action, verified = false, initialEmail = "", hideRegisterLink = false }: {
   returnTo: string;
+  /** Sign-in page: the page shows its own "New to Travels Americas?" box instead of the small link. */
+  hideRegisterLink?: boolean;
   mode: Mode;
   action?: "rating" | "prices";
   verified?: boolean;
@@ -417,7 +419,7 @@ export default function MemberAuthForm({ returnTo, mode, action, verified = fals
     </form>}
 
     {notice && <div className={styles.feedback} aria-live="polite"><p>{notice}</p></div>}
-    {stage !== "verify-signin" && <p className={styles.crossLink}>
+    {stage !== "verify-signin" && !(mode === "signin" && hideRegisterLink) && <p className={styles.crossLink}>
       {mode === "register" ? <>Already have an account? <Link prefetch={false} href={memberSignInUrl(target, action)}>Sign in</Link>.</>
         : <>New here? <Link prefetch={false} href={memberRegisterUrl(target, action)}>Create account</Link>.</>}
     </p>}
