@@ -57,10 +57,13 @@ export function visitContext(headers: Headers) {
   };
 }
 
-/** Member ID from the analytics cookie set for signed-in members (see MemberProvider), or "". */
+/**
+ * Member ID for the visit log: the analytics cookie set for signed-in members (see MemberProvider),
+ * else the one set for 2 hours after they click a link in one of our emails (see app/lib/email-click.ts), or "".
+ */
 export function memberTag(cookieHeader: string | null): string {
-  const value = cookieHeader?.match(/(?:^|;\s*)ta_mid=([A-Za-z0-9_-]{6,64})(?:;|$)/)?.[1];
-  return value ?? "";
+  const read = (name: string) => cookieHeader?.match(new RegExp(`(?:^|;\\s*)${name}=([A-Za-z0-9_-]{6,64})(?:;|$)`))?.[1];
+  return read("ta_mid") ?? read("ta_eml") ?? "";
 }
 
 // Personal email links carry a signed token in the path (e.g. /email/guide/[token], see

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { startGuideEmails } from '@/app/lib/guide-emails';
 import { Pool } from 'pg';
 import { createUnsubscribeToken } from '@/app/lib/unsubscribeToken';
+import { tagEmailLinks } from '@/app/lib/email-click';
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -354,7 +355,8 @@ export async function GET(req: NextRequest) {
       if (!drip) { skipped++; continue; }
 
       try {
-        await sendDripEmail(row.email, drip.subject, drip.html(row.email));
+        // Links to site pages carry the member's click tag (app/lib/email-click.ts).
+        await sendDripEmail(row.email, drip.subject, tagEmailLinks(drip.html(row.email), row.id, `drip-${row.drip_step}`));
         await client.query(
           `UPDATE member_user SET drip_step = drip_step + 1, last_drip_sent_at = NOW() WHERE id = $1`,
           [row.id]

@@ -50,7 +50,8 @@ return (
       </section>
 
       {/* Terms content (example first sections). Replace with your final terms. */}
-      <article className={`prose ${styles.prose}`} aria-label="Terms and conditions">
+      <article className={`prose ${styles.prose}`} aria-label="Privacy policy">
+        <p><strong>Effective Date:</strong> December 24, 2026</p>
         <div className={styles.list}>
         <h2>1. Information we collect</h2>
         <p>When you register or sign in, we collect your name, email address, its verification status, the IP address you registered from, and session records (including the IP address and browser used to sign in) to provide account access and protect accounts from abuse. You may also provide an optional phone number for your account profile; it is not used for SMS sign-in or marketing. Passwords are stored as secure hashes, rather than readable passwords. We send temporary email verification, sign-in, and password reset codes through our email provider, SMTP2GO. <strong>Travel guide emails.</strong> When you create an account, we email you a free travel guide followed by a short series of travel guide emails, as stated on the registration form. We store when you agreed to this, which page you signed up from and the IP address you signed up from. Every guide email includes an unsubscribe link; unsubscribing stops these emails and does not delete your account. Members who registered before November 28, 2026 do not receive these emails unless they request a guide. We also collect</p>
@@ -81,6 +82,7 @@ return (
             </ul>
             <p>We do not sell or rent personal information.</p>
             <p><strong>Visit logs.</strong> When you view pages on this Site, we record your IP address, your approximate location derived from it (country and city), browser user agent, the page visited, the page that referred you to it (if your browser sends one) and the time of the visit. We use these records to detect automated traffic, bots and abuse, and to understand how our guides are used. They are stored with our hosting and data storage providers (Vercel and Upstash) for {visitRetentionDays()} {visitRetentionDays() === 1 ? "day" : "days"}, and we keep a private copy for our own analytics. They are not sold, shared or used for advertising. If you are signed in, these records and the guides and hotel prices you request are also linked to your member account, and we use them to choose which travel guides and hotels to show and send you.</p>
+            <p><strong>Links in our emails.</strong> Links to this Site in the guide and follow-up emails we send members carry a code that identifies your member account and the email the link came from. When you click one, we record that you visited from that email, and the pages you view in the next two hours are linked to your member account even if you are not signed in. We use this only to understand which emails are useful to you; it never signs you in. You can stop these emails at any time with the unsubscribe link in each one.</p>
         </div>
         <div className={styles.list}>
             <h2>3. Cookies and Tracking technologies</h2>
@@ -88,6 +90,7 @@ return (
             <ul>
                 <li>Remember user preferences</li>
                 <li>Keep you signed in with an account session cookie</li>
+                <li>Link the pages you view to your member account for two hours after you click a link in one of our emails (analytics only)</li>
                 <li>Track affiliate referrals</li>
                 <li>Analyze usage through analytics tools</li>
             </ul>

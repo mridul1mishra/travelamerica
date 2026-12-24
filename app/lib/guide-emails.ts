@@ -6,6 +6,7 @@ import { createUnsubscribeToken } from "./unsubscribeToken";
 import { checklistForSource, cityForSource, type ChecklistCity, type ItineraryCity } from "./guide-source";
 import { itineraryLinkPath, itineraryPagePath } from "./itineraries";
 import { checklistLinkPath, checklistPath } from "./checklists";
+import { tagEmailLinks } from "./email-click";
 
 const siteUrl = 'https://www.travelsamericas.com';
 
@@ -577,7 +578,8 @@ export async function sendWelcomeEmail(email: string, source?: string, memberId?
       to: [email],
       sender: `${fromName} <${fromEmail}>`,
       subject: offer.subject,
-      html_body: html,
+      // Links to site pages carry the member's click tag, so a visit from this email counts as theirs.
+      html_body: memberId ? tagEmailLinks(html, memberId, 'welcome') : html,
     }),
   });
 
