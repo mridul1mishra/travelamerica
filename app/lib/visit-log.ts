@@ -83,6 +83,12 @@ export function loggedPath(pathname: string): string {
 export function isPageLoad(headers: Headers, searchParams: URLSearchParams): boolean {
   if (headers.has("rsc") || headers.has("next-router-prefetch") || headers.has("next-router-state-tree")
     || headers.has("next-router-segment-prefetch") || searchParams.has("_rsc")) return false;
+  // Browsers mark a real page open as Sec-Fetch-Mode: navigate / Sec-Fetch-Dest: document. Anything
+  // else (fetch(), background loads of links on screen) is not a page view: Safari on iPhone sent
+  // bursts of these from the open page, logging pages the visitor never opened. Crawlers and old
+  // browsers send neither header and are still counted.
+  const mode = headers.get("sec-fetch-mode"), dest = headers.get("sec-fetch-dest");
+  if ((mode && mode !== "navigate") || (dest && dest !== "document")) return false;
   return !/prefetch|prerender/i.test(`${headers.get("purpose") ?? ""} ${headers.get("sec-purpose") ?? ""}`);
 }
 
@@ -107,9 +113,34 @@ export function cleanPath(value: unknown): string | null {
   return value;
 }
 
+/** Seconds in which the same visitor loading the same page again counts once. */
+export const REPEAT_WINDOW_SECONDS = 10;
+
+/** Short, stable hash (FNV-1a) so the repeat key doesn't carry the whole user agent. */
+function shortHash(value: string): string {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < value.length; i++) { h ^= value.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+  return (h >>> 0).toString(36);
+}
+
+/** Key marking "this visitor just loaded this page" (same IP, browser and path). */
+export function repeatKey(ip: string, userAgent: string, path: string): string {
+  return `seen:${ip}:${shortHash(userAgent)}:${path.slice(0, 200)}`;
+}
+
+// One Upstash command per visit: skip the entry if the same visitor logged the same page in the last
+// few seconds (one tap was sometimes logged 4-5 times), else append it and set the day's expiry once.
+const RECORD_SCRIPT = `if not redis.call('SET', KEYS[2], '1', 'NX', 'EX', ARGV[2]) then return 0 end
+local n = redis.call('RPUSH', KEYS[1], ARGV[1])
+if n == 1 then redis.call('EXPIRE', KEYS[1], ARGV[3]) end
+return n`;
+
 export async function recordVisit(ip: string, path: string, userAgent: string, location: string, referrer = "", member = ""): Promise<void> {
   const key = logKey(visitDay());
   const entry = JSON.stringify({ t: new Date().toISOString(), ip, l: location.slice(0, 100), p: path.slice(0, 200), ua: userAgent.slice(0, 300), r: referrer.slice(0, 300), ...(member ? { m: member } : {}) });
+  const [result] = await pipeline([["EVAL", RECORD_SCRIPT, 2, key, repeatKey(ip, userAgent, path), entry, REPEAT_WINDOW_SECONDS, retentionSeconds()]]);
+  if (!result?.error) return;
+  // If scripting is ever unavailable, log the visit without the repeat check rather than lose it.
   const [push] = await pipeline([["RPUSH", key, entry]]);
   // RPUSH returns the new list length; 1 means this is the day's first visit, so set the expiry once.
   if (push?.result === 1) await pipeline([["EXPIRE", key, retentionSeconds()]]);

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { loadTypescriptModule } from "./load-typescript-module.mjs";
 
-const { isPageLoad, cleanPath, cleanData, loggedPath } = await loadTypescriptModule("../../app/lib/visit-log.ts");
+const { isPageLoad, cleanPath, cleanData, loggedPath, repeatKey } = await loadTypescriptModule("../../app/lib/visit-log.ts");
 const headers = (h) => new Headers(h);
 const params = (q = "") => new URLSearchParams(q);
 
@@ -44,4 +44,20 @@ test("event data keeps a few short fields only", () => {
 
 test("email link tokens are still hidden", () => {
   assert.equal(loggedPath("/email/guide/abc.def.ghi"), "/email/guide/[token]");
+});
+
+test("background fetches from an open page are not page views (Safari bursts)", () => {
+  assert.equal(isPageLoad(headers({ "sec-fetch-mode": "navigate", "sec-fetch-dest": "document" }), params()), true);
+  assert.equal(isPageLoad(headers({ "sec-fetch-mode": "cors", "sec-fetch-dest": "empty" }), params()), false);
+  assert.equal(isPageLoad(headers({ "sec-fetch-mode": "no-cors" }), params()), false);
+  assert.equal(isPageLoad(headers({ "sec-fetch-dest": "iframe" }), params()), false);
+});
+
+test("repeat key: same visitor and page match, anything else differs", () => {
+  const ua = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X)";
+  assert.equal(repeatKey("1.2.3.4", ua, "/about"), repeatKey("1.2.3.4", ua, "/about"));
+  assert.notEqual(repeatKey("1.2.3.4", ua, "/about"), repeatKey("1.2.3.4", ua, "/privacy"));
+  assert.notEqual(repeatKey("1.2.3.4", ua, "/about"), repeatKey("1.2.3.5", ua, "/about"));
+  assert.notEqual(repeatKey("1.2.3.4", ua, "/about"), repeatKey("1.2.3.4", "Other browser", "/about"));
+  assert.ok(!repeatKey("1.2.3.4", ua, "/about").includes("iPhone"));
 });
