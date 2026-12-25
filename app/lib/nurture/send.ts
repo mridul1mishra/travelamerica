@@ -2,7 +2,7 @@ import "server-only";
 import { readFileSync } from "fs";
 import path from "path";
 import { createEmailLinkToken } from "../email-link-token";
-import { createUnsubscribeToken } from "../unsubscribeToken";
+import { unsubscribeHeaders, unsubscribeUrl } from "../unsubscribeToken";
 import { tagEmailLinks } from "../email-click";
 import { EMAIL_LOGO_URL } from "../email-brand";
 import { getsFollowUpEmails } from "../guide-source";
@@ -32,12 +32,13 @@ function nycDrafts(): Map<string, Draft> {
 }
 
 async function smtpSend(to: string, subject: string, html: string, text: string): Promise<boolean> {
+  // Standard unsubscribe headers: mail apps show their own Unsubscribe button (one-click, RFC 8058).
   const apiKey = process.env.SMTP2GO_API_KEY; const fromEmail = process.env.SMTP2GO_FROM_EMAIL;
   const fromName = process.env.SMTP2GO_FROM_NAME ?? "Travels Americas";
   if (!apiKey || !fromEmail) return false;
   const res = await fetch("https://api.smtp2go.com/v3/email/send", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ api_key: apiKey, to: [to], sender: `${fromName} <${fromEmail}>`, subject, html_body: html, text_body: text }),
+    body: JSON.stringify({ api_key: apiKey, to: [to], sender: `${fromName} <${fromEmail}>`, subject, html_body: html, text_body: text, custom_headers: unsubscribeHeaders(to) }),
   });
   const data = await res.json().catch(() => null) as { data?: { succeeded?: number; failed?: number } } | null;
   return res.ok && data?.data?.succeeded === 1 && data?.data?.failed === 0;
@@ -90,7 +91,7 @@ export async function runNurture(db: Db, now = new Date()): Promise<{ sent: numb
         anchoredT30: emailId === "NYC-2" && daysToTrip !== null && daysToTrip >= 0 && daysToTrip <= TRIP_ANCHORS["NYC-2"],
         logoUrl: EMAIL_LOGO_URL,
         postalAddress: (process.env.POSTAL_ADDRESS ?? "").trim(),
-        unsubscribeUrl: `${BASE}/api/unsubscribe?token=${createUnsubscribeToken(String(r.email))}`,
+        unsubscribeUrl: unsubscribeUrl(String(r.email)),
         manageUrl: `${BASE}/profile`,
       });
       // Links to site pages carry the member's click tag (app/lib/email-click.ts).

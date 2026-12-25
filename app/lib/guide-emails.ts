@@ -2,7 +2,7 @@
 // /register is the only signup), followed by the drip series in app/api/drip. Everyone who gets
 // them is a verified row in member_user with guide_emails_consent_at set; unsubscribing sets
 // unsubscribed_at.
-import { createUnsubscribeToken } from "./unsubscribeToken";
+import { unsubscribeHeaders, unsubscribeUrl } from "./unsubscribeToken";
 import { checklistForSource, cityForSource, getsFollowUpEmails, type ChecklistCity, type ItineraryCity } from "./guide-source";
 import { itineraryLinkPath, itineraryPagePath } from "./itineraries";
 import { checklistLinkPath, checklistPath } from "./checklists";
@@ -40,10 +40,6 @@ function postalLine(): string {
   return address ? `Travels Americas · ${address}<br/>` : '';
 }
 
-function unsubscribeUrl(email: string): string {
-  const token = createUnsubscribeToken(email);
-  return `${siteUrl}/api/unsubscribe?token=${token}`;
-}
 
 function guideLink(label: string, path: string): EmailLink {
   return { label, url: `${siteUrl}${path}` };
@@ -571,7 +567,7 @@ export async function sendWelcomeEmail(email: string, source?: string, memberId?
       <hr style="border:none;border-top:1px solid #e5e7eb;margin:0 0 16px"/>
       <p style="color:#9ca3af;font-size:12px;margin:0;line-height:1.6">
         You signed up at TravelsAmericas.com. We'll only ever send you useful travel content - no spam.<br/>
-        ${postalLine()}<a href="${unsub}" style="color:#9ca3af">Unsubscribe</a>
+        ${postalLine()}<a href="${unsub}" style="color:#6b7280">Unsubscribe from these emails</a>
       </p>
     </div>
     </body>
@@ -588,6 +584,7 @@ export async function sendWelcomeEmail(email: string, source?: string, memberId?
       subject: offer.subject,
       // Links to site pages carry the member's click tag, so a visit from this email counts as theirs.
       html_body: memberId ? tagEmailLinks(html, memberId, 'welcome') : html,
+      custom_headers: unsubscribeHeaders(email),
     }),
   });
 

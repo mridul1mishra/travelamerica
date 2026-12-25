@@ -43,3 +43,22 @@ export function verifyUnsubscribeToken(token: string): string | null {
     return null;
   }
 }
+
+const SITE = 'https://www.travelsamericas.com';
+
+/** The personal unsubscribe link for guide and nurturing emails (footer link and List-Unsubscribe header). */
+export function unsubscribeUrl(email: string): string {
+  return `${SITE}/api/unsubscribe?token=${createUnsubscribeToken(email)}`;
+}
+
+/**
+ * Standard unsubscribe headers (RFC 2369 and RFC 8058 one-click), for SMTP2GO's custom_headers. Mail apps
+ * (Gmail, Yahoo, Apple Mail, Outlook) show their own Unsubscribe button from these; with one-click they
+ * POST to the link, which /api/unsubscribe handles without any page.
+ */
+export function unsubscribeHeaders(email: string): Array<{ header: string; value: string }> {
+  return [
+    { header: 'List-Unsubscribe', value: `<${unsubscribeUrl(email)}>, <mailto:info@travelsamericas.com?subject=unsubscribe>` },
+    { header: 'List-Unsubscribe-Post', value: 'List-Unsubscribe=One-Click' },
+  ];
+}

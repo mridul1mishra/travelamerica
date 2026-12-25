@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Pool } from 'pg';
-import { verifyUnsubscribeToken } from '@/app/lib/unsubscribeToken';
+import { confirmPage, emailFromToken, unsubscribePage } from '@/app/lib/unsubscribe-page';
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -8,99 +8,49 @@ const pool = new Pool({
   max: 1,
 });
 
-export async function GET(req: NextRequest) {
-  const token = req.nextUrl.searchParams.get('token');
+const HTML = { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
+const INVALID = () => new NextResponse(unsubscribePage('This link isn\u2019t working',
+  'It may be incomplete or very old. You can turn guide emails off in your member home, or reply to any of our emails and we\u2019ll remove you.', true),
+  { status: 400, headers: HTML });
 
-  if (!token) {
-    return new NextResponse(unsubscribePage('Invalid link', 'This unsubscribe link is invalid or has expired.'), {
-      status: 400,
-      headers: { 'Content-Type': 'text/html' },
-    });
-  }
-
-  let email: string | null;
-  try {
-    email = verifyUnsubscribeToken(token);
-    // Keep links from emails already sent working during the migration to signed tokens.
-    if (!email && process.env.ALLOW_LEGACY_UNSUBSCRIBE_TOKENS === 'true') {
-      const legacyEmail = Buffer.from(token, 'base64').toString('utf8').toLowerCase().trim();
-      email = legacyEmail.includes('@') && legacyEmail.length <= 320 ? legacyEmail : null;
-    }
-    if (!email) throw new Error('invalid');
-  } catch {
-    return new NextResponse(unsubscribePage('Invalid link', 'This unsubscribe link is invalid or has expired.'), {
-      status: 400,
-      headers: { 'Content-Type': 'text/html' },
-    });
-  }
-
-  if (!process.env.DATABASE_URL) {
-    return new NextResponse(unsubscribePage('Error', 'Something went wrong. Please try again later.'), {
-      status: 500,
-      headers: { 'Content-Type': 'text/html' },
-    });
-  }
-
+async function unsubscribe(email: string): Promise<void> {
   const client = await pool.connect();
   try {
     const address = email.toLowerCase().trim();
-    // Members (guide emails) and the old newsletter list (archived; it only received the
+    // Members (guide and nurturing emails) and the old newsletter list (archived; it only received the
     // one-time policy notice from scripts/send-policy-notice.mjs).
-    await client.query(
-      `UPDATE member_user SET unsubscribed_at = NOW(), updated_at = NOW() WHERE email = $1 AND unsubscribed_at IS NULL`,
-      [address]
-    );
-    await client.query(
-      `UPDATE subscribers SET unsubscribed_at = NOW() WHERE lower(email) = $1 AND unsubscribed_at IS NULL`,
-      [address]
-    );
-    return new NextResponse(
-      unsubscribePage(
-        "You've been unsubscribed",
-        `${email} has been removed from our list. You won't hear from us again.`
-      ),
-      { status: 200, headers: { 'Content-Type': 'text/html' } }
-    );
+    await client.query(`UPDATE member_user SET unsubscribed_at = NOW(), updated_at = NOW() WHERE email = $1 AND unsubscribed_at IS NULL`, [address]);
+    await client.query(`UPDATE subscribers SET unsubscribed_at = NOW() WHERE lower(email) = $1 AND unsubscribed_at IS NULL`, [address]);
   } finally {
     client.release();
   }
 }
 
-function unsubscribePage(title: string, message: string): string {
-  const safeTitle = escapeHtml(title);
-  const safeMessage = escapeHtml(message);
-  return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>${safeTitle} — Travels Americas</title>
-  <style>
-    body{font-family:sans-serif;display:flex;align-items:center;justify-content:center;
-         min-height:100vh;margin:0;background:#f9fafb;color:#111827}
-    .card{background:#fff;border-radius:12px;padding:40px;max-width:440px;text-align:center;
-          box-shadow:0 1px 3px rgba(0,0,0,.1)}
-    h1{font-size:22px;margin:0 0 12px}
-    p{color:#6b7280;margin:0 0 24px;line-height:1.6}
-    a{color:#2563eb;text-decoration:none;font-weight:600}
-  </style>
-</head>
-<body>
-  <div class="card">
-    <h1>${safeTitle}</h1>
-    <p>${safeMessage}</p>
-    <a href="https://www.travelsamericas.com">← Back to TravelsAmericas.com</a>
-  </div>
-</body>
-</html>`;
+// GET (the link in the email): a page that unsubscribes once it is open in a browser. Mail security
+// scanners (Outlook Safe Links, company filters) fetch every link in an email; doing it on GET would
+// unsubscribe members who never clicked. The page posts back at once; without JavaScript it shows a button.
+export async function GET(req: NextRequest) {
+  const token = req.nextUrl.searchParams.get('token');
+  const email = emailFromToken(token);
+  if (!email || !token) return INVALID();
+  return new NextResponse(confirmPage(email, token), { status: 200, headers: HTML });
 }
 
-function escapeHtml(value: string): string {
-  return value.replace(/[&<>'"]/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    "'": '&#39;',
-    '"': '&quot;',
-  })[character] ?? character);
+// POST: the page above, or a mail app's one-click Unsubscribe button (RFC 8058: body
+// "List-Unsubscribe=One-Click", token in the URL). Both unsubscribe straight away.
+export async function POST(req: NextRequest) {
+  const form = await req.formData().catch(() => null);
+  const token = req.nextUrl.searchParams.get('token') ?? (typeof form?.get('token') === 'string' ? String(form?.get('token')) : null);
+  const email = emailFromToken(token);
+  const oneClick = form?.get('List-Unsubscribe') === 'One-Click';
+  if (!email) return oneClick ? new NextResponse('Invalid link', { status: 400 }) : INVALID();
+  if (!process.env.DATABASE_URL) {
+    return new NextResponse(unsubscribePage('Something went wrong', 'Please try again later, or reply to any of our emails and we\u2019ll remove you.'), { status: 500, headers: HTML });
+  }
+  await unsubscribe(email);
+  if (oneClick) return new NextResponse('Unsubscribed', { status: 200, headers: { 'Cache-Control': 'no-store' } });
+  return new NextResponse(unsubscribePage('You\u2019re unsubscribed',
+    `${email} won\u2019t get any more travel guides or tips from Travels Americas. Sign-in codes and account messages still arrive when you use the site.`, true),
+    { status: 200, headers: HTML });
 }
+

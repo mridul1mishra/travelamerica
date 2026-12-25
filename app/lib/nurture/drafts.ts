@@ -213,7 +213,7 @@ ${secondary}
 ${q}
 </div>
 ${e.id === "O0" || e.id === "G1" ? "" : `<p style="margin:18px 0 6px;font-size:13px;color:#475569">Planning a different city? ${cities}</p>`}
-<p style="margin:0;font-size:12px;color:#64748b">You're getting this because you created a free account at TravelsAmericas.com.<br>Travels Americas${ctx.postalAddress ? ` · ${esc(ctx.postalAddress)}` : ""}<br><a href="${ctx.manageUrl}" style="color:#64748b">Manage emails</a> · <a href="${ctx.unsubscribeUrl}" style="color:#64748b">Unsubscribe</a></p>
+<p style="margin:0;font-size:12px;color:#64748b">You're getting this because you created a free account at TravelsAmericas.com.<br>Travels Americas${ctx.postalAddress ? ` · ${esc(ctx.postalAddress)}` : ""}<br><a href="${ctx.manageUrl}" style="color:#64748b">Manage emails</a> · <a href="${ctx.unsubscribeUrl}" style="color:#475569">Unsubscribe from these emails</a></p>
 </div></body></html>`;
   const text = [...e.body.map(merge), "", ...e.buttons.map((b) => `${b.label}: ${url(merge(b.href))}`), "", `Unsubscribe: ${ctx.unsubscribeUrl}`]
     .join("\n").replace(/\*\*|`/g, "").replace(/\[([^\]]+)\]\s*→\s*([^\s]+)/g, "$1: $2");
