@@ -40,6 +40,15 @@ export default function Home() {
           "Packing smart for weather and walking",
         ]}
       />
+      <EmailSignup
+        source="best-areas-to-stay"
+        city="NYC"
+        headline="Get the free 3-day NYC itinerary"
+        subheadline="A printable 3-day route to test hotel locations against, plus links to our stay-area and safety guides."
+        buttonLabel="Send me the itinerary"
+        offerName="3-day NYC itinerary"
+        successMessage="Your 3-day NYC itinerary is on its way."
+      />
       <section className={styles.editorialPanel} aria-labelledby="quick-picks-heading">
         <p className={styles.eyebrow}>Quick stay decisions</p>
         <h2 id="quick-picks-heading">Best areas to stay in NYC by traveler type</h2>
@@ -87,15 +96,6 @@ export default function Home() {
         mapImage={{ src: "/destination/bestareatostay/mini-map.png", alt: "Mini-map of Upper West Side" }}
       />
       <NeighborhoodRankingCards cityName="NYC" neighborhoods={nycNeighborhoods} />
-      <EmailSignup
-        source="best-areas-to-stay"
-        city="NYC"
-        headline="Get the free 3-day NYC itinerary"
-        subheadline="A printable 3-day route to test hotel locations against, plus links to our stay-area and safety guides."
-        buttonLabel="Send me the itinerary"
-        offerName="3-day NYC itinerary"
-        successMessage="Your 3-day NYC itinerary is on its way."
-      />
       <div className={styles.container}>
         <FAQAccordion faqs={faqData} />
       </div>

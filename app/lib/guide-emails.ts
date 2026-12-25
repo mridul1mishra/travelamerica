@@ -3,10 +3,11 @@
 // them is a verified row in member_user with guide_emails_consent_at set; unsubscribing sets
 // unsubscribed_at.
 import { createUnsubscribeToken } from "./unsubscribeToken";
-import { checklistForSource, cityForSource, type ChecklistCity, type ItineraryCity } from "./guide-source";
+import { checklistForSource, cityForSource, getsFollowUpEmails, type ChecklistCity, type ItineraryCity } from "./guide-source";
 import { itineraryLinkPath, itineraryPagePath } from "./itineraries";
 import { checklistLinkPath, checklistPath } from "./checklists";
 import { tagEmailLinks } from "./email-click";
+import { emailHeader } from "./email-brand";
 
 const siteUrl = 'https://www.travelsamericas.com';
 
@@ -30,6 +31,14 @@ type SignupOffer = {
   /** What the button downloads, for the "works for 30 days" note. Default: "itinerary". */
   pdfName?: string;
 };
+
+// CAN-SPAM: commercial email must show a valid postal address (street, USPS PO box or registered private
+// mailbox). Set POSTAL_ADDRESS in .env.local and in Vercel; the line is left out while it isn't set.
+function postalLine(): string {
+  const address = (process.env.POSTAL_ADDRESS ?? '').trim().slice(0, 200)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return address ? `Travels Americas · ${address}<br/>` : '';
+}
 
 function unsubscribeUrl(email: string): string {
   const token = createUnsubscribeToken(email);
@@ -528,8 +537,7 @@ export async function sendWelcomeEmail(email: string, source?: string, memberId?
     </div>
 
     <div style="font-family:sans-serif;max-width:560px;margin:0 auto;background:#fff;padding:32px 24px;color:#111827">
-      <p style="margin:0 0 4px;font-size:13px;color:#6b7280;text-transform:uppercase;letter-spacing:.05em">Travels Americas</p>
-      <hr style="border:none;border-top:2px solid #2563eb;margin:0 0 24px"/>
+      ${emailHeader()}
       ${offer.image ? `<img src="${offer.image.url}" alt="${offer.image.alt}" width="560" style="width:100%;max-width:560px;height:auto;display:block;border-radius:8px;margin:0 0 24px"/>` : ''}
 
       <h2 style="color:#2563eb;margin:0 0 8px;font-size:22px">${offer.heading}</h2>
@@ -563,7 +571,7 @@ export async function sendWelcomeEmail(email: string, source?: string, memberId?
       <hr style="border:none;border-top:1px solid #e5e7eb;margin:0 0 16px"/>
       <p style="color:#9ca3af;font-size:12px;margin:0;line-height:1.6">
         You signed up at TravelsAmericas.com. We'll only ever send you useful travel content - no spam.<br/>
-        <a href="${unsub}" style="color:#9ca3af">Unsubscribe</a>
+        ${postalLine()}<a href="${unsub}" style="color:#9ca3af">Unsubscribe</a>
       </p>
     </div>
     </body>
@@ -598,9 +606,9 @@ type Db = { query: (sql: string, values?: unknown[]) => Promise<{ rows: Array<Re
 /** Send the welcome guide and start the drip series (drip_step 2 = first follow-up is next). */
 export async function startGuideEmails(db: Db, id: string, email: string, source: string): Promise<boolean> {
   const accepted = await sendWelcomeEmail(email, source, id);
-  if (accepted && (checklistForSource(source) === 'la' || cityForSource(source) === 'la' || cityForSource(source) === 'lasvegas')) {
-    // The drip series (app/api/drip) is about planning NYC, so LA signups (checklist or itinerary) and Las Vegas
-    // signups finish after the welcome email.
+  if (accepted && !getsFollowUpEmails(source)) {
+    // The drip series (app/api/drip) is about planning NYC, so Orlando, LA (checklist or itinerary) and
+    // Las Vegas signups finish after the welcome email.
     await db.query(
       `UPDATE member_user SET drip_step = 6, updated_at = NOW()
        WHERE id = $1 AND drip_step <= 1 AND unsubscribed_at IS NULL`,

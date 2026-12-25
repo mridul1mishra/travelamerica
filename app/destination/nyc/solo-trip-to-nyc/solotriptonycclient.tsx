@@ -42,12 +42,6 @@ export default function SoloTripNYCClient() {
       <HeroSection />
       <BookingCTA variant="slim" text="Download your NYC trip plan" href="/destination/nyc/solo-itinerary" label="Get the 3-day itinerary" />
       <QuickActionBar />
-      <InfoSection sections={sectionsData.sections} />
-      <ScamWarningBox />
-      <BestNeighborhoodsGrid neighborhoods={neighborhoodsData.neighborhoods} ctaLink="/destination/nyc/best-areas-to-stay" />
-      <SubwayAccessSection />
-      <InfoSection sections={getaroundData.sections} />
-      <AirportTransferMatrix />
       <EmailSignup
         source="solo-trip-to-nyc"
         city="NYC"
@@ -57,6 +51,12 @@ export default function SoloTripNYCClient() {
         offerName="NYC solo trip planning PDF"
         successMessage="Your NYC solo trip planning PDF is on its way."
       />
+      <InfoSection sections={sectionsData.sections} />
+      <ScamWarningBox />
+      <BestNeighborhoodsGrid neighborhoods={neighborhoodsData.neighborhoods} ctaLink="/destination/nyc/best-areas-to-stay" />
+      <SubwayAccessSection />
+      <InfoSection sections={getaroundData.sections} />
+      <AirportTransferMatrix />
       <WhyTrustThisGuide />
       <SoloNycQa />
       <SoloTripNarrative />

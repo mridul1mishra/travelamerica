@@ -4,6 +4,7 @@ import { Pool } from 'pg';
 import { getMemberSession } from '@/app/lib/auth';
 import { sendWelcomeEmail } from '@/app/lib/guide-emails';
 import { recordEvent } from '@/app/lib/visit-log';
+import { getsFollowUpEmails } from '@/app/lib/guide-source';
 
 // "Email it to me" for signed-in members on a guide box: sends that page's guide to the
 // member's own account email. Clicking is a request for guide emails, so a member without
@@ -69,7 +70,8 @@ export async function POST(req: NextRequest) {
     // For member profiles (local analytics): which guide this member asked for.
     await recordEvent(req.headers, userId, 'guide_request', { source }).catch(() => {});
     // First guide for this member: the follow-up series starts from here.
-    if (Number(member.drip_step) <= 1) {
+    // (Only NYC guides start it: the series is about planning NYC, see getsFollowUpEmails.)
+    if (Number(member.drip_step) <= 1 && getsFollowUpEmails(source)) {
       await client.query(`UPDATE member_user SET drip_step = 2 WHERE id = $1 AND drip_step <= 1`, [userId]);
     }
     return NextResponse.json({ message: 'Sent', email: member.email }, { status: 200, headers: NO_STORE });

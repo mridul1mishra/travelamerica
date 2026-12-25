@@ -19,6 +19,7 @@ import BookingCTA from './components/BookingCTA/BookingCTA';
 import SafetyArticleTracker from '@/app/components/analytics/SafetyArticleTracker';
 import CitySafetyHotelCTA from '@/app/components/hotels/CitySafetyHotelCTA';
 import { lasvegasRecommendedHotelAreas } from '@/app/lib/lasvegasHotelAreas';
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 export default function LasVegasSafetyClient() {
   return (
@@ -36,6 +37,15 @@ export default function LasVegasSafetyClient() {
         <CitySafetyHotelCTA city="lasvegas" title="Stay where Las Vegas stays busy at night"
           intro="The Strip and Fremont Street have steady crowds, resort security and late-night transport. Compare hotels there, then check how you will get back after a late show."
           choices={lasvegasRecommendedHotelAreas} source="safety-guide" trackingId="recommended-lasvegas-hotel-areas" />
+        <EmailSignup
+          source="lasvegas-safety-guide"
+          headline="Get the free 3-day Las Vegas itinerary"
+          subheadline="A printable 3-day route with solo safety notes, what to book ahead, how to get around each day, and a budget."
+          city="Las Vegas"
+          buttonLabel="Send me the itinerary"
+          offerName="3-day Las Vegas itinerary"
+          successMessage="Your 3-day Las Vegas itinerary is on its way."
+        />
         <InfoSection sections={sectionsData.sections} />
         <SafetyNarrative />
         <ScenarioSection />

@@ -33,9 +33,9 @@ export default function SoloTripToOrlandoClient() {
       <OrlandoNavHeader />
       <HeroSection />
       <BookingCTA variant="slim" text="Book hotels for your Orlando trip →" href="/destination/orlando/hotel?from=solo-trip-to-orlando" label="Book your trip" />
+      <EmailSignup source="solo-trip-to-orlando" city="Orlando" />
       <QuickActionBar />
       <InfoSection sections={sectionsData.sections} />
-      <EmailSignup source="solo-trip-to-orlando" city="Orlando" />
       <WhyTrustThisGuide data={cityWhyTrustData} />
       <SoloOrlandoQa />
       <SoloTripNarrative />

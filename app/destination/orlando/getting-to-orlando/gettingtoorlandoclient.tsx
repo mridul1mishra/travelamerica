@@ -29,8 +29,8 @@ export default function GettingToOrlandoClient() {
         href="/destination/orlando/hotel?from=getting-to-orlando"
         label="Book your trip"
       />
-      <AirportTabs />
       <EmailSignup source="getting-to-orlando" city="Orlando" />
+      <AirportTabs />
       <ScamWarning />
       <ArrivalTips />
       <FAQAccordion faqs={faqData} />

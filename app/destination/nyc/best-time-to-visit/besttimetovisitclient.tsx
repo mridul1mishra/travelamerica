@@ -29,8 +29,6 @@ export default function BestTimeToVisitClient() {
         href="/destination/nyc/hotel?from=best-time-to-visit"
         label="Book your trip"
       />
-      <SeasonCards />
-      <MonthGrid />
       <EmailSignup
         source="best-time-to-visit"
         city="NYC"
@@ -40,6 +38,8 @@ export default function BestTimeToVisitClient() {
         offerName="3-day NYC itinerary"
         successMessage="Your 3-day NYC itinerary is on its way."
       />
+      <SeasonCards />
+      <MonthGrid />
       <TravelerTypes />
       <FAQAccordion faqs={faqData} />
       <BookingCTA

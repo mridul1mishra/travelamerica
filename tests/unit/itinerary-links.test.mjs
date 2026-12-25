@@ -55,7 +55,8 @@ async function capturedEmail(source, memberId) {
   finally { globalThis.fetch = realFetch; }
   return sent[0];
 }
-const buttonLink = (html) => html.match(/<a href="([^"]+)"\s+style="background:#2563eb/)[1];
+// The button link, without the email-click tag (?ta=..., app/lib/email-click.ts) that the site strips on arrival.
+const buttonLink = (html) => html.match(/<a href="([^"]+)"\s+style="background:#2563eb/)[1].replace(/[?&]ta=[^&#]*/, "");
 
 test("Orlando signups get the Orlando email with a personal Orlando link", async () => {
   const email = await capturedEmail("orlando-best-areas-to-stay", "member_123");
@@ -183,4 +184,14 @@ test("the menu on a city page returns to that city's hotels", () => {
   assert.equal(cityHotelsPathFor("/destination/lasvegas"), "/destination/lasvegas/hotel");
   assert.equal(cityHotelsPathFor("/destination/nyc/nyc-safety-guide"), "/destination/nyc/hotel");
   for (const p of ["/", "/profile", "/destination/lahotel", null, undefined]) assert.equal(cityHotelsPathFor(p), undefined, String(p));
+});
+
+test("only NYC sign-ups get the NYC follow-up email series", async () => {
+  const { getsFollowUpEmails } = await loadTypescriptModule("../../app/lib/guide-source.ts");
+  for (const s of ["best-areas-to-stay", "register", "nyc-safety-guide-hero-checklist", "nyc-subway-map-checklist", "neighborhood-guide", "", null]) {
+    assert.equal(getsFollowUpEmails(s), true, String(s));
+  }
+  for (const s of ["orlando-best-areas-to-stay", "orlando-register", "la-things-to-do", "la-metro-safety-checklist", "lasvegas-safe-at-night", "lasvegas-register"]) {
+    assert.equal(getsFollowUpEmails(s), false, s);
+  }
 });

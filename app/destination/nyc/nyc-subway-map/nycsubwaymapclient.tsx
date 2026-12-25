@@ -11,6 +11,7 @@ import {SafetyChecklist} from "./components/SafetyChecklist/SafetyChecklist";
 import BookingCTA from "./components/BookingCTA/BookingCTA";
 import dataJson from "./nyc-subway-map.json";
 import type {HighIntentPageBase} from "./nyc-subway-map";
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 const data = dataJson as HighIntentPageBase;
 
@@ -49,6 +50,15 @@ export default function NYCSubwayMapClient() {
         </div>
       </div>
     </section>
+    <EmailSignup
+      source="nyc-subway-map-checklist"
+      headline="Get the NYC subway and safety checklist"
+      subheadline="Paying with OMNY, where to ride late, airport arrivals, scams and who to call, in one printable 2-page PDF."
+      city="NYC"
+      buttonLabel="Send me the checklist"
+      offerName="NYC solo safety checklist"
+      successMessage="Your NYC solo safety checklist is on its way."
+    />
 
     <div className={styles.section}>
       <div className={styles.sectioninner}>

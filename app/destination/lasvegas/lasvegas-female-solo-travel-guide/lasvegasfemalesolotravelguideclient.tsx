@@ -21,6 +21,7 @@ import { WhyTrustThisGuide } from "./components/WhyTrustThisGuide/WhyTrustThisGu
 import cityWhyTrustData from "@/content/destination/lasvegas/lasvegas-female-solo-travel-guide/whyTrustItems/whyTrustItems.json";
 import FemaleSafetyNarrative from "./components/safetynarrative/FemaleSafetyNarrative";
 import BookingCTA from './components/BookingCTA/BookingCTA';
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 export default function LasVegasFemaleSoloClient() {
   return (
@@ -34,6 +35,15 @@ export default function LasVegasFemaleSoloClient() {
       <BookingCTA variant="slim" text="Book your Las Vegas trip →" href="/destination/lasvegas/hotel?from=female-solo" label="See Las Vegas hotels" />
       <div className={styles.container}>
       <Hero />
+      <EmailSignup
+        source="lasvegas-female-solo-travel-guide"
+        headline="Get the free 3-day Las Vegas itinerary"
+        subheadline="A printable 3-day route for a solo trip, with safety notes, Monorail and rideshare tips, and a budget."
+        city="Las Vegas"
+        buttonLabel="Send me the itinerary"
+        offerName="3-day Las Vegas itinerary"
+        successMessage="Your 3-day Las Vegas itinerary is on its way."
+      />
       <InfoSection sections={sectionsData.sections}/>
       <FemaleSafetyNarrative />
       <CoreSafetyPrinciplesGrid />

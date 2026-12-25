@@ -1,0 +1,23 @@
+// One-click answers in nurturing emails: /email/answer/<question>/<token>/<choice>. The choice values are
+// the profile's own (app/lib/profile-sections.ts); "friends" (O2) is the profile's "group".
+export const EMAIL_ANSWERS: Record<string, { profileQuestion: string; title: string; choices: Record<string, { value: string; label: string }> }> = {
+  party: { profileQuestion: "party", title: "Who's going", choices: {
+    solo: { value: "solo", label: "Just me" }, couple: { value: "couple", label: "Couple" },
+    family: { value: "family", label: "Family with kids" }, friends: { value: "group", label: "Group of friends" } } },
+  budget: { profileQuestion: "budget", title: "Nightly hotel budget", choices: {
+    "under-150": { value: "under-150", label: "Under $150" }, "150-250": { value: "150-250", label: "$150–250" },
+    "250-400": { value: "250-400", label: "$250–400" }, "400-plus": { value: "400-plus", label: "$400+" } } },
+  concern: { profileQuestion: "concern", title: "Main concern", choices: {
+    night: { value: "night", label: "Night safety" }, transit: { value: "transit", label: "The subway" },
+    areas: { value: "areas", label: "Which areas to avoid" }, scams: { value: "scams", label: "Scams" }, none: { value: "none", label: "None really" } } },
+  interests: { profileQuestion: "interests", title: "Interests", choices: Object.fromEntries(
+    ["food", "museums", "shows", "nightlife", "shopping", "outdoors"].map((v) => [v, { value: v, label: v[0].toUpperCase() + v.slice(1) }])) },
+};
+
+/** The city an email belongs to, from its ID (O1/O2 go to NYC members for now). */
+export function cityForEmailId(emailId: string): string {
+  if (emailId.startsWith("LA-")) return "la";
+  if (emailId.startsWith("ORL-")) return "orlando";
+  if (emailId.startsWith("LV-")) return "lasvegas";
+  return "nyc";
+}

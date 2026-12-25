@@ -19,6 +19,7 @@ import BookingCTA from './components/BookingCTA/BookingCTA';
 import SafetyArticleTracker from "@/app/components/analytics/SafetyArticleTracker";
 import CitySafetyHotelCTA from "@/app/components/hotels/CitySafetyHotelCTA";
 import { lasvegasRecommendedHotelAreas } from "@/app/lib/lasvegasHotelAreas";
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 export default function IsLasVegasSafeAtNightClient() {
   return (
@@ -37,6 +38,15 @@ export default function IsLasVegasSafeAtNightClient() {
       <CitySafetyHotelCTA city="lasvegas" title="Stay where Las Vegas stays busy at night"
         intro="The Strip and Fremont Street have steady crowds, resort security and late-night transport. Staying there keeps the walk back after a show short."
         choices={lasvegasRecommendedHotelAreas} source="is-lasvegas-safe-at-night" trackingId="recommended-lasvegas-hotel-areas" />
+      <EmailSignup
+        source="lasvegas-safe-at-night"
+        headline="Get the free 3-day Las Vegas itinerary"
+        subheadline="A printable 3-day route with solo safety notes, Monorail and rideshare options for every day, and a budget."
+        city="Las Vegas"
+        buttonLabel="Send me the itinerary"
+        offerName="3-day Las Vegas itinerary"
+        successMessage="Your 3-day Las Vegas itinerary is on its way."
+      />
 
       {/* 2. Safety Verdict Snapshot */}
       <SectionWrapper id="safetyMeter">

@@ -9,6 +9,7 @@ import Header from "./components/Header/Header";
 import Footer from "./components/Footer/Footer";
 import data from "./is-nyc-safe-at-night.json";
 import styles from "./isnycsafeatnightclient.module.css";
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 const sourceStats = [
   {
@@ -218,6 +219,15 @@ export default function Page() {
         </section>
 
         <SafetyHotelCTA source="nyc-safe-at-night" trackingId="recommended-nyc-hotel-areas" />
+        <EmailSignup
+          source="nyc-safe-at-night-hero-checklist"
+          headline="Get the NYC night safety checklist"
+          subheadline="Late-night subway rides, getting back to your hotel, nights out, scams and who to call, in one printable 2-page PDF."
+          city="NYC"
+          buttonLabel="Send me the checklist"
+          offerName="NYC solo safety checklist"
+          successMessage="Your NYC solo safety checklist is on its way."
+        />
 
         <section className={styles.answerBand}>
           <div>

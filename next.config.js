@@ -89,6 +89,8 @@ const nextConfig = {
     // Safety checklist PDFs: members only, never from public/.
     "/guides/checklists/[city]": ["./content/checklists/*.pdf"],
     "/email/checklist/[token]": ["./content/checklists/*.pdf"],
+    // Nurturing emails are rendered from the approved drafts at send time (app/lib/nurture/send.ts).
+    "/api/drip": ["./content/emails/nurturing/*.md"],
   },
   async headers() {
     return [

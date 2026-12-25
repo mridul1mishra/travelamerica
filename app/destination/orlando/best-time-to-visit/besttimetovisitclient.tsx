@@ -29,9 +29,9 @@ export default function BestTimeToVisitClient() {
         href="/destination/orlando/hotel?from=best-time-to-visit"
         label="Book your trip"
       />
+      <EmailSignup source="best-time-to-visit" city="Orlando" />
       <SeasonCards />
       <MonthGrid />
-      <EmailSignup source="best-time-to-visit" city="Orlando" />
       <TravelerTypes />
       <FAQAccordion faqs={faqData} />
       <BookingCTA

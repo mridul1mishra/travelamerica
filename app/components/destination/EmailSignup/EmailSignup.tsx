@@ -5,7 +5,7 @@ import styles from './EmailSignup.module.css';
 import { useMember } from '@/app/components/auth/MemberProvider';
 import MemberGuideCard from './MemberGuideCard';
 import { trackEvent } from '@/app/lib/track';
-import { guideSourceFor } from '@/app/lib/guide-source';
+import { getsFollowUpEmails, guideSourceFor } from '@/app/lib/guide-source';
 
 // Sign-ups happen on /register (the one signup form). The box passes on the email and the page
 // it was on, so the form is pre-filled and the guide matches what the visitor was reading.
@@ -55,6 +55,8 @@ export default function EmailSignup({
   const [hasStarted, setHasStarted] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const isMember = Boolean(member && memberEmail);
+  // Only NYC sign-ups get the follow-up series (getsFollowUpEmails); others get the welcome email only.
+  const hasFollowUps = getsFollowUpEmails(guideSourceFor(source, city));
 
   // Funnel step 1 (site analytics): the offer was actually on screen, once per page view.
   useEffect(() => {
@@ -160,7 +162,7 @@ export default function EmailSignup({
           </button>
         </form>
         {status === 'error' && <p className={styles.errorMsg}>{errorMsg}</p>}
-        {!member && <p className={styles.disclaimer}>Next, create your free account. Once it&apos;s set up, we&apos;ll email you the {city} travel guide, followed by a few more {city} travel guide emails. Unsubscribe anytime. See our <a href="/termsandcondition">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>}
+        {!member && <p className={styles.disclaimer}>Next, create your free account. Once it&apos;s set up, we&apos;ll email you the {city} travel guide{hasFollowUps ? `, followed by a few more ${city} travel guide emails` : ""}. Unsubscribe anytime. See our <a href="/termsandcondition">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>}
       </div>
     </div>
   );

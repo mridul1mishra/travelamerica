@@ -68,3 +68,12 @@ export function cityForSource(source?: string | null): ItineraryCity {
   if (clean.startsWith("lasvegas-")) return "lasvegas";
   return "nyc";
 }
+
+/**
+ * Whether a signup from this source gets the follow-up email series (app/api/drip). The series is written
+ * for planning NYC, so only NYC sources (itinerary or checklist) get it; Orlando, LA and Las Vegas
+ * sign-ups get their welcome email only.
+ */
+export function getsFollowUpEmails(source?: string | null): boolean {
+  return checklistForSource(source) !== "la" && cityForSource(source) === "nyc";
+}

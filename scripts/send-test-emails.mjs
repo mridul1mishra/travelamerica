@@ -181,6 +181,10 @@ function parseFile(text) {
 }
 
 // ---------- rendering ----------
+// Same header as live member emails (app/lib/email-brand.ts). Preview files open from
+// content/emails/preview, so they use the local logo file; sent tests use the live one.
+const LOGO_SRC = SEND ? `${BASE}/email/travels-americas-logo.png` : '../../../public/email/travels-americas-logo.png';
+const LOGO_HEADER = `<a href="${BASE}/" style="display:block;text-decoration:none"><img src="${LOGO_SRC}" alt="Travels Americas" width="220" height="58" style="display:block;width:220px;max-width:60%;height:auto;border:0"/></a><hr style="border:none;border-top:2px solid #b22234;margin:16px 0 24px"/>`;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const url = (p) => (p.startsWith('http') ? p : BASE + p);
 
@@ -260,6 +264,7 @@ function render(e) {
 <div style="max-width:600px;margin:0 auto;padding:24px 16px">
 <div style="margin:0 0 12px;padding:8px 12px;border-radius:8px;background:#fef3c7;color:#92400e;font-size:13px"><strong>TEST</strong> · ${esc(label)} · Draft for approval. Links point to the live site; links with TEST-TOKEN go to pages that are not built yet.</div>
 <div style="background:#ffffff;border-radius:12px;padding:28px 24px;font-size:16px;line-height:1.55">
+${LOGO_HEADER}
 ${body}
 ${buttons}
 ${secondary}

@@ -16,6 +16,7 @@ import BookingCTA from "./components/BookingCTA/BookingCTA";
 import { WhyTrustThisGuide } from "./components/WhyTrustThisGuide/WhyTrustThisGuide";
 import FAQAccordion from "./components/FAQAccordion/FAQAccordion";
 import faqData from '@/content/destination/nyc/neighborhood-guide/faq/faqsection.json';
+import EmailSignup from '@/app/components/destination/EmailSignup/EmailSignup';
 
 type Props = {
     interest?: string;
@@ -27,6 +28,15 @@ export default function Neighborhoodguide({interest}: Props) {
         <BookingCTA variant="slim" text="Book your New York trip →" href="/destination/nyc/hotel?from=neighborhood-guide" label="See NYC hotels" />
         <div className={styles.container}>
         <IntroSection />
+        <EmailSignup
+          source="neighborhood-guide"
+          city="NYC"
+          headline="Get the free 3-day NYC itinerary"
+          subheadline="The iconic highlights in three days, planned area by area: Central Park, Midtown, Lower Manhattan and Brooklyn. Printable PDF."
+          buttonLabel="Send me the itinerary"
+          offerName="3-day NYC itinerary"
+          successMessage="Your 3-day NYC itinerary is on its way."
+        />
         <section className={styles.routeRole} aria-labelledby="route-role-heading">
           <p className={styles.eyebrow}>How to use this guide</p>
           <h2 id="route-role-heading">Use this page to understand NYC neighborhoods, not just pick a hotel</h2>

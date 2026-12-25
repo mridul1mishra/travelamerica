@@ -30,9 +30,9 @@ export default function FreeThingsToDoClient() {
         href="/destination/orlando/tours-and-tickets?from=free-things-to-do"
         label="Book your trip"
       />
+      <EmailSignup source="free-things-to-do" city="Orlando" />
       <FreeCategories />
       <MuseumTable />
-      <EmailSignup source="free-things-to-do" city="Orlando" />
       <SeasonalEvents />
       <SavingsTips />
       <FAQAccordion faqs={faqData} />

@@ -59,6 +59,7 @@ export default function OrlandoSoloItineraryClient({ grouped }: OrlandoSoloItine
           <Link href="/destination/orlando/safety-guide" className={styles.secondaryCta}>Safety guide</Link>
         </div>
       </section>
+      <EmailSignup source="solo-itinerary" city="Orlando" />
       {days.map(({ day, title, items }) => (
         <section key={day} className={styles.section} aria-labelledby={`day-or-solo-${day}`}>
           <h2 id={`day-or-solo-${day}`} className={styles.sectionTitle}>{day}: {title}</h2>
@@ -71,7 +72,6 @@ export default function OrlandoSoloItineraryClient({ grouped }: OrlandoSoloItine
           </div>
         </section>
       ))}
-      <EmailSignup source="solo-itinerary" city="Orlando" />
       <BookingCTA
         variant="full"
         headline="Book your solo Orlando trip"

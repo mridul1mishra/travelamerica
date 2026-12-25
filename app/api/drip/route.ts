@@ -3,6 +3,10 @@ import { startGuideEmails } from '@/app/lib/guide-emails';
 import { Pool } from 'pg';
 import { createUnsubscribeToken } from '@/app/lib/unsubscribeToken';
 import { tagEmailLinks } from '@/app/lib/email-click';
+import { runNurture } from '@/app/lib/nurture/send';
+
+/** The old NYC follow-up series (DRIP_SCHEDULE). Off since Dec 25, 2026; see the note in GET. */
+const OLD_NYC_SERIES_ENABLED = false;
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
@@ -324,6 +328,15 @@ export async function GET(req: NextRequest) {
     for (const row of welcomeDue) {
       try { if (await startGuideEmails(client, row.id, row.email, row.guide_emails_source ?? 'register')) sent++; else errors++; }
       catch (err) { console.error(`Welcome retry error for ${row.email}:`, err); errors++; }
+    }
+
+    // The old 4-email NYC series is retired (lead nurturing plan, decision of Dec 25, 2026): it is replaced
+    // by the NYC flow (O1 day 2, O2 day 5, then the NYC library monthly). Its emails stay in this file as
+    // sources for the library. Only the welcome retry above still runs.
+    if (!OLD_NYC_SERIES_ENABLED) {
+      // The NYC nurturing flow (app/lib/nurture): one due email per member, approved emails only.
+      const nurture = await runNurture(client);
+      return NextResponse.json({ welcome: { sent, errors }, nurture });
     }
 
     // Everyone on the guide-email list: verified members with consent who haven't unsubscribed.

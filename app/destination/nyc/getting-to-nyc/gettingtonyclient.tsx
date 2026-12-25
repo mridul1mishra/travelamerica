@@ -29,7 +29,6 @@ export default function GettingToNYCClient() {
         href="/destination/nyc/hotel?from=getting-to-nyc"
         label="Book your trip"
       />
-      <AirportTabs />
       <EmailSignup
         source="getting-to-nyc"
         city="NYC"
@@ -39,6 +38,7 @@ export default function GettingToNYCClient() {
         offerName="3-day NYC itinerary"
         successMessage="Your 3-day NYC itinerary is on its way."
       />
+      <AirportTabs />
       <ScamWarning />
       <ArrivalTips />
       <FAQAccordion faqs={faqData} />

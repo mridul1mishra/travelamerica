@@ -139,6 +139,7 @@ export default function OrlandoBestAreasClient() {
         tip="On-site Disney and Universal hotels offer the most controlled, consistently safe environment - ideal for families or solo travelers who prioritize peace of mind."
         warning="Avoid unreviewed budget motels on the edges of I-Drive or US-192 in Kissimmee - these areas have higher incident rates than the main tourist corridors."
       />
+      <EmailSignup source="best-areas-to-stay" city="Orlando" />
       <NeighborhoodRankingCards cityName="Orlando" neighborhoods={orlandoNeighborhoods} />
       <section className={styles.section} aria-labelledby="areas-orl">
         <h2 id="areas-orl" className={styles.sectionTitle}>All Orlando Areas Compared</h2>
@@ -159,7 +160,6 @@ export default function OrlandoBestAreasClient() {
           {tips.map((tip, i) => (<article key={i} className={styles.card}><p className={styles.cardBody}>{tip}</p></article>))}
         </div>
       </section>
-      <EmailSignup source="best-areas-to-stay" city="Orlando" />
       <div className={styles.section}>
         <FAQAccordion faqs={faqData} />
       </div>

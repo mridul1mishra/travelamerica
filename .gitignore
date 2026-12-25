@@ -89,3 +89,5 @@ next-env.d.ts
 
 # rendered test previews of emails
 /content/emails/preview/
+# Approved nurturing email drafts: the site renders emails from these at send time (app/lib/nurture).
+!content/emails/nurturing/*.md

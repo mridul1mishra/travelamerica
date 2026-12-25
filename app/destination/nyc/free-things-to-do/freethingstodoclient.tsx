@@ -30,8 +30,6 @@ export default function FreeThingsToDoClient() {
         href="/destination/nyc/tours-and-tickets?from=free-things-to-do"
         label="Book your trip"
       />
-      <FreeCategories />
-      <MuseumTable />
       <EmailSignup
         source="free-things-to-do"
         city="NYC"
@@ -41,6 +39,8 @@ export default function FreeThingsToDoClient() {
         offerName="3-day NYC itinerary"
         successMessage="Your 3-day NYC itinerary is on its way."
       />
+      <FreeCategories />
+      <MuseumTable />
       <SeasonalEvents />
       <SavingsTips />
       <FAQAccordion faqs={faqData} />

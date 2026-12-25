@@ -37,8 +37,8 @@ export default function OrlandoFemaleSoloClient() {
       <BookingCTA variant="slim" text="Book your Orlando trip →" href="/destination/orlando/hotel?from=female-solo" label="See Orlando hotels" />
       <div className={styles.container}>
       <Hero />
-      <InfoSection sections={sectionsData.sections}/>
       <EmailSignup source="orlando-female-solo-travel-guide" city="Orlando" />
+      <InfoSection sections={sectionsData.sections}/>
       <FemaleSafetyNarrative />
       <CoreSafetyPrinciplesGrid />
       <ScenarioSection />
