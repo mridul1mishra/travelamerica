@@ -6,7 +6,7 @@ const days = [
     title: "Hollywood & Griffith Observatory",
     items: [
       "Morning: Hollywood Walk of Fame (free). TCL Chinese Theatre — free to view the footprints outside. Grab breakfast at one of the cafes on Hollywood Blvd.",
-      "Midday: Drive up to Griffith Observatory (free entry, $10 parking). Best panoramic view of the Hollywood Sign and the entire LA basin. Allow 2 hours.",
+      "Midday: Drive up to Griffith Observatory (free entry; the parking lot is paid, credit card only). Best panoramic view of the Hollywood Sign and the entire LA basin. Allow 2 hours.",
       "Afternoon: Head to Los Feliz for lunch — Sqirl, Cafe Zinc, or any spot on Vermont Ave. Walk Barnsdall Art Park for an elevated garden view of the city.",
       "Evening: Sunset on the Hollywood Hills via Mulholland Drive. Dinner in West Hollywood — Sunset Strip has dozens of options from $20 tacos to $100 tasting menus.",
     ],
@@ -25,8 +25,8 @@ const days = [
     day: "Day 3",
     title: "The Getty & Downtown LA",
     items: [
-      "Morning: The Getty Center (free admission, $20 parking — arrive by 10am before it fills). Allow 2–3 hours for the collection and the garden terrace views over the city.",
-      "Midday: Drive to Downtown LA. Grand Central Market for lunch ($10–$15). Walk to The Broad (book ahead, $18) or MOCA if contemporary art is your interest.",
+      "Morning: The Getty Center (free admission with a timed-entry reservation; parking $25 per car, $15 after 3 p.m., $10 after 6 p.m., as the Getty lists it). Allow 2–3 hours for the collection and the garden terrace views over the city.",
+      "Midday: Drive to Downtown LA. Grand Central Market for lunch ($10–$15). Walk to The Broad (free general admission, timed tickets) or MOCA if contemporary art is your interest.",
       "Afternoon: Arts District walk — Hauser & Wirth gallery (free), street murals, specialty coffee. Angel's Flight funicular ($1 per ride) from Hill St up to Bunker Hill.",
       "Evening: Last dinner in DTLA — Bestia in the Arts District is excellent if you book ahead. Or Tacos 1986 for $5 tacos and a line worth waiting in.",
     ],

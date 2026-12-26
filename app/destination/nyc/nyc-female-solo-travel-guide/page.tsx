@@ -130,15 +130,15 @@ const Article = {
   "image": "https://www.travelsamericas.com/data/metadataimage/nyc-night-hero.webp",
   "author": {
     "@type": "Person",
-    "@id": "https://www.travelsamericas.com/#manisha-shukla",
-    "name": "Manisha Shukla",
-    "url": "https://www.travelsamericas.com/about#manisha-shukla",
+    "@id": "https://www.travelsamericas.com/#m-shukla",
+    "name": "M Shukla",
+    "url": "https://www.travelsamericas.com/about#m-shukla",
     "alumniOf": {
       "@type": "CollegeOrUniversity",
       "name": "Banaras Hindu University"
     }
   },
-  reviewedBy: personSchema("mridul"),
+  reviewedBy: personSchema("ram"),
   "publisher": {
     "@type": "Organization",
     "name": "Travels Americas",

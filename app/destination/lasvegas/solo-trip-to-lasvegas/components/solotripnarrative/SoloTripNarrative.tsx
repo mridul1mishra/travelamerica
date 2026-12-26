@@ -58,7 +58,7 @@ export default function SoloTripNarrative() {
         <h3>When to visit</h3>
         <ul>
           <li><strong>Best months for solo trips: March-May and September-November.</strong> Comfortable temperatures (65-85&deg;F), lower hotel rates, and smaller crowds than summer.</li>
-          <li><strong>Worth knowing about:</strong> Summer (June-August) is brutally hot (often 105&deg;F+) but pool season is in full swing and rooms can be cheaper midweek.</li>
+          <li><strong>Worth knowing about:</strong> Summer (June-August) is very hot (July&apos;s daily high averages near 105&deg;F) but pool season is in full swing and rooms can be cheaper midweek.</li>
           <li><strong>Avoid (for price):</strong> Major holidays and big event weekends &mdash; New Year&apos;s, Memorial Day, Labor Day, and large conventions &mdash; when rates triple and the Strip gets congested. Weekdays are 30-50% cheaper than weekends year-round.</li>
         </ul>
         <h3>Realistic daily budget (2026)</h3>

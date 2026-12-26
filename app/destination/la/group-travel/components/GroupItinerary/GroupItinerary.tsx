@@ -16,7 +16,7 @@ export default function GroupItinerary() {
         <div className={styles.textWrapper}>
           <h2 className={styles.heading}>Day 1: Hollywood Highs, Group Vibes</h2>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-            <li className={styles.subheading}>🌅Begin on the Hollywood Walk of Fame for coffee and the obligatory photos at the TCL Chinese Theatre, then drive up to Griffith Observatory before the midday crowds. Parking is $10 and the panorama of the Hollywood Sign and the whole basin is the best free view in the city — a good spot to figure out the rest of the day together.</li>
+            <li className={styles.subheading}>🌅Begin on the Hollywood Walk of Fame for coffee and the obligatory photos at the TCL Chinese Theatre, then drive up to Griffith Observatory before the midday crowds. Parking there is paid, and the panorama of the Hollywood Sign and the whole basin is the best free view in the city — a good spot to figure out the rest of the day together.</li>
             <li className={styles.subheading}>☀️Los Feliz is an easy lunch stop where everyone can pick something different on Vermont Ave without a reservation. From there it&apos;s a short drive to Barnsdall Art Park for a flat, free garden walk with city views — do as much or as little as the group wants before heading back into town.</li>
             <li className={styles.subheading}>🌙Have dinner in West Hollywood — plenty of Sunset Strip spots take a group of six or more if you call ahead. Then catch a show at the Laugh Factory or the Comedy Store; book seats together in advance, since walk-up group tickets are hard to find. It&apos;s the kind of night everyone talks about afterward.</li>
           </ul>
@@ -54,8 +54,8 @@ export default function GroupItinerary() {
         <div className={styles.textWrapper}>
           <h2 className={styles.heading}>Day 3: Art, Downtown, and Companionship</h2>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
-            <li className={styles.subheading}>🌅Take it slower on the last day. Start at the Getty Center when it opens — admission is free, parking is $20, and arriving by 10am beats the fill-up. The tram up, the collection, and the garden terrace views are an easy hour or two for a group.</li>
-            <li className={styles.subheading}>☀️Drive to Downtown LA for lunch at Grand Central Market, where everyone picks their own stall — ideal for a crowd. If the group still wants art, The Broad is close by (book ahead, $18) and the spiral collection moves quickly as a group.</li>
+            <li className={styles.subheading}>🌅Take it slower on the last day. Start at the Getty Center when it opens — admission is free with a timed-entry reservation, and parking is $25 per car ($15 after 3 p.m., $10 after 6 p.m.). The tram up, the collection, and the garden terrace views are an easy hour or two for a group.</li>
+            <li className={styles.subheading}>☀️Drive to Downtown LA for lunch at Grand Central Market, where everyone picks their own stall — ideal for a crowd. If the group still wants art, The Broad is close by (general admission is free, with timed tickets).</li>
             <li className={styles.subheading}>🌙End in the Arts District — gallery walks at Hauser &amp; Wirth are free, and dinner at Bestia is excellent if you book ahead. For a cheaper, livelier finish, Tacos 1986 does $5 tacos with a line worth waiting in. Book the sit-down spots ahead on weekends.</li>
           </ul>
         </div>

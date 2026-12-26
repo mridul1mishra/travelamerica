@@ -26,7 +26,7 @@ export default function OrlandoBestAreasPage() {
       "url": "https://www.travelsamericas.com/destination/orlando/best-areas-to-stay",
       "inLanguage": "en-US",
       "dateModified": "2026-11-22",
-      ...authorshipSchema("manisha", "mridul"),
+      ...authorshipSchema("mshukla", "ram"),
       "publisher": { "@type": "Organization", "name": "Travels Americas", "url": "https://www.travelsamericas.com" },
     },
   ];

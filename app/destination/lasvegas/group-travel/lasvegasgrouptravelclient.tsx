@@ -56,7 +56,7 @@ return (
           <h2 className={styles.heading}>Day 2: Desert, Dam &amp; Camaraderie</h2>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             <li className={styles.subheading}><strong>Morning:</strong> Start the morning out of town. Pile the group into the van and drive the Red Rock Canyon scenic loop — it&apos;s a flat 13-mile drive with short, easy trailheads where everyone can stretch their legs, and it&apos;s far cooler and quieter than the Strip.</li>
-            <li className={styles.subheading}><strong>Afternoon:</strong> Spend the afternoon at Hoover Dam, about 45 minutes from the Strip. The guided tours work well for a group and the bridge walkway over the Colorado River is a free, easy stop. Bring water — there&apos;s little shade and the desert heat catches groups off-guard.</li>
+            <li className={styles.subheading}><strong>Afternoon:</strong> Spend the afternoon at Hoover Dam, about 30 miles southeast of the Strip. Exterior viewing is free, and Hoover Dam's own page lists guided tours and says they may be cancelled with no notice, so check before you go. Bring water — there&apos;s little shade and the desert heat catches groups off-guard.</li>
             <li className={styles.subheading}><strong>Evening:</strong> Head back to the Strip for a pool party at Encore Beach Club or a daylife-into-nightlife session — they&apos;re designed for groups, and cabanas keep everyone in one place. The bars around the mid-Strip resorts are within a few blocks of each other, so it&apos;s easy to keep the group together.</li>
           </ul>
         </div>
@@ -108,7 +108,7 @@ return (
         <section className={`${styles.splitSection} ${styles.imageLeft}`}>
         <div className={styles.textWrapper}>
           <h2 className={styles.heading}>Beyond the Strip: Day Trips and Things to Do by Season</h2>
-          <p className={styles.subheading}><strong>Drive the Red Rock Canyon scenic loop</strong> — about 30 minutes from the Strip and a flat 13-mile route with short trailheads, so a group can do as much or as little as it wants. Hoover Dam is 45 minutes the other way with guided tours that work for a crowd.</p>
+          <p className={styles.subheading}><strong>Drive the Red Rock Canyon scenic loop</strong> — about 17 miles west of the Strip, a 13-mile route with short trailheads, so a group can do as much or as little as it wants. Hoover Dam is about 30 miles southeast.</p>
           <p className={styles.subheading}><strong>The season changes what&apos;s on.</strong> In spring and fall the desert is mild and ideal for Red Rock hikes and the Grand Canyon West Rim helicopter or bus tours; in summer the heat pushes groups to pool parties and indoor attractions, with daylife clubs in full swing.</p>
           <p className={styles.subheading}><strong>Year-round,</strong> the Fremont Street Experience downtown is free and easy for a group — the canopy light shows, SlotZilla zip line, and old-school casinos are cheaper than the Strip and walkable end to end.</p>
         </div>
@@ -151,8 +151,8 @@ return (
         <div className={styles.textWrapper}>
           <h2 className={styles.heading}>Where to Eat as a Group in Las Vegas</h2>
           <p className={styles.subheading}><strong>Book for the table, not the person.</strong> Celebrity steakhouses, sushi rooms, family-style Italian, and major buffets handle groups better than small reservation-only dining rooms.</p>
-          <p className={styles.subheading}><strong>Use the Strip for occasion meals.</strong> Gordon Ramsay&apos;s Hell&apos;s Kitchen and Nobu can take large tables if you book ahead; ask for a chef&apos;s table or private room for ten or more.</p>
-          <p className={styles.subheading}><strong>Let people share.</strong> Steakhouses work best when sides, towers, and mains land in the middle; Wicked Spoon is the easiest all-in buffet when everyone wants a different pace.</p>
+          <p className={styles.subheading}><strong>Use the Strip for occasion meals.</strong> Ask any Strip restaurant about large-party and private-room options, and book ahead.</p>
+          <p className={styles.subheading}><strong>Let people share.</strong> Steakhouses work best when sides, towers, and mains land in the middle.</p>
         </div>
         </section>
         <section className={`${styles.splitSection} ${styles.imageRight}`}>
@@ -183,7 +183,7 @@ return (
         </div>
         <div className={styles.textWrapper}>
           <h2 className={styles.heading}>Buffets for the Group</h2>
-          <p className={styles.subheading}><strong>The classics.</strong> The Vegas buffet is a group&apos;s best friend — one price, everyone eats what they want, no arguing over the bill. The Wicked Spoon at the Cosmopolitan and the Bacchanal at Caesars are the top picks; arrive off-peak to skip the line.</p>
+          <p className={styles.subheading}><strong>The classics.</strong> The Vegas buffet is a group&apos;s best friend — one price, everyone eats what they want, no arguing over the bill. Check each buffet&apos;s current hours and prices, and arrive off-peak to skip the line.</p>
           <p className={styles.subheading}><strong>The splurge.</strong> Bacchanal&apos;s crab legs and carving stations are the reason it&apos;s the priciest buffet in town — worth it for a celebration meal. Send one person to scout the stations while everyone else grabs a table.</p>
           <p className={styles.subheading}><strong>Room to sit.</strong> Buffets are the rare Strip dining format with space for a big group without a reservation — most seat large parties together, which is hard to find anywhere else in town.</p>
         </div>

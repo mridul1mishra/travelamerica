@@ -8,14 +8,14 @@
       "author": {
         "@type": "Person",
         "@id": "https://www.travelsamericas.com/#founder",
-        "name": "Mridul Mishra",
+        "name": "Ram Mishra",
         "url": "https://www.travelsamericas.com/about"
       },
       "reviewedBy": {
         "@type": "Person",
-        "@id": "https://www.travelsamericas.com/#manisha-shukla",
-        "name": "Manisha Shukla",
-        "url": "https://www.travelsamericas.com/about#manisha-shukla"
+        "@id": "https://www.travelsamericas.com/#m-shukla",
+        "name": "M Shukla",
+        "url": "https://www.travelsamericas.com/about#m-shukla"
       },
       "publisher": {
         "@type": "Organization",

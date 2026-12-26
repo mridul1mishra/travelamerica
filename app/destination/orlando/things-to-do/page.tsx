@@ -26,7 +26,7 @@ export default function OrlandoThingsToDoPage() {
       "url": "https://www.travelsamericas.com/destination/orlando/things-to-do",
       "inLanguage": "en-US",
       "dateModified": "2026-11-22",
-      ...authorshipSchema("manisha", "mridul"),
+      ...authorshipSchema("mshukla", "ram"),
       "publisher": { "@type": "Organization", "name": "Travels Americas", "url": "https://www.travelsamericas.com" },
     },
   ];

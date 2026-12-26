@@ -299,7 +299,7 @@ export default function LasVegasBestAreasClient() {
             <p className={styles.areaSummary}>
               The airport lists RTC Route 108 and the Red Line, which replaced Route 109, at
               Terminal 1, Level Zero. Arrivals at Terminal 3 take the inter-terminal shuttle to reach
-              that stop. RTC changed several routes in August 2026, so check its current map. We do
+              that stop. RTC has changed some routes recently, so check its current map. We do
               not give a single airport-to-Strip distance because it depends on which resort you are
               going to. Ask your hotel about its own airport transfer options.
             </p>

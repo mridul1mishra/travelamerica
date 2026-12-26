@@ -40,7 +40,7 @@ export const SCENARIOS: readonly Scenario[] = [
     title: "Feeling Followed",
     content: [
       "Change direction or cross the street",
-      "Walk into the nearest casino — staffed and surveilled 24/7",
+      "Walk into the nearest busy casino or hotel lobby and find security",
       "Avoid looking back repeatedly",
       "Find security or call (or pretend to call) someone"
     ],

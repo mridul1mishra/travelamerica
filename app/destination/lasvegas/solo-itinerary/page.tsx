@@ -68,7 +68,7 @@ const schema1 = {
   "name": "What are the best food spots for solo travelers in Las Vegas?",
   "acceptedAnswer": {
     "@type": "Answer",
-    "text": "Solo travelers eat well at counter and bar seats like the Cosmopolitan and Proper Eats food halls on the Strip, the outdoor stalls on Fremont Street, ramen and pho counters in Chinatown, and brunch spots like EATT in the Arts District."
+    "text": "Solo travelers often do well at counter and bar seats, at food halls on the Strip, at the outdoor stalls on Fremont Street, and at the ramen and pho counters in Chinatown. See our Las Vegas food guide for options."
   }
 },
 {

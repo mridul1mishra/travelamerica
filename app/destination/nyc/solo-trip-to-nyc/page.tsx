@@ -35,11 +35,11 @@ const articleSchema = {
   dateModified: "2026-06-27",
   author: {
     "@type": "Person",
-    "@id": "https://www.travelsamericas.com/#manisha-shukla",
-    name: "Manisha Shukla",
-    url: "https://www.travelsamericas.com/about#manisha-shukla"
+    "@id": "https://www.travelsamericas.com/#m-shukla",
+    name: "M Shukla",
+    url: "https://www.travelsamericas.com/about#m-shukla"
   },
-  reviewedBy: personSchema("mridul"),
+  reviewedBy: personSchema("ram"),
   publisher: {
     "@type": "Organization",
     name: "Travels Americas",

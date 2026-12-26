@@ -14,8 +14,7 @@ export default function SafetyNarrative() {
         <p className={styles.lead}>
           <strong>Yes.</strong> Las Vegas is safe for tourists in 2026 in the
           main visitor areas &mdash; the Strip and the Fremont Street Experience
-          are among the most heavily surveilled, well-lit, and patrolled places
-          in the country, busy day and night. The risks in Vegas are specific
+          are busy day and night. The risks in Vegas are specific
           rather than general: tourist scams, extreme summer heat, casino-floor
           money traps, and a handful of off-Strip blocks worth skipping after
           dark. Almost every incident a tourist actually encounters is
@@ -48,7 +47,7 @@ export default function SafetyNarrative() {
         <ul>
           <li><strong>The Strip (Las Vegas Blvd).</strong> Heavily patrolled and camera-covered, busy day and night. Stick to the main sidewalk and pedestrian bridges; watch for pickpockets in dense crowds.</li>
           <li><strong>Fremont Street Experience.</strong> Well-lit and lively under the canopy with a strong security presence. Safe to walk well into the night within the covered zone.</li>
-          <li><strong>Resort corridors and casino floors.</strong> Among the most surveilled spaces anywhere, with constant private security on top of cameras.</li>
+          <li><strong>Resort corridors and casino floors.</strong> Crowded, so keep bags closed and phones secure.</li>
         </ul>
         <h3>Areas to avoid on foot</h3>
         <ul>
@@ -83,8 +82,7 @@ export default function SafetyNarrative() {
         <h2>Extreme Heat &amp; Desert Safety</h2>
         <p>
           <strong>Summer heat is the most underestimated real risk in Vegas.</strong>{" "}
-          From May through September the Strip routinely hits 105&deg;F (40&deg;C)
-          and dry desert air hides how fast you dehydrate.
+          In summer the Strip is very hot (NOAA&apos;s 1991&ndash;2020 normals put July&apos;s daily high near 105&deg;F), and the National Weather Service advises drinking plenty of water even if you are not thirsty.
         </p>
         <ul>
           <li><strong>Drink about a liter of water every two hours</strong> when you&apos;re outdoors, and more if you&apos;re drinking alcohol.</li>
@@ -102,7 +100,7 @@ export default function SafetyNarrative() {
         </p>
         <ul>
           <li><strong>Rideshare (Uber/Lyft) is reliable</strong> but pickup is restricted at most resorts to designated garages or zones &mdash; follow the signs and confirm the plate before getting in.</li>
-          <li><strong>Use licensed taxis only;</strong> ignore anyone offering a private ride, and watch for &ldquo;long-hauling&rdquo; via the airport tunnel &mdash; ask for the direct route.</li>
+          <li><strong>Use licensed taxis only;</strong> ignore anyone offering a private ride, and know that a driver may not take a longer route than necessary; airport-to-Strip taxi trips are flat zone fares, per the Nevada Taxicab Authority.</li>
           <li><strong>The RTC Deuce bus</strong> runs the Strip and to Downtown 24/7 and is a cheap, safe option; the <strong>Las Vegas Monorail</strong> runs behind the east-side resorts and skips traffic entirely.</li>
         </ul>
       </section>

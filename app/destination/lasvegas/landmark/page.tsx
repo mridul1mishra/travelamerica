@@ -75,7 +75,7 @@ const faqPage = {
       "name": "Which Las Vegas landmarks are free?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "A lot of the best ones: the Fountains of Bellagio, walking the Strip itself, the Bellagio Conservatory, the Fremont Street Experience light shows, the exterior of Sphere (the Exosphere LED), and the 'Welcome to Fabulous Las Vegas' sign. Hoover Dam's exterior and Memorial Bridge walkway are also free. You can fill an entire evening with free spectacles in Las Vegas."
+        "text": "A lot of the best ones: the Fountains of Bellagio, walking the Strip itself, the Bellagio Conservatory, the Fremont Street Experience light shows, the exterior of Sphere (the Exosphere LED), and the 'Welcome to Fabulous Las Vegas' sign. Hoover Dam's exterior viewing is also free. You can fill an entire evening with free spectacles in Las Vegas."
       },
     },
     {
@@ -91,7 +91,7 @@ const faqPage = {
       "name": "Do I need a car to see Las Vegas landmarks?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not for the Strip and downtown - the RTC Deuce bus runs Las Vegas Blvd 24/7, the Monorail parallels the east side, and most resorts connect by pedestrian bridges. You will want a car, rideshare, or a guided tour for the day trips: Hoover Dam (~45 min) and Red Rock Canyon (~30 min) have no transit service."
+        "text": "Not for the Strip and downtown - the RTC Deuce bus runs Las Vegas Blvd 24/7, the Monorail parallels the east side, and most resorts connect by pedestrian bridges. You will want a car, rideshare, or a guided tour for the day trips: Hoover Dam (about 30 miles southeast) and Red Rock Canyon (about 17 miles west) have no transit service."
       },
     },
     {

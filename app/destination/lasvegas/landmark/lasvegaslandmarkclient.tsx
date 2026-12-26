@@ -174,7 +174,7 @@ export default function LasVegasLandmarkClient() {
           <p>
             Spring (March-May) and fall (October-November) are ideal: warm but not scorching,
             good for walking the Strip and hiking Red Rock. Summer (June-September) is brutally
-            hot - 105&deg;F+ days make outdoor landmarks and the Neon Museum punishing before
+            hot - the hottest days make outdoor landmarks and the Neon Museum punishing before
             evening. Winter is mild and cheaper, though desert nights get cold and a few outdoor
             thrill rides may pause for weather.
           </p>

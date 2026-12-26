@@ -99,7 +99,7 @@ export default function LasVegasSoloItineraryClient({ grouped }: SoloItineraryCl
           <ul className={styles.itineraryList}>
               <li><span className={styles.itineraryLabel}>Morning</span> Hoover Dam exterior walk or powerplant tour.</li>
               <li><span className={styles.itineraryLabel}>Alternative</span> Red Rock Canyon scenic loop and short trails.</li>
-              <li><span className={styles.itineraryLabel}>Evening</span> Return for Wicked Spoon and a final fountain walk.</li>
+              <li><span className={styles.itineraryLabel}>Evening</span> Return for dinner and a final fountain walk.</li>
               <li><span className={styles.itineraryLabel}>Solo tip</span> Bring water, sunscreen, and pre-plan your ride.</li>
           </ul>
         </div>

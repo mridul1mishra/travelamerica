@@ -52,7 +52,7 @@
   ],
 
   "metro_basics": {
-    "how_the_system_works": "The LA Metro is a mix of rail and bus serving a huge, spread-out city. For tourists the rail lines matter most — the B Line (Red) to Hollywood, the E Line (Expo) to Santa Monica, and the D Line (Purple) through Koreatown. Most of LA is more than a 10-minute walk from a station, so plan routes around the lines that reach your destination.",
+    "how_the_system_works": "The LA Metro is a mix of rail and bus serving a huge, spread-out city. For tourists the rail lines matter most — the B Line to Hollywood, the E Line to Santa Monica, and the D Line through Koreatown. Most of LA is more than a 10-minute walk from a station, so plan routes around the lines that reach your destination.",
     "peak_vs_off_peak": {
       "peak": "Daytime and early evening (before 9pm) are the lowest-risk windows. Trains are well-used and stations are busy, which adds a layer of comfort for visitors.",
       "off_peak": "Late nights — trains get emptier and some stations have a visible homeless presence. After 9pm, rideshare is the better call on any line."
@@ -190,7 +190,7 @@
     {
       "area_name": "Santa Monica",
       "lines": ["E Line"],
-      "peak_safety_notes": "The E Line (Expo) to Santa Monica is among the safest and most tourist-relevant routes.",
+      "peak_safety_notes": "The E Line to Santa Monica is among the safest and most tourist-relevant routes.",
       "late_night_notes": "Comfortable in the evening; switch to rideshare late at night.",
       "transfer_complexity": "Easy end-to-end ride; no complex transfers for most visitors."
     }

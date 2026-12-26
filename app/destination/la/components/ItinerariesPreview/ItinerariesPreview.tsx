@@ -9,7 +9,7 @@ const itineraries = [
   },
   {
     title: "LA Without a Car",
-    description: "Stay in Santa Monica. Metro Expo Line to DTLA, Uber to Hollywood Hills. The Westside is genuinely walkable — the rest of LA less so.",
+    description: "Stay in Santa Monica. Metro E Line to DTLA, Uber to Hollywood Hills. The Westside is genuinely walkable — the rest of LA less so.",
     href: "/destination/la/la-metro-map",
   },
 ];

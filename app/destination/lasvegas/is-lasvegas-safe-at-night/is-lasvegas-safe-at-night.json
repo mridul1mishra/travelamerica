@@ -9,7 +9,7 @@
   "safetyMeter": {
     "overallRating": "Safe on the Strip with Smart Precautions",
     "meterScore": 7,
-    "quickSummary": "The main Strip and the covered Fremont Street Experience are heavily surveilled and patrolled 24 hours, staying comfortable after dark with normal awareness. Risks rise on quiet side streets behind casinos, on the connecting roads between the Strip and Downtown, and in off-Strip areas tourists rarely need to visit.",
+    "quickSummary": "The main Strip and the covered Fremont Street Experience are busy 24 hours, and visitors can stay comfortable after dark with normal awareness. Risks rise on quiet side streets behind casinos, on the connecting roads between the Strip and Downtown, and in off-Strip areas tourists rarely need to visit.",
     "bestFor": ["Solo women", "First-time visitors", "Nightlife travelers"],
     "avoidIf": ["Plan to walk long stretches between the Strip and Downtown at night", "Feel uneasy in dense, high-energy crowds", "Want to explore unfamiliar off-Strip residential areas after dark on foot"]
   },
@@ -18,7 +18,7 @@
     {
       "name": "The Strip (Las Vegas Blvd)",
       "safetyLevel": "Safe",
-      "why": "Heavily policed and surveilled 24 hours, with constant foot traffic between Mandalay Bay and the Stratosphere.",
+      "why": "Busy 24 hours, with constant foot traffic between Mandalay Bay and the Stratosphere.",
       "bestTimeToVisit": "Anytime",
       "avoidAfter": null,
       "notes": "Stay on the main boulevard — avoid side streets and parking lots behind the casinos late at night."
@@ -170,7 +170,7 @@
   "corePrinciples": [
     {
       "title": "Stay on the Main Corridors",
-      "description": "The Strip's main boulevard and the Fremont canopy are heavily surveilled. Most risk comes from stepping off them onto quiet side streets.",
+      "description": "The Strip's main boulevard and the Fremont canopy are busy. Most risk comes from stepping off them onto quiet side streets.",
       "example": "If a block behind a casino suddenly gets quiet or dark, head back to the main boulevard."
     },
     {
@@ -217,11 +217,10 @@
       "tips": [
         "Use official taxi lines at casino entrances",
         "Confirm the fare or ask for the meter before you set off",
-        "Avoid 'long-hauling' — ask drivers to take the tunnel from the airport"
+        "Airport-to-Strip taxi trips are flat zone fares, and a driver may not take a longer route than necessary"
       ],
       "recommendedRoutes": [
-        "Casino taxi stands on the Strip",
-        "Airport to Strip via the I-15 tunnel"
+        "Casino taxi stands on the Strip"
       ]
     },
     "walking": {
@@ -243,7 +242,7 @@
   "neighborhoodCards": [
     {
       "name": "The Strip (Las Vegas Blvd)",
-      "nightVibe": "Bright, busy, heavily surveilled main boulevard",
+      "nightVibe": "Bright, busy main boulevard",
       "safetyRating": "Safe",
       "safeSpots": ["Main Las Vegas Blvd sidewalk", "Pedestrian bridges between resorts"],
       "avoidSpots": ["Side streets and parking lots behind casinos late at night"],
@@ -284,7 +283,7 @@
   "faq": [
     {
       "question": "Is the Las Vegas Strip safe to walk at night?",
-      "answer": "Yes. The main Las Vegas Blvd corridor between Mandalay Bay and the Stratosphere is heavily policed and surveilled 24 hours and stays busy late. Stay on the main boulevard and pedestrian bridges, and avoid the side streets and parking lots behind the casinos after midnight.",
+      "answer": "Yes. The main Las Vegas Blvd corridor between Mandalay Bay and the Stratosphere stays busy around the clock. Stay on the main boulevard and pedestrian bridges, and avoid the side streets and parking lots behind the casinos after midnight.",
       "relatedLinks": ["/destination/lasvegas/safety-guide"]
     },
     {

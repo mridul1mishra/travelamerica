@@ -19,7 +19,7 @@ const experiences = [
   },
   {
     title: "Day Trips & Outdoors",
-    description: "Hoover Dam (30 min), Red Rock Canyon (30 min), Valley of Fire (1 hr), Grand Canyon West (2.5 hr), and Zion (2.5 hr). Rent a car for the day to do them properly.",
+    description: "Hoover Dam (about 30 miles southeast), Red Rock Canyon (about 17 miles west), Valley of Fire, Grand Canyon West, and Zion. Check drive times and rent a car for the day.",
     href: "/destination/lasvegas/landmark",
   },
 ];

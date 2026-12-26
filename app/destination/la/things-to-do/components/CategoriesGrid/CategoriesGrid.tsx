@@ -4,7 +4,7 @@ import styles from '../../lathingstodo.module.css';
 const categories = [
   {
     title: "Hollywood & Entertainment",
-    blurb: "Walk the Hollywood Walk of Fame (free), tour Paramount Studios ($75+), visit the TCL Chinese Theatre. Universal Studios Hollywood ($109+) is a full-day theme park. Griffith Observatory is free, with the best panoramic view of the city and the Hollywood Sign — allow a half-day for the hill.",
+    blurb: "Walk the Hollywood Walk of Fame (free), tour Paramount Studios, visit the TCL Chinese Theatre. Universal Studios Hollywood is a full-day theme park. Griffith Observatory is free, with the best panoramic view of the city and the Hollywood Sign — allow a half-day for the hill.",
     href: "/destination/la/tours-and-tickets?from=things-to-do",
   },
   {
@@ -14,7 +14,7 @@ const categories = [
   },
   {
     title: "Museums & Culture",
-    blurb: "The Getty Center (free admission, pay for parking) is world-class — allow 3 hours. LACMA has rotating major exhibitions ($25). The Broad in DTLA ($18, book ahead). The Natural History Museum and La Brea Tar Pits sit in the same Exposition Park cluster.",
+    blurb: "The Getty Center (free admission with a timed-entry reservation, paid parking) is world-class — allow 3 hours. LACMA has rotating major exhibitions. The Broad in DTLA has free general admission, with timed tickets. The Natural History Museum and La Brea Tar Pits sit in the same Exposition Park cluster.",
     href: "/destination/la/tours-and-tickets?from=things-to-do",
   },
   {
@@ -29,7 +29,7 @@ const categories = [
   },
   {
     title: "Day Trips",
-    blurb: "Santa Barbara is 1.5 hrs north — wine country, Spanish architecture, harbor. Joshua Tree National Park is 2.5 hrs — otherworldly rock formations and stargazing. Disneyland is 45 min from DTLA. Malibu canyon drives are scenic and free.",
+    blurb: "Santa Barbara is 1.5 hrs north — wine country, Spanish architecture, harbor. Joshua Tree National Park is 2.5 hrs — otherworldly rock formations and stargazing. Disneyland is in Anaheim, a separate full-day trip. Malibu canyon drives are scenic and free.",
     href: "/destination/la/tours-and-tickets?from=things-to-do",
   },
 ];

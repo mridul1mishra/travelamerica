@@ -25,9 +25,9 @@ export default function NeighborhoodRankingCards({ cityName, neighborhoods }: Pr
   return (
     <div className={styles.container}>
       <section id="neighborhood" className={styles.wrapper}>
-        <h2>Best Neighborhoods to Stay in {cityName} (Ranked by Safety and Convenience)</h2>
+        <h2>Best Neighborhoods to Stay in {cityName}</h2>
         <p className={styles.intro}>
-          These neighborhoods offer the best mix of safety, walkability, transit access, and comfort for solo travelers. Each one serves a different travel style — choose the vibe that fits you.
+          These neighborhoods suit different travel styles, with a focus on walkability, transit access, and comfort for solo travelers. We do not rank areas by safety. Each one serves a different travel style — choose the vibe that fits you.
         </p>
         <div className={styles.grid}>
           {neighborhoods.map((n) => (

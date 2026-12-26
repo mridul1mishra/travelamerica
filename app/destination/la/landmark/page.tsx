@@ -91,7 +91,7 @@ const faqPage = {
       "name": "Do I need a car to see LA landmarks?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not entirely. The Metro E (Expo) Line reaches Santa Monica, the B (Red) Line reaches Hollywood, and Union Station ties downtown landmarks (The Broad, Grand Central Market, Olvera Street) together. Griffith Observatory and the Getty need a bus-plus-walk or rideshare for the final hill. A car helps for the Westside and beaches, but a transit-plus-rideshare mix covers most landmarks."
+        "text": "Not entirely. The Metro E Line reaches Santa Monica, the B Line reaches Hollywood, and Union Station ties downtown landmarks (The Broad, Grand Central Market, Olvera Street) together. Griffith Observatory and the Getty need a bus-plus-walk or rideshare for the final hill. A car helps for the Westside and beaches, but a transit-plus-rideshare mix covers most landmarks."
       },
     },
     {

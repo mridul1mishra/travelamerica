@@ -13,7 +13,7 @@ const categories = [
   { title: 'Fremont Street & Downtown', blurb: 'Downtown\'s covered Viva Vision canopy and live entertainment make it worth an evening. The SlotZilla zip line is a separate paid activity with prices that vary by ride and day. Pair Fremont Street with a downtown museum or the Arts District.', href: '/destination/lasvegas/tours-and-tickets?from=things-to-do' },
   { title: 'Pools, Dayclubs & Gondolas', blurb: 'Summer days belong to the pools and dayclubs — Encore Beach Club, Marquee at Cosmopolitan, Wet Republic at MGM ($30–$75 cover). Indoor and outdoor gondola rides glide through the Venetian\'s canals; the ride is paid, but the canals are free to explore. Book pool cabanas well ahead in peak heat.', href: '/destination/lasvegas/tours-and-tickets?from=things-to-do' },
   { title: 'Museums & Culture', blurb: 'Choose the Neon Museum for restored casino signs outdoors, or the Mob Museum for an indoor look at organised crime and law enforcement. AREA15 is an immersive art-and-entertainment campus; the Atomic Museum covers Nevada\'s nuclear-test history.', href: '/destination/lasvegas/tours-and-tickets?from=things-to-do' },
-  { title: 'Day Trips', blurb: 'Hoover Dam is 45 min away (dam tour ~$30). Red Rock Canyon is 30 min — a 13-mile scenic loop drive ($20/car) plus hiking. Valley of Fire is ~1 hr of stunning red sandstone. Grand Canyon West is ~2.5 hrs; the South Rim is a long ~4.5-hr day or an overnight.', href: '/destination/lasvegas/tours-and-tickets?from=things-to-do' },
+  { title: 'Day Trips', blurb: 'Hoover Dam is about 30 miles southeast of Las Vegas; check its own page for current tours and prices. Red Rock Canyon is about 17 miles west of the Strip, with a 13-mile scenic loop drive ($20 per vehicle) plus hiking. Valley of Fire, Grand Canyon West and the Grand Canyon South Rim are longer trips, so check drive times before you plan the day.', href: '/destination/lasvegas/tours-and-tickets?from=things-to-do' },
 ];
 
 const topAttractions = [
@@ -288,7 +288,7 @@ export default function LasVegasThingsToDoClient() {
           <li><strong>The Venetian&apos;s canals &amp; St. Mark&apos;s Square</strong> — wander the indoor replica of Venice, free to walk through.</li>
           <li><strong>The Exosphere</strong> — the Sphere&apos;s exterior LED display is free to view from across the street; best after dark.</li>
           <li><strong>Casino spectacle</strong> — the Flamingo wildlife habitat, the Park MGM district, and the themed lobbies are all free to stroll.</li>
-          <li><strong>Red Rock Canyon scenic overlooks</strong> — the visitor centre and several roadside viewpoints are free, 30 minutes from the Strip.</li>
+          <li><strong>Red Rock Canyon scenic overlooks</strong> — the visitor centre and several roadside viewpoints are free, about 17 miles west of the Strip.</li>
         </ul>
       </section>
 

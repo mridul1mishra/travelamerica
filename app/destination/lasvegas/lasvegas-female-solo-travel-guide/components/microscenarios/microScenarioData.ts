@@ -2,7 +2,7 @@ export const microScenarios = [
   {
     question: "Someone is following you on the Strip",
     answer: [
-      "Walk into the nearest casino — they're staffed and surveilled 24/7",
+      "Walk into the nearest busy casino or hotel lobby and find security",
       "Find a security guard or approach the front desk",
       "Call a friend on speaker",
       "If needed, call 911 immediately"

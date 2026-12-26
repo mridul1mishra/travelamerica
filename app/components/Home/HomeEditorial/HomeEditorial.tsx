@@ -18,7 +18,7 @@ export default function HomeEditorial() {
         <article className={styles.card}>
           <h3>Who writes them</h3>
           <p>
-            Guides are written by Mridul Mishra and reviewed by Manisha Shukla, and each page says
+            Guides are written by Ram Mishra and reviewed by M Shukla, and each page says
             which of them did which. You can read about both on our{" "}
             <Link href="/about">About page</Link>.
           </p>

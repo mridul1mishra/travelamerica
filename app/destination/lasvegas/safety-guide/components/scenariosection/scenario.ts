@@ -49,7 +49,7 @@ const scenarios = [
     title: "Getting a Taxi from the Airport",
     content: [
       "Use the official taxi line or app-based rideshare only",
-      "Ask for the direct route to avoid airport-tunnel long-hauling",
+      "Ask for the most direct route; the Nevada Taxicab Authority says a driver may not take a longer route than necessary",
       "Confirm an approximate fare before you get in"
     ]
   },

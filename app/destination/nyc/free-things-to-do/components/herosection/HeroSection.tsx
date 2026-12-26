@@ -14,7 +14,7 @@ export default function HeroSection() {
           <div className={styles.heroText}>
             <div className={styles.badge}>🆓 Completely Free · 2026</div>
             <h1>Free Things to Do in New York City</h1>
-            <Byline author="manisha" reviewer="mridul" />
+            <Byline author="mshukla" reviewer="ram" />
             <p className={styles.subtitle}>
               Parks, museums with free hours, the Staten Island Ferry, iconic walks, and seasonal events — all at zero cost. A genuinely great day in NYC can cost under $15.
             </p>

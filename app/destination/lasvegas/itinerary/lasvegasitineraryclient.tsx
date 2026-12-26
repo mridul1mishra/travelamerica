@@ -9,14 +9,14 @@ const days = [
   { day: "Day 1", title: "The Strip & Bellagio Fountains", items: [
     "Morning: Check in, walk the Strip from your hotel south to Mandalay Bay (or north to the Stratosphere). Budget 3 hours.",
     "Afternoon: Free hotel lobbies — Bellagio conservatory, Venetian canals, Caesar's Forum. All free and worth 1–2 hours.",
-    "Evening: The Bellagio fountains run free to watch through the evening; check the resort for the current schedule. Dinner on the Strip — Gordon Ramsay, Nobu, or Eiffel Tower restaurant if budget allows.",
+    "Evening: The Bellagio fountains run free to watch through the evening; check the resort for the current schedule. Dinner on the Strip; see our Las Vegas food guide for options.",
     "Night: Book a show in advance. Cirque du Soleil O is the best; residency concerts sell out weeks ahead.",
   ]},
   { day: "Day 2", title: "Hoover Dam Day Trip", items: [
     "Morning: Leave by 8am to beat the heat. Hoover Dam is 30 miles southeast of Las Vegas via US-93; allow longer than the distance suggests at busy times.",
     "Midday: Tour the dam. Self-guided and guided powerplant tours are sold at the visitor centre at different prices, and guided tours can sell out, so check the Bureau of Reclamation site for current times and costs. The Lake Mead viewpoint is worth 20 min.",
     "Afternoon: Stop at Boulder City on the way back — a rare dry town in Nevada with good local lunch spots.",
-    "Evening: Fremont Street Experience. Free light show starts at dusk. SlotZilla zipline if you want the rush ($35–$60).",
+    "Evening: Fremont Street Experience. The canopy shows (Music Reels and Fremont Films) run at the top of the hour from 6pm to 2am, and they are free. SlotZilla zipline if you want the rush: the Fremont Street Experience lists the Zip Line from $49 and the Zoom Line from $69, plus fees.",
   ]},
   { day: "Day 3", title: "Museums & Red Rock Canyon", items: [
     "Morning: The Mob Museum in Downtown (allow 2–3 hrs). Get there at opening to beat tour groups.",
@@ -66,9 +66,9 @@ export default function LasVegasItineraryClient() {
         <h2 id="lv-itinerary-faq" style={{ fontSize: '1.4rem', fontWeight: 700, marginBottom: '16px' }}>Las Vegas Itinerary — Frequently Asked Questions</h2>
         {[
           { q: "Is 3 days enough for Las Vegas?", a: "Three days is the sweet spot for Las Vegas — enough to cover the Strip, a day trip, and Fremont Street without overdoing it. Vegas gets repetitive after 4–5 days for most visitors." },
-          { q: "How much does this 3-day Las Vegas trip cost?", a: "Budget: $180–250/day (off-Strip hotel $70–90/night, $30 gambling budget, cheap eats). Mid-range: $300–450/day (mid-Strip hotel $180–250/night, one show $80–120, moderate dining). Add resort fees ($35–55/night) to whatever room rate you see — they're mandatory at most Strip hotels." },
-          { q: "What is the Hoover Dam like as a day trip?", a: "30 minutes from the Strip via US-93. Self-guided exterior viewing is free. The dam tour is $10, the powerplant tour is $30 and worth it for the engineering. Go early (before 10am) to beat the heat in summer. Combine with Boulder City lunch on the return." },
-          { q: "Is Las Vegas safe to visit alone?", a: "Yes — the Strip and Fremont Street are among the most surveilled public spaces in America. Stay on the main corridors, use rideshare after midnight, and set a firm gambling budget before you arrive. The specific risks are drink tampering in clubs and unlicensed taxis outside venues." },
+          { q: "How much does this 3-day Las Vegas trip cost?", a: "Budget: $180–250/day (off-Strip hotel $70–90/night, $30 gambling budget, cheap eats). Mid-range: $300–450/day (mid-Strip hotel $180–250/night, one show $80–120, moderate dining). Add the resort fee to whatever room rate you see, and ask the hotel what it covers; the amount varies by resort." },
+          { q: "What is the Hoover Dam like as a day trip?", a: "Hoover Dam is about 30 miles southeast of Las Vegas via US-93. Exterior viewing is free and parking is $10 per vehicle. Hoover Dam's own page lists the guided Dam Tour at $40 (sold on site only), the Power Plant Tour at $25 for adults and the self-guided Visitor Center tour at $15, and says tours may be cancelled with no prior notice, so check usbr.gov/lc/hooverdam before you go (prices checked December 25, 2026). Go early in summer to avoid the heat." },
+          { q: "Is Las Vegas safe to visit alone?", a: "Many visitors travel alone. Stay on the main corridors, use rideshare after midnight, and set a firm gambling budget before you arrive. The specific risks are drink tampering in clubs and unlicensed taxis outside venues." },
         ].map(({ q, a }, index) => (
           <details key={q} open={index === 0} style={{ borderBottom: '1px solid #eee', padding: '12px 0' }}>
             <summary style={{ fontWeight: 600, cursor: 'pointer', fontSize: '0.95rem' }}>{q}</summary>

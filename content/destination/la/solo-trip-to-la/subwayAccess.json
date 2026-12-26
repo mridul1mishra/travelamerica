@@ -2,7 +2,7 @@
   {
     "neighborhood": "Santa Monica",
     "lines": ["E"],
-    "access": "Metro E (Expo) Line runs straight to Downtown LA in about 50 minutes, no transfers.",
+    "access": "Metro E Line runs between Downtown Santa Monica and 7th St/Metro Center in Downtown LA in about 46 minutes, per the Santa Monica Pier's directions page.",
     "night": "E Line runs until roughly midnight; rideshare is the safer late-night option.",
     "walk": "Downtown Santa Monica station sits in a busy, well-lit pedestrian core.",
     "notes": "Best for the DTLA–beach corridor; you'll still want rideshare for everywhere else."
@@ -10,7 +10,7 @@
   {
     "neighborhood": "Hollywood",
     "lines": ["B"],
-    "access": "Metro B (Red) Line connects Hollywood to Downtown LA and Union Station.",
+    "access": "Metro B Line connects Hollywood to Downtown LA and Union Station.",
     "night": "B Line runs frequently into the evening; quieter and best avoided alone very late.",
     "walk": "Hollywood/Highland and Hollywood/Vine stations are surrounded by foot traffic.",
     "notes": "Great for reaching Universal City and DTLA without a car."

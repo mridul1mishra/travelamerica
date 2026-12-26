@@ -36,7 +36,7 @@ export default async function SoloTripToNYC() {
   "@type": "Guide",
   "headline": "Best Areas to Stay in NYC (2026): Safest and Most Convenient Neighborhoods",
   "description": "Best Areas to Stay in NYC (Safe and Central Neighborhoods) – 2026",
-  ...authorshipSchema("manisha", "mridul"),
+  ...authorshipSchema("mshukla", "ram"),
   "datePublished": "2026-01-01",
   "dateModified": "2026-07-03",
   "mainEntity": {

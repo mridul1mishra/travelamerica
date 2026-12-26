@@ -38,7 +38,7 @@ export default function WhyVisit() {
           <article className={styles.card}>
             <h3 className={styles.cardTitle}>An Underrated Base for the Southwest</h3>
             <p className={styles.cardBody}>
-              Hoover Dam (30 min), Red Rock Canyon (30 min), Valley of Fire (1 hr), and Grand Canyon West (2.5 hr)
+              Hoover Dam (about 30 miles southeast), Red Rock Canyon (about 17 miles west), Valley of Fire, and Grand Canyon West
               are all day-trip distance. Zion National Park is 2.5 hours northeast.
             </p>
             <p className={styles.cardBody}>

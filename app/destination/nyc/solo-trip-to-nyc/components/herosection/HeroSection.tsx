@@ -9,7 +9,7 @@ export function HeroSection() {
       <div className={styles.herocontainer}>
         <div className={styles.herotext}>
           <h1>Solo Trip to NYC</h1>
-          <Byline author="manisha" reviewer="mridul" />
+          <Byline author="mshukla" reviewer="ram" />
           <p className={styles.subtext}>
             NYC is one of the easiest U.S. cities to enjoy alone: transit runs all day, solo dining is normal, and busy streets make first-time exploring feel less exposed. Plan around well-lit neighborhoods, simple subway routes, and a few smart scam checks, and a solo trip feels confident instead of complicated.
           </p>
@@ -27,7 +27,7 @@ export function HeroSection() {
             <Link href="#itinerary">Itinerary</Link>
           </div>
 
-          <p className={styles.updated}>By Manisha Shukla · Last updated June 27, 2026</p>
+          <p className={styles.updated}>By M Shukla · Last updated June 27, 2026</p>
         </div>
 
         <div className={styles.heroImage}>

@@ -32,7 +32,7 @@ const schema5 = {
     {
       "@type": "HowToStep",
       "name": "Use the Metro E Line for one corridor",
-      "text": "The Metro E (Expo) Line connects DTLA to Santa Monica for $1.75 — useful for that single corridor when driving and parking are a hassle."
+      "text": "The Metro E Line connects DTLA to Santa Monica for $1.75 — useful for that single corridor when driving and parking are a hassle."
     },
     {
       "@type": "HowToStep",

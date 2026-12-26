@@ -2,11 +2,11 @@ import Link from "next/link";
 import { AUTHORS, type AuthorKey } from "@/app/lib/authors";
 import styles from "./Byline.module.css";
 
-// Visible byline. Default: Mridul Mishra writes, Manisha Shukla reviews.
+// Visible byline. Default: Ram Mishra writes, M Shukla reviews.
 // Swap the props on pages where it should be the other way round.
 export default function Byline({
-  author = "mridul",
-  reviewer = "manisha",
+  author = "ram",
+  reviewer = "mshukla",
   updated,
   tone = "light",
 }: {

@@ -19,7 +19,7 @@ export default function SoloDay3() {
         <ul className={styles.itineraryList}>
           <li className={styles.subheading}>
             <span className={styles.timeLabel}>Morning</span>
-            The Getty Center; admission is free, parking is about $20, and 10am arrival keeps the day calm.
+            The Getty Center; admission is free with a timed-entry reservation, and parking is $25 per car ($15 after 3 p.m., $10 after 6 p.m.), as the Getty lists it (checked November 29, 2026).
           </li>
           <li className={styles.subheading}>
             <span className={styles.timeLabel}>Afternoon</span>

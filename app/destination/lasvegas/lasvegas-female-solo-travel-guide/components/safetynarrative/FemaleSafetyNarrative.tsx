@@ -116,7 +116,7 @@ export default function FemaleSafetyNarrative() {
         <ul>
           <li><strong>Stay on the main boulevard</strong>, which is busy and lit. Avoid the side streets, pedestrian underpasses, and parking lots behind the casinos at night.</li>
           <li><strong>Use the elevated pedestrian bridges</strong> at major intersections rather than crossing at street level.</li>
-          <li><strong>If you&apos;re being followed</strong>, walk straight into the nearest casino &mdash; staffed, surveilled, and open 24 hours &mdash; and find security.</li>
+          <li><strong>If you&apos;re being followed</strong>, walk straight into the nearest busy casino or hotel lobby and find security.</li>
           <li><strong>Headphones:</strong> one earbud at most at night so you can hear your surroundings.</li>
         </ul>
         <h3>Monorail and shuttles</h3>

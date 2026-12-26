@@ -30,7 +30,7 @@ const articleSchema = {
   '@type': 'Article',
   headline: 'Getting to Orlando 2026: MCO, Sanford Airport & Brightline Complete Guide',
   description: 'A complete guide to getting to Orlando, covering Orlando International Airport (MCO), Orlando Sanford Airport (SFB), Brightline train from South Florida, and how to reach the theme park areas.',
-  ...authorshipSchema("manisha", "mridul"),
+  ...authorshipSchema("mshukla", "ram"),
   publisher: { '@type': 'Organization', name: 'Travels Americas', url: 'https://www.travelsamericas.com' },
   datePublished: '2026-06-15',
   dateModified: '2026-11-30',

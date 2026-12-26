@@ -27,14 +27,14 @@ const aboutPageSchema = {
         "founder": {
           "@type": "Person",
           "@id": "https://www.travelsamericas.com/#founder",
-          "name": "Mridul Mishra",
+          "name": "Ram Mishra",
         },
         "employee": {
           "@type": "Person",
-          "@id": "https://www.travelsamericas.com/#manisha-shukla",
-          "name": "Manisha Shukla",
+          "@id": "https://www.travelsamericas.com/#m-shukla",
+          "name": "M Shukla",
           "jobTitle": "Travel Writer",
-          "url": "https://www.travelsamericas.com/about#manisha-shukla",
+          "url": "https://www.travelsamericas.com/about#m-shukla",
         },
         "contactPoint": {
           "@type": "ContactPoint",
@@ -46,17 +46,17 @@ const aboutPageSchema = {
     {
       "@type": "Person",
       "@id": "https://www.travelsamericas.com/#founder",
-      "name": "Mridul Mishra",
+      "name": "Ram Mishra",
       "jobTitle": "Founder & Editor",
       "url": "https://www.travelsamericas.com/about",
       "worksFor": { "@id": "https://www.travelsamericas.com/#organization" },
     },
     {
       "@type": "Person",
-      "@id": "https://www.travelsamericas.com/#manisha-shukla",
-      "name": "Manisha Shukla",
+      "@id": "https://www.travelsamericas.com/#m-shukla",
+      "name": "M Shukla",
       "jobTitle": "Travel Writer",
-      "url": "https://www.travelsamericas.com/about#manisha-shukla",
+      "url": "https://www.travelsamericas.com/about#m-shukla",
       "worksFor": { "@id": "https://www.travelsamericas.com/#organization" },
       "alumniOf": {
         "@type": "CollegeOrUniversity",
@@ -130,15 +130,15 @@ export default function AboutPage() {
           <div className={styles.list}>
             <h2>About the editor</h2>
             <p>
-              <strong>Mridul Mishra</strong> is the founder and editor of Travels
+              <strong>Ram Mishra</strong> is the founder and editor of Travels
               Americas. NYC was the first major US city I traveled to alone, and
               the experience of figuring it out the hard way shaped everything
               about how this site approaches travel content. Every guide is
               written from the perspective of someone planning a real trip and
               wanting answers, not someone selling a fantasy.
             </p>
-            <p id="manisha-shukla">
-              <strong>Manisha Shukla</strong> writes and reviews travel guides for
+            <p id="m-shukla">
+              <strong>M Shukla</strong> writes and reviews travel guides for
               Travels Americas, with a focus on clear, useful language for travelers
               making real decisions. She holds a PhD in English Literature from
               Banaras Hindu University, and brings that editorial training to the

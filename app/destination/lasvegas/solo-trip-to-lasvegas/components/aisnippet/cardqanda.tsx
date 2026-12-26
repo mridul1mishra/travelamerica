@@ -31,8 +31,7 @@ export default function SoloLasVegasQa() {
         </h3>
         <p className={styles.answer}>
           Yes, Las Vegas is generally safe for solo female travelers in
-          2025&ndash;2026, especially on the Strip and Fremont Street, which are
-          among the most surveilled public spaces in America. Drink awareness and
+          2025&ndash;2026, especially on the Strip and Fremont Street. Drink awareness and
           rideshare after dark are the main precautions.
         </p>
       </article>

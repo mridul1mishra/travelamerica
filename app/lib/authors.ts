@@ -1,25 +1,25 @@
 // Single source of truth for who writes and reviews the guides.
 // The @id values match the Person entities declared on the About page, so
 // every page's structured data points at the same people.
-export type AuthorKey = "mridul" | "manisha";
+export type AuthorKey = "ram" | "mshukla";
 
 export const AUTHORS: Record<
   AuthorKey,
   { name: string; role: string; id: string; url: string; href: string }
 > = {
-  mridul: {
-    name: "Mridul Mishra",
+  ram: {
+    name: "Ram Mishra",
     role: "Founder & Editor",
     id: "https://www.travelsamericas.com/#founder",
     url: "https://www.travelsamericas.com/about",
     href: "/about",
   },
-  manisha: {
-    name: "Manisha Shukla",
+  mshukla: {
+    name: "M Shukla",
     role: "Travel Writer",
-    id: "https://www.travelsamericas.com/#manisha-shukla",
-    url: "https://www.travelsamericas.com/about#manisha-shukla",
-    href: "/about#manisha-shukla",
+    id: "https://www.travelsamericas.com/#m-shukla",
+    url: "https://www.travelsamericas.com/about#m-shukla",
+    href: "/about#m-shukla",
   },
 };
 
@@ -28,9 +28,9 @@ export function personSchema(key: AuthorKey) {
   return { "@type": "Person", "@id": a.id, name: a.name, url: a.url, jobTitle: a.role };
 }
 
-// Default: Mridul Mishra writes, Manisha Shukla reviews. Pass the keys the
-// other way round for the pages where Manisha is the author.
-export function authorshipSchema(author: AuthorKey = "mridul", reviewer: AuthorKey = "manisha") {
+// Default: Ram Mishra writes, M Shukla reviews. Pass the keys the
+// other way round for the pages where M Shukla is the author.
+export function authorshipSchema(author: AuthorKey = "ram", reviewer: AuthorKey = "mshukla") {
   return { author: personSchema(author), reviewedBy: personSchema(reviewer) };
 }
 
@@ -54,7 +54,7 @@ export function pageSchema(opts: {
     inLanguage: "en-US",
     datePublished: opts.datePublished,
     dateModified: opts.dateModified,
-    ...authorshipSchema(opts.author ?? "mridul", opts.reviewer ?? "manisha"),
+    ...authorshipSchema(opts.author ?? "ram", opts.reviewer ?? "mshukla"),
     publisher: {
       "@type": "Organization",
       name: "Travels Americas",

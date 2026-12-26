@@ -173,7 +173,7 @@ export default function Page() {
               streets feel different after midnight. Below is a neighborhood-by-neighborhood read.
             </p>
             <p style={{ fontSize: "0.85rem", color: "#475569", margin: "0.4rem 0 0" }}>
-              By <a href="/about" style={{ color: "#1d4ed8", fontWeight: 600, textDecoration: "none" }}>Mridul Mishra</a> · Reviewed by <a href="/about#manisha-shukla" style={{ color: "#1d4ed8", fontWeight: 600, textDecoration: "none" }}>Manisha Shukla</a> · Updated June 2026 · Fact-checked against NYPD &amp; MTA data
+              By <a href="/about" style={{ color: "#1d4ed8", fontWeight: 600, textDecoration: "none" }}>Ram Mishra</a> · Reviewed by <a href="/about#m-shukla" style={{ color: "#1d4ed8", fontWeight: 600, textDecoration: "none" }}>M Shukla</a> · Updated June 2026 · Fact-checked against NYPD &amp; MTA data
             </p>
             <div className={styles.heroActions}>
               <Link href="/destination/nyc/hotel?from=is-nyc-safe-at-night" className={styles.primaryButton}
@@ -505,7 +505,7 @@ export default function Page() {
 
         <section aria-label="About the author" style={{ width: "min(1120px, calc(100% - 2rem))", margin: "0 auto", padding: "1.25rem", border: "1px solid #e5e7eb", borderRadius: "8px", background: "#ffffff" }}>
           <p style={{ margin: 0, color: "#4b5563", fontSize: "0.95rem", lineHeight: 1.6 }}>
-            <strong style={{ color: "#111827" }}>About the author.</strong> <a href="/about" style={{ color: "#1d4ed8", textDecoration: "none" }}>Mridul Mishra</a> has visited New York City and writes the NYC travel guides for Travels Americas. Every safety claim here is checked against primary sources — current NYPD crime data and MTA rider surveys — not online rumor or recycled blog posts.
+            <strong style={{ color: "#111827" }}>About the author.</strong> <a href="/about" style={{ color: "#1d4ed8", textDecoration: "none" }}>Ram Mishra</a> has visited New York City and writes the NYC travel guides for Travels Americas. Every safety claim here is checked against primary sources — current NYPD crime data and MTA rider surveys — not online rumor or recycled blog posts.
           </p>
         </section>
 

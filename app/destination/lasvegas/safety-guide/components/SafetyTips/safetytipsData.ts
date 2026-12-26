@@ -20,7 +20,7 @@ const safetyTips = [
   {
     id: 4,
     title: "Hydrate in the heat",
-    description: "Summer hits 105°F. Drink water constantly and avoid the midday sun between 11am and 4pm.",
+    description: "Summer afternoons are very hot; NOAA's 1991–2020 normals put the daily high near 105°F in July. The National Weather Service advises drinking plenty of water even if you are not thirsty and saving strenuous activity for the coolest part of the day.",
     icon: "🥵"
   }
 ];
