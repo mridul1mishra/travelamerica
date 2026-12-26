@@ -5,30 +5,45 @@ import { createEmailLinkToken } from "../email-link-token";
 import { unsubscribeHeaders, unsubscribeUrl } from "../unsubscribeToken";
 import { tagEmailLinks } from "../email-click";
 import { EMAIL_LOGO_URL } from "../email-brand";
-import { getsFollowUpEmails } from "../guide-source";
+import { checklistForSource, cityForSource, getsFollowUpEmails } from "../guide-source";
 import { parseDrafts, renderDraft, type Draft } from "./drafts";
-import { nextEmail, TRIP_ANCHORS } from "./schedule";
+import { CITY_PREFIX, nextEmail, tripAnchors, type NurtureCity } from "./schedule";
 
-// The daily nurturing run (called from /api/drip): for each NYC member on the guide-email list, send the
-// one email they are due (app/lib/nurture/schedule.ts), rendered from the approved drafts.
+// The daily nurturing run (called from /api/drip): for each member on the guide-email list whose city's
+// series is live (FOLLOW_UP_CITIES), send the one email they are due (app/lib/nurture/schedule.ts),
+// rendered from that city's approved drafts.
 
 type Db = { query: (sql: string, values?: unknown[]) => Promise<{ rows: Array<Record<string, unknown>>; rowCount?: number | null }> };
 const BASE = "https://www.travelsamericas.com";
 const MAX_PER_RUN = 100; // SMTP2GO free plan: 200 a day, shared with codes and welcome emails
-const NYC = { name: "New York", path: "nyc" };
+/** Per city: name and path for {{city}}, its library file and its O1/O2 versions in onboarding.md. */
+export const NURTURE_CITY: Record<NurtureCity, { name: string; path: string; library: string; o1: string; o2: string }> = {
+  nyc: { name: "New York", path: "nyc", library: "library-nyc.md", o1: "NYC", o2: "New York" },
+  la: { name: "Los Angeles", path: "la", library: "library-la.md", o1: "LA", o2: "Los Angeles" },
+};
 
-let drafts: Map<string, Draft> | null = null;
-function nycDrafts(): Map<string, Draft> {
-  if (drafts && process.env.NODE_ENV === "production") return drafts;
+/** The nurturing city for a stored guide source, or null if that city has no series. */
+export function nurtureCityForSource(source: string | null): NurtureCity | null {
+  const city = checklistForSource(source) ?? cityForSource(source);
+  return city === "nyc" || city === "la" ? city : null;
+}
+
+const drafts = new Map<NurtureCity, Map<string, Draft>>();
+function cityDrafts(city: NurtureCity): Map<string, Draft> {
+  const cached = drafts.get(city);
+  if (cached && process.env.NODE_ENV === "production") return cached;
+  const c = NURTURE_CITY[city];
   const dir = path.join(process.cwd(), "content", "emails", "nurturing");
-  const all = ["onboarding.md", "library-nyc.md"].flatMap((f) => parseDrafts(readFileSync(path.join(dir, f), "utf8")));
+  const all = ["onboarding.md", c.library].flatMap((f) => parseDrafts(readFileSync(path.join(dir, f), "utf8")));
   const pick = (id: string, variant = "") => all.find((e) => e.id === id && (e.variant || "") === variant);
-  drafts = new Map<string, Draft>();
-  const o1 = pick("O1", "NYC"); const o2 = pick("O2", "New York");
-  if (o1) drafts.set("O1", o1);
-  if (o2) drafts.set("O2", o2);
-  for (const e of all) if (/^NYC-\d$/.test(e.id) && !e.variant) drafts.set(e.id, e);
-  return drafts;
+  const map = new Map<string, Draft>();
+  const o1 = pick("O1", c.o1); const o2 = pick("O2", c.o2);
+  if (o1) map.set("O1", o1);
+  if (o2) map.set("O2", o2);
+  const library = new RegExp(`^${CITY_PREFIX[city]}-\\d$`);
+  for (const e of all) if (library.test(e.id) && !e.variant) map.set(e.id, e);
+  drafts.set(city, map);
+  return map;
 }
 
 async function smtpSend(to: string, subject: string, html: string, text: string): Promise<boolean> {
@@ -49,8 +64,10 @@ const shortDate = (d: Date) => d.toLocaleDateString("en-US", { month: "short", d
 export async function runNurture(db: Db, now = new Date()): Promise<{ sent: number; errors: number; due: Record<string, number> }> {
   const { rows } = await db.query(`
     SELECT u.id, u.email, u.name, u.drip_step, u.guide_emails_source, u.guide_emails_consent_at,
-           (SELECT trip_start FROM member_trips t WHERE t.member_id = u.id AND t.city = 'nyc' AND t.source = 'stated'
-             AND t.trip_start IS NOT NULL ORDER BY t.updated_at DESC LIMIT 1) AS trip_start
+           (SELECT json_object_agg(x.city, x.trip_start) FROM (
+              SELECT DISTINCT ON (t.city) t.city, t.trip_start FROM member_trips t
+               WHERE t.member_id = u.id AND t.source = 'stated' AND t.trip_start IS NOT NULL
+               ORDER BY t.city, t.updated_at DESC) x) AS trips
       FROM member_user u
      WHERE u.email_verified AND u.guide_emails_consent_at IS NOT NULL AND u.unsubscribed_at IS NULL AND u.drip_step >= 2`);
   const members = rows.filter((r) => getsFollowUpEmails(r.guide_emails_source as string | null));
@@ -67,13 +84,16 @@ export async function runNurture(db: Db, now = new Date()): Promise<{ sent: numb
   for (const r of members) {
     if (sent + errors >= MAX_PER_RUN) break;
     const id = r.id as string;
-    const tripStart = r.trip_start ? new Date(`${String(r.trip_start instanceof Date ? r.trip_start.toISOString() : r.trip_start).slice(0, 10)}T00:00:00Z`) : null;
+    const city = nurtureCityForSource(r.guide_emails_source as string | null);
+    if (!city) continue;
+    const trips = (r.trips ?? {}) as Record<string, string | null>;
+    const tripStart = trips[city] ? new Date(`${String(trips[city]).slice(0, 10)}T00:00:00Z`) : null;
     const emailId = nextEmail({
-      welcomeAt: new Date(r.guide_emails_consent_at as string), sends: sends.get(id) ?? new Map(),
+      city, welcomeAt: new Date(r.guide_emails_consent_at as string), sends: sends.get(id) ?? new Map(),
       oldDripStep: Number(r.drip_step), tripStart,
     }, now);
     if (!emailId) continue;
-    const draft = nycDrafts().get(emailId);
+    const draft = cityDrafts(city).get(emailId);
     if (!draft) { console.error(`[nurture] no draft for ${emailId}`); errors++; continue; }
     due[emailId] = (due[emailId] ?? 0) + 1;
 
@@ -86,9 +106,10 @@ export async function runNurture(db: Db, now = new Date()): Promise<{ sent: numb
       const email = renderDraft(draft, {
         base: BASE, token,
         firstName: String(r.name ?? "").trim().split(/\s+/)[0] || "there",
-        city: NYC,
+        city: NURTURE_CITY[city],
         tripStart: tripStart && daysToTrip !== null && daysToTrip >= 0 ? shortDate(tripStart) : null,
-        anchoredT30: emailId === "NYC-2" && daysToTrip !== null && daysToTrip >= 0 && daysToTrip <= TRIP_ANCHORS["NYC-2"],
+        anchoredT30: emailId === `${CITY_PREFIX[city]}-2` && daysToTrip !== null && daysToTrip >= 0
+          && daysToTrip <= tripAnchors(city)[`${CITY_PREFIX[city]}-2`],
         logoUrl: EMAIL_LOGO_URL,
         postalAddress: (process.env.POSTAL_ADDRESS ?? "").trim(),
         unsubscribeUrl: unsubscribeUrl(String(r.email)),

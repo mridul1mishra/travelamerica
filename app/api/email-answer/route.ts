@@ -22,7 +22,8 @@ export async function POST(req: NextRequest) {
   const question = String(body.question ?? "");
   try {
     if (question === "dates") {
-      const city = cityForEmailId(emailId);
+      // O1/O2 go out in the member's city's version, so their dates belong to that city's trip.
+      const city = cityForEmailId(emailId, (await loadMemberHome(memberId))?.requestedCity);
       const okCity = await saveProfileAnswer(memberId, "destination", city);
       const okDates = okCity && await saveProfileAnswer(memberId, "timing", "exact", { start: body.start, end: body.end });
       if (!okDates) return NextResponse.json({ message: "Please check the dates." }, { status: 400, headers: NO_STORE });

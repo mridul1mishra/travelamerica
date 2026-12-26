@@ -131,7 +131,7 @@ const CHIP_ANSWERS: Record<string, [string, string]> = {
   "Under $150": ["budget", "under-150"], "$150–250": ["budget", "150-250"], "$250–400": ["budget", "250-400"], "$400+": ["budget", "400-plus"],
   "Food": ["interests", "food"], "Museums": ["interests", "museums"], "Shows": ["interests", "shows"], "Nightlife": ["interests", "nightlife"],
   "Shopping": ["interests", "shopping"], "Outdoors": ["interests", "outdoors"],
-  "Night safety": ["concern", "night"], "The subway": ["concern", "transit"], "Which areas to avoid": ["concern", "areas"],
+  "Night safety": ["concern", "night"], "The subway": ["concern", "transit"], "Metro": ["concern", "transit"], "Which areas to avoid": ["concern", "areas"],
   "Scams": ["concern", "scams"], "None really": ["concern", "none"],
 };
 
@@ -201,7 +201,7 @@ export function renderDraft(e: Draft, ctx: RenderContext): { subject: string; ht
   }
   const cities = [["nyc", "New York"], ["la", "Los Angeles"], ["orlando", "Orlando"], ["lasvegas", "Las Vegas"]]
     .map(([p, n]) => `<a href="${ctx.base}/destination/${p}" style="color:#0f766e">${n}</a>`).join(" · ");
-  const header = `<a href="${ctx.base}/" style="display:block;text-decoration:none"><img src="${ctx.logoUrl}" alt="Travels Americas" width="220" height="58" style="display:block;width:220px;max-width:60%;height:auto;border:0"/></a><hr style="border:none;border-top:2px solid #b22234;margin:16px 0 24px"/>`;
+  const header = `<a href="${ctx.base}/" style="display:block;text-decoration:none"><img src="${ctx.logoUrl}" alt="Travels Americas" width="220" height="52" style="display:block;width:220px;max-width:60%;height:auto;border:0"/></a><hr style="border:none;border-top:2px solid #b22234;margin:16px 0 24px"/>`;
   const html = `<!doctype html><html><body style="margin:0;background:#f8fafc;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
 <div style="display:none;max-height:0;overflow:hidden">${esc(merge(e.preview))}</div>
 <div style="max-width:600px;margin:0 auto;padding:24px 16px">

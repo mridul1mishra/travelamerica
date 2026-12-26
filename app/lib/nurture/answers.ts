@@ -14,10 +14,14 @@ export const EMAIL_ANSWERS: Record<string, { profileQuestion: string; title: str
     ["food", "museums", "shows", "nightlife", "shopping", "outdoors"].map((v) => [v, { value: v, label: v[0].toUpperCase() + v.slice(1) }])) },
 };
 
-/** The city an email belongs to, from its ID (O1/O2 go to NYC members for now). */
-export function cityForEmailId(emailId: string): string {
+/**
+ * The city an email belongs to: library emails say so in their ID (LA-3). Onboarding emails (O1, O2) are
+ * sent in each city's version, so for those pass the member's city (their guide source's city); NYC if unknown.
+ */
+export function cityForEmailId(emailId: string, memberCity?: string | null): string {
+  if (emailId.startsWith("NYC-")) return "nyc";
   if (emailId.startsWith("LA-")) return "la";
   if (emailId.startsWith("ORL-")) return "orlando";
   if (emailId.startsWith("LV-")) return "lasvegas";
-  return "nyc";
+  return memberCity ?? "nyc";
 }

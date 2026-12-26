@@ -70,10 +70,20 @@ export function cityForSource(source?: string | null): ItineraryCity {
 }
 
 /**
- * Whether a signup from this source gets the follow-up email series (app/api/drip). The series is written
- * for planning NYC, so only NYC sources (itinerary or checklist) get it; Orlando, LA and Las Vegas
+ * Cities whose follow-up email series (app/lib/nurture) is live. A city goes in here only once its
+ * O1/O2 versions and library emails are approved (APPROVED_EMAILS in app/lib/nurture/schedule.ts):
+ * this one list switches on its sending, its sign-up boxes' "followed by a few more emails" line and
+ * the series for its members, including members who signed up before it went live.
+ */
+export const FOLLOW_UP_CITIES: readonly ItineraryCity[] = ["nyc", "la"];
+
+/**
+ * Whether a signup from this source gets the follow-up email series (app/lib/nurture, run by
+ * app/api/drip): sign-ups (itinerary or checklist) from a city in FOLLOW_UP_CITIES. Other cities'
  * sign-ups get their welcome email only.
  */
 export function getsFollowUpEmails(source?: string | null): boolean {
-  return checklistForSource(source) !== "la" && cityForSource(source) === "nyc";
+  const checklist = checklistForSource(source);
+  const city = checklist ?? cityForSource(source);
+  return FOLLOW_UP_CITIES.includes(city);
 }

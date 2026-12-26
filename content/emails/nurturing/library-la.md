@@ -1,8 +1,11 @@
 # Library: Los Angeles
 
 Eight emails. LA has no "best time to visit" or "getting to LA" page yet,
-so LA-1 and LA-7 link to the city hub and flight page; add links when
-those guides exist.
+so LA-1 links to the planning guide's season section and LA-7 to the
+flight page's airport section; add links when those guides exist.
+
+Reviewed Dec 26, 2026: facts rechecked against flylax.com and metro.net;
+answer buttons now match the profile's answers; US spelling.
 
 ---
 
@@ -19,16 +22,17 @@ Hi {{first_name}},
 
 Los Angeles is mild most of the year, so the best time depends on what you want:
 
-- **Spring (Mar–May):** pleasant and green. Near the coast, late spring often starts grey and clears by afternoon.
+- **Spring (Mar–May):** pleasant and green. Near the coast, late spring mornings are often gray, clearing by afternoon.
 - **Summer (Jun–Aug):** beach season and the busiest time. It's much hotter inland than at the coast.
-- **Fall (Sep–Nov):** often warm and sunny, with fewer crowds once school starts.
-- **Winter (Dec–Feb):** the mildest winter of our four cities, with most of the year's rain.
+- **Fall (Sep–Nov):** often warm and sunny, with fewer crowds once school starts. Dry, windy spells can raise wildfire risk.
+- **Winter (Dec–Feb):** quieter outside the holidays, often with clear views, and most of the year's rain.
 
 Whatever you pick, check hotel prices early for summer and holiday weeks.
 
 **Buttons:** [Plan your LA trip] → `/destination/la` · [Check LA hotel prices] → `/destination/la/hotel`
+**Secondary link:** [Season by season, in your planning guide] → `/email/guide/{{email_token}}#los-angeles-6-best-time-to-visit`
 
-**Facts to recheck:** seasonal statements are general climate patterns; add a link when an LA best-time guide exists.
+**Facts to recheck:** seasonal statements are general climate patterns and match the planning guide's LA season table; link an LA best-time guide when one exists.
 
 ---
 
@@ -82,8 +86,8 @@ Our itinerary does that for you. Then add what you love:
 **Buttons:** [Open the LA itinerary] → `/destination/la/itinerary` · [Browse things to do] → `/destination/la/things-to-do`
 **Secondary links:** [Where to eat] → `/destination/la/food` · [Landmarks] → `/destination/la/landmark`
 
-**Profile question (stage 4):** **What do you want more of? Pick up to 3.** [Food] · [Beaches] · [Museums] · [Nightlife] · [Shopping] · [Hikes and views]
-*Small text:* We'll send more of what you pick.
+**Profile question (stage 4):** **What do you want more of? Pick up to 3.** [Food] · [Outdoors] · [Museums] · [Shows] · [Nightlife] · [Shopping]
+*Small text:* Outdoors covers beaches, hikes and views. We'll send more of what you pick.
 
 ---
 
@@ -135,7 +139,7 @@ LA's main tourist areas are safe with normal awareness. The risks are specific, 
 **Buttons:** [Read the LA safety guide] → `/destination/la/safety-guide` · [Is LA safe at night?] → `/destination/la/is-la-safe-at-night`
 **Secondary link:** [Metro safety guide] → `/destination/la/metro-safety-guide`
 
-**Profile question (stage 5):** **What's your main concern?** [Night safety] · [Car break-ins] · [Which areas to avoid] · [Metro] · [None really]
+**Profile question (stage 5):** **What's your main concern?** [Night safety] · [Metro] · [Which areas to avoid] · [Scams] · [None really]
 *Small text:* We'll lead with the guide that fits.
 **Facts to recheck:** all points are from `/destination/la/safety-guide`; recheck if that guide changes.
 
@@ -155,13 +159,13 @@ Hi {{first_name}},
 LA is big, so mix and match:
 
 - **Metro rail** links Downtown, Hollywood, Santa Monica and more. Pay with a TAP card or tap a contactless bank card or phone.
-- **Fare capping:** pay as you go with the same card, and after a set amount in a day or week, extra rides are free.
+- **Fare capping:** a ride costs $1.75. Tap the same card or phone every time and you never pay more than $5 a day or $18 in 7 days. Cash, accepted on buses only, doesn't count toward the caps.
 - **Rideshare** for short cross-town hops and late nights.
 - **A car** for day trips and beach-hopping, but budget for parking and traffic.
 
 **Buttons:** [Open the LA Metro map] → `/destination/la/la-metro-map` · [Metro safety guide] → `/destination/la/metro-safety-guide`
 
-**Facts to recheck:** current TAP fares and cap amounts on taptogo.net / metro.net before approval (the email deliberately gives no amounts).
+**Facts to recheck:** $1.75 fare, $5 daily and $18 7-day caps, cash on buses only (metro.net/riding/fares, checked Dec 26, 2026).
 
 ---
 
@@ -178,15 +182,16 @@ Hi {{first_name}},
 
 {{if trip_start: Two days to go!}} Here's how to get from LAX to your hotel:
 
-- **Rideshare or taxi:** follow the airport signs to the pickup area. It's often not at the curb right outside arrivals, so allow extra time.
-- **Metro:** the LAX/Metro Transit Center connects to the C and K Lines and several bus routes. Check how to reach it from your terminal on the day.
+- **Rideshare or taxi:** pick-ups are at the LAX-it lot next to Terminal 1, not the terminal curb. Walk there, or take the free green LAX-it shuttle from outside baggage claim.
+- **Metro:** take the free "M" Metro Connector shuttle from the pink LAX Shuttle sign outside baggage claim to the LAX/Metro Transit Center, for the C and K Lines.
+- **FlyAway bus:** nonstop to Union Station or Van Nuys, from the blue FlyAway columns outside baggage claim.
 - **Hotel shuttle:** ask your hotel whether it runs one.
 
-**Pack for two climates:** the coast can be cool and grey in the morning while inland is hot by afternoon. Layers win.
+**Pack for two climates:** the coast can be cool and gray in the morning while inland is hot by afternoon. Layers win.
 
-**Buttons:** [Flights and arrival] → `/destination/la/flight` · [LA Metro map] → `/destination/la/la-metro-map`
+**Buttons:** [Getting from LAX to your hotel] → `/destination/la/flight#la-airport-heading` · [LA Metro map] → `/destination/la/la-metro-map`
 
-**Facts to recheck:** LAX/Metro Transit Center (opened 2025, serves the C and K Lines). How passengers reach it from the terminals may have changed if the LAX Automated People Mover has opened; check flylax.com before approval.
+**Facts to recheck:** LAX-it pick-up, the free "M" Metro Connector shuttle and FlyAway routes (flylax.com, checked Dec 26, 2026). LAX's SkyLink train was still not open on Dec 26, 2026; when it opens, rewrite the Metro line.
 
 ---
 
@@ -203,7 +208,7 @@ Hi {{first_name}}, welcome to Los Angeles!
 
 - **Empty car, every time:** nothing visible when you park.
 - **One area today:** traffic makes cross-town trips long.
-- **Sunscreen and water,** even when it starts grey.
+- **Sunscreen and water,** even when it starts gray.
 - **In an emergency, call 911.**
 
 Have a great trip. Reply if you need anything.

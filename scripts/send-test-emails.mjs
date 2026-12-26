@@ -181,10 +181,11 @@ function parseFile(text) {
 }
 
 // ---------- rendering ----------
-// Same header as live member emails (app/lib/email-brand.ts). Preview files open from
-// content/emails/preview, so they use the local logo file; sent tests use the live one.
-const LOGO_SRC = SEND ? `${BASE}/email/travels-americas-logo.png` : '../../../public/email/travels-americas-logo.png';
-const LOGO_HEADER = `<a href="${BASE}/" style="display:block;text-decoration:none"><img src="${LOGO_SRC}" alt="Travels Americas" width="220" height="58" style="display:block;width:220px;max-width:60%;height:auto;border:0"/></a><hr style="border:none;border-top:2px solid #b22234;margin:16px 0 24px"/>`;
+// Same header as live member emails (app/lib/email-brand.ts). Preview files embed the local logo file,
+// so they show it wherever they're opened (even a copy shared elsewhere); sent tests use the live one.
+const LOGO_SRC = SEND ? `${BASE}/email/travels-americas-logo.png`
+  : `data:image/png;base64,${readFileSync(resolve('public/email/travels-americas-logo.png')).toString('base64')}`;
+const LOGO_HEADER = `<a href="${BASE}/" style="display:block;text-decoration:none"><img src="${LOGO_SRC}" alt="Travels Americas" width="220" height="52" style="display:block;width:220px;max-width:60%;height:auto;border:0"/></a><hr style="border:none;border-top:2px solid #b22234;margin:16px 0 24px"/>`;
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const url = (p) => (p.startsWith('http') ? p : BASE + p);
 

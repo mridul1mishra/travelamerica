@@ -55,7 +55,7 @@ export default function EmailSignup({
   const [hasStarted, setHasStarted] = useState(false);
   const box = useRef<HTMLDivElement>(null);
   const isMember = Boolean(member && memberEmail);
-  // Only NYC sign-ups get the follow-up series (getsFollowUpEmails); others get the welcome email only.
+  // Only cities in FOLLOW_UP_CITIES (NYC, LA) get the follow-up series (getsFollowUpEmails); others get the welcome email only.
   const hasFollowUps = getsFollowUpEmails(guideSourceFor(source, city));
 
   // Funnel step 1 (site analytics): the offer was actually on screen, once per page view.

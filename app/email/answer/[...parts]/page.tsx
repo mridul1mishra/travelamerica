@@ -5,6 +5,7 @@ import Footer from "@/app/components/Header/Footer/footer";
 import styles from "@/app/components/auth/MemberAuthForm.module.css";
 import { readEmailLinkToken } from "@/app/lib/email-link-token";
 import { EMAIL_ANSWERS, cityForEmailId } from "@/app/lib/nurture/answers";
+import { loadMemberHome } from "@/app/lib/member-profile";
 import AnswerSaver from "./AnswerSaver";
 
 // One-click answers from nurturing emails: /email/answer/<question>/<token>/<choice>, and the trip dates
@@ -26,7 +27,10 @@ export default async function EmailAnswerPage({ params }: { params: Promise<{ pa
   const [question = "", token = "", choice = ""] = (await params).parts ?? [];
   const read = readEmailLinkToken(token);
   const valid = read.status !== "invalid";
-  const city = valid ? cityForEmailId(read.claims.emailId) : "nyc";
+  // O1/O2 have no city in their ID: use the member's city for the "back to" link.
+  const memberCity = valid && !/^[A-Z]+-\d$/.test(read.claims.emailId)
+    ? (await loadMemberHome(read.claims.memberId).catch(() => null))?.requestedCity : null;
+  const city = valid ? cityForEmailId(read.claims.emailId, memberCity) : "nyc";
   const [cityPath, cityName] = CITY_HOME[city];
   const spec = EMAIL_ANSWERS[question];
   const picked = spec?.choices[choice];

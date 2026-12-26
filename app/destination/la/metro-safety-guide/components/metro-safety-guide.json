@@ -8,7 +8,7 @@
       { "label": "Solo Trip to LA", "slug": "/destination/la/solo-trip-to-la" },
       { "label": "Metro Safety Guide", "slug": "/destination/la/metro-safety-guide" }
     ],
-    "updated_on": "2026-01-02"
+    "updated_on": "2026-12-26"
   },
 
   "why_trust_this_guide": {
@@ -57,7 +57,7 @@
       "peak": "Daytime and early evening (before 9pm) are the lowest-risk windows. Trains are well-used and stations are busy, which adds a layer of comfort for visitors.",
       "off_peak": "Late nights — trains get emptier and some stations have a visible homeless presence. After 9pm, rideshare is the better call on any line."
     },
-    "fare_basics": "The LA Metro uses an honor system — tap your TAP card on the reader before boarding. Plain-clothes fare inspectors do check tickets and issue fines of $75–$250. Tourists are not exempt. Buy a day pass ($7) if you plan to ride more than twice in a day.",
+    "fare_basics": "The LA Metro uses an honor system — tap your TAP card on the reader before boarding. Plain-clothes fare inspectors do check tickets and issue fines of $75–$250. Tourists are not exempt. There's no day pass to buy: tap the same card or phone every time and you never pay more than $5 a day or $18 in 7 days.",
     "station_layouts": "7th Street/Metro Center and Union Station are busy, well-staffed hubs. Hollywood/Highland is well-patrolled due to tourist volume. Some DTLA stations adjacent to Skid Row, like Pershing Square and Civic Center/Grand Park, are less comfortable — pass through without lingering.",
     "train_types": "Rail lines are color- and letter-coded (B, D, E, and others). The B and E Lines are the most tourist-relevant; the D Line through Koreatown is also well-used and generally comfortable. Use Uber for anywhere off the main B and E corridors."
   },
@@ -83,7 +83,7 @@
         "Use Google Maps for routing and walking times"
       ],
       "avoid_list": ["Riding without tapping a TAP card", "Routes far from the B and E corridors"],
-      "confidence_boosters": ["Buy a day pass if riding more than twice", "Use Uber once walking time outweighs the ride"]
+      "confidence_boosters": ["Tap the same card every ride so the $5 daily cap kicks in", "Use Uber once walking time outweighs the ride"]
     },
     {
       "id": "late_night_commuter",
@@ -227,7 +227,7 @@
     "if_someone_harasses_you": [
       "Create distance and move cars",
       "Use the emergency intercom at the end of each car to contact the operator",
-      "Call 911 or Metro security at (800) 371-5353"
+      "Call 911 in an emergency, or report it to Metro in the Transit Watch app or by texting 213.788.2777"
     ],
     "if_you_get_lost": [
       "Check Google Maps",
@@ -299,11 +299,11 @@
     },
     {
       "question": "What should I do if I feel unsafe on the Metro?",
-      "answer": "Move to a different car at the next station. Use the emergency intercom at the end of each car to contact the operator. Call 911 if needed. Metro security number: (800) 371-5353."
+      "answer": "Move to a different car at the next station. Use the emergency intercom at the end of each car to contact the operator. Call 911 if needed. To report a problem, use Metro's Transit Watch app or text 213.788.2777."
     },
     {
       "question": "Do I need to pay fare on the LA Metro?",
-      "answer": "Yes — tap your TAP card before boarding. The Metro uses an honor system but plain-clothes fare inspectors do board and issue $75–250 fines. Buy a day pass ($7) if riding more than twice."
+      "answer": "Yes — tap your TAP card before boarding. The Metro uses an honor system but plain-clothes fare inspectors do board and issue $75–250 fines. There's no day pass: tapping the same card or phone caps fares at $5 a day and $18 in 7 days."
     },
     {
       "question": "Is the LA Metro safe for solo women?",

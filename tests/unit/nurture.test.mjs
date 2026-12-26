@@ -80,3 +80,58 @@ test("every approved NYC email renders with real links, the logo, the address an
     for (const [, href] of out.html.matchAll(/href="([^"]+)"/g)) assert.match(href, /^https:\/\/www\.travelsamericas\.com\//, `${id}: ${href}`);
   }
 });
+
+// LA: the same flow with LA-1..LA-8, switched on per city (FOLLOW_UP_CITIES + APPROVED_EMAILS.la).
+const laMember = (over = {}) => member({ city: "la", ...over });
+
+test("all ten LA emails are approved", () => {
+  assert.deepEqual([...S.APPROVED_EMAILS.la].sort(), ["LA-1", "LA-2", "LA-3", "LA-4", "LA-5", "LA-6", "LA-7", "LA-8", "O1", "O2"]);
+});
+
+test("approved LA emails follow the NYC timing with LA IDs, and the old NYC series doesn't count", () => {
+  {
+    // LA members were set to drip_step 6 after their welcome: that must not skip any LA email.
+    assert.equal(S.alreadySent(laMember({ oldDripStep: 6 })).size, 0);
+    assert.equal(S.nextEmail(laMember({ oldDripStep: 6 }), at(2)), "O1");
+    assert.equal(S.nextEmail(laMember({ sends: sends({ O1: 2 }) }), at(5)), "O2");
+    assert.equal(S.nextEmail(laMember({ sends: sends({ O1: 2, O2: 5 }) }), at(35)), "LA-1");
+    assert.equal(S.nextEmail(laMember({ sends: sends({ O1: 2, O2: 5, "LA-1": 35 }) }), at(65)), "LA-2");
+    const trip = new Date("2027-04-01T00:00:00Z");
+    const day = (iso) => new Date(`${iso}T08:00:00Z`);
+    assert.equal(S.nextEmail(laMember({ sends: sends({ O1: 2, O2: 5 }), tripStart: trip }), day("2027-03-27")), "LA-5");
+    assert.equal(S.nextEmail(laMember({ sends: sends({ O1: 2, O2: 5, "LA-7": 88 }), tripStart: trip }), day("2027-04-01")), "LA-8");
+    // An NYC member never gets an LA email, and the other way round.
+    assert.equal(S.nextEmail(member({ sends: sends({ O1: 2, O2: 5 }) }), at(35)), "NYC-1");
+  }
+});
+
+test("answers from O1/O2 belong to the member's city; library emails to their own", async () => {
+  const A = await loadTypescriptModule("../../app/lib/nurture/answers.ts");
+  assert.equal(A.cityForEmailId("O1", "la"), "la");
+  assert.equal(A.cityForEmailId("O2", null), "nyc");
+  assert.equal(A.cityForEmailId("LA-5", "nyc"), "la");
+  assert.equal(A.cityForEmailId("NYC-3", "la"), "nyc");
+});
+
+test("every LA email (O1, O2 and LA-1..LA-8) renders with real links and no placeholders", () => {
+  const dir = new URL("../../content/emails/nurturing/", import.meta.url);
+  const all = ["onboarding.md", "library-la.md"].flatMap((f) => D.parseDrafts(readFileSync(new URL(f, dir), "utf8")));
+  const pick = (id, v = "") => all.find((e) => e.id === id && (e.variant || "") === v);
+  const ids = [["O1", "LA"], ["O2", "Los Angeles"], ...[1, 2, 3, 4, 5, 6, 7, 8].map((n) => [`LA-${n}`, ""])];
+  for (const [id, v] of ids) {
+    const draft = pick(id, v);
+    assert.ok(draft, `${id} draft found`);
+    const out = D.renderDraft(draft, {
+      base: "https://www.travelsamericas.com", token: "m1.LA-1.abc.sig", firstName: "Ana", city: { name: "Los Angeles", path: "la" },
+      tripStart: "Mar 14", anchoredT30: true, logoUrl: "https://www.travelsamericas.com/email/travels-americas-logo.png",
+      postalAddress: "PO Box 1, Los Angeles, CA", unsubscribeUrl: "https://www.travelsamericas.com/api/unsubscribe?token=x", manageUrl: "https://www.travelsamericas.com/profile",
+    });
+    assert.doesNotMatch(out.html, /\{\{|TEST-TOKEN|Draft for approval/, `${id} has no placeholders`);
+    assert.doesNotMatch(out.html, /\bgrey\b/i, `${id} uses US spelling`);
+    for (const [, href] of out.html.matchAll(/href="([^"]+)"/g)) assert.match(href, /^https:\/\/www\.travelsamericas\.com\//, `${id}: ${href}`);
+    // Every answer button saves an answer (none falls back to the profile page), except "Pick my home airport".
+    for (const [, href, label] of out.html.matchAll(/href="([^"]+)"[^>]*border-radius:999px[^>]*>([^<]+)</g)) {
+      if (label !== "Pick my home airport") assert.match(href, /\/email\/answer\//, `${id}: "${label}" button`);
+    }
+  }
+});
