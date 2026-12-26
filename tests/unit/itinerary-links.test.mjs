@@ -186,13 +186,13 @@ test("the menu on a city page returns to that city's hotels", () => {
   for (const p of ["/", "/profile", "/destination/lahotel", null, undefined]) assert.equal(cityHotelsPathFor(p), undefined, String(p));
 });
 
-test("NYC and LA sign-ups get their city's follow-up email series; other cities don't yet", async () => {
+test("sign-ups from every city get the follow-up emails (the welcome series covers all four cities)", async () => {
   const { getsFollowUpEmails } = await loadTypescriptModule("../../app/lib/guide-source.ts");
   for (const s of ["best-areas-to-stay", "register", "nyc-safety-guide-hero-checklist", "nyc-subway-map-checklist", "neighborhood-guide", "", null]) {
     assert.equal(getsFollowUpEmails(s), true, String(s));
   }
   for (const s of ["la-things-to-do", "la-metro-safety-checklist", "la-register"]) assert.equal(getsFollowUpEmails(s), true, s);
   for (const s of ["orlando-best-areas-to-stay", "orlando-register", "lasvegas-safe-at-night", "lasvegas-register"]) {
-    assert.equal(getsFollowUpEmails(s), false, s);
+    assert.equal(getsFollowUpEmails(s), true, s);
   }
 });

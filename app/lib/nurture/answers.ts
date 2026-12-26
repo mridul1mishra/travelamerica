@@ -10,6 +10,10 @@ export const EMAIL_ANSWERS: Record<string, { profileQuestion: string; title: str
   concern: { profileQuestion: "concern", title: "Main concern", choices: {
     night: { value: "night", label: "Night safety" }, transit: { value: "transit", label: "The subway" },
     areas: { value: "areas", label: "Which areas to avoid" }, scams: { value: "scams", label: "Scams" }, none: { value: "none", label: "None really" } } },
+  city: { profileQuestion: "destination", title: "City you're planning", choices: {
+    nyc: { value: "nyc", label: "New York" }, la: { value: "la", label: "Los Angeles" },
+    orlando: { value: "orlando", label: "Orlando" }, lasvegas: { value: "lasvegas", label: "Las Vegas" },
+    "not-sure": { value: "not-sure", label: "Not sure yet" } } },
   interests: { profileQuestion: "interests", title: "Interests", choices: Object.fromEntries(
     ["food", "museums", "shows", "nightlife", "shopping", "outdoors"].map((v) => [v, { value: v, label: v[0].toUpperCase() + v.slice(1) }])) },
 };

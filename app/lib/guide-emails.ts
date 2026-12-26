@@ -4,6 +4,7 @@
 // unsubscribed_at.
 import { unsubscribeHeaders, unsubscribeUrl } from "./unsubscribeToken";
 import { checklistForSource, cityForSource, getsFollowUpEmails, type ChecklistCity, type ItineraryCity } from "./guide-source";
+import type { PromisedPack } from "./nurture/send";
 import { itineraryLinkPath, itineraryPagePath } from "./itineraries";
 import { checklistLinkPath, checklistPath } from "./checklists";
 import { tagEmailLinks } from "./email-click";
@@ -600,10 +601,25 @@ export async function sendWelcomeEmail(email: string, source?: string, memberId?
 
 type Db = { query: (sql: string, values?: unknown[]) => Promise<{ rows: Array<Record<string, unknown>>; rowCount?: number | null }> };
 
-/** Send the welcome guide and start the drip series (drip_step 2 = first follow-up is next). */
+/** The checklist or itinerary PDF a sign-up box promised, as a button for the welcome email (O0). */
+export function promisedPack(source: string, memberId: string): PromisedPack {
+  const checklist = checklistForSource(source);
+  const offer = checklist ? checklistOffer(checklist, source.toLowerCase()) : offerForSource(source);
+  const url = checklist ? checklistButtonUrl(checklist, memberId) : itineraryButtonUrl(cityForSource(source), memberId);
+  return { label: offer.primaryLabel, url };
+}
+
+/**
+ * Send the welcome email and start the follow-ups (drip_step 2 = first follow-up is next). New members get
+ * O0, the one welcome email for all cities, with the PDF their sign-up box promised; the old per-city
+ * planning-pack email is the fallback if O0 can't be sent, and is still what "Email it to me" sends.
+ */
 export async function startGuideEmails(db: Db, id: string, email: string, source: string): Promise<boolean> {
-  const accepted = await sendWelcomeEmail(email, source, id);
-  if (accepted && !getsFollowUpEmails(source)) {
+  const { rows } = await db.query(`SELECT name FROM member_user WHERE id = $1`, [id]);
+  const { sendWelcomeO0 } = await import("./nurture/send"); // server-only; loaded when sending
+  const accepted = await sendWelcomeO0(db, { id, email, name: (rows[0]?.name as string | null) ?? null }, promisedPack(source, id))
+    || await sendWelcomeEmail(email, source, id);
+  if (accepted && !getsFollowUpEmails(source)) { // every city is in FOLLOW_UP_CITIES since Dec 26, 2026
     // The drip series (app/api/drip) is about planning NYC, so Orlando, LA (checklist or itinerary) and
     // Las Vegas signups finish after the welcome email.
     await db.query(

@@ -135,3 +135,22 @@ test("every LA email (O1, O2 and LA-1..LA-8) renders with real links and no plac
     }
   }
 });
+
+test("O0, the welcome email for every city, renders cleanly and its city buttons save an answer", async () => {
+  const A = await loadTypescriptModule("../../app/lib/nurture/answers.ts");
+  const all = D.parseDrafts(readFileSync(new URL("../../content/emails/nurturing/onboarding.md", import.meta.url), "utf8"));
+  const o0 = all.find((e) => e.id === "O0" && !e.variant);
+  assert.ok(o0);
+  const out = D.renderDraft(o0, {
+    base: "https://www.travelsamericas.com", token: "m1.O0.abc.sig", firstName: "Ana", city: { name: "New York", path: "nyc" },
+    tripStart: null, anchoredT30: false, logoUrl: "https://www.travelsamericas.com/email/travels-americas-logo.png",
+    postalAddress: "PO Box 1", unsubscribeUrl: "https://www.travelsamericas.com/api/unsubscribe?token=x", manageUrl: "https://www.travelsamericas.com/profile",
+  });
+  assert.doesNotMatch(out.html, /\{\{|TEST-TOKEN/);
+  assert.match(out.html, /\/email\/guide\/m1\.O0\.abc\.sig/);
+  const cities = [...out.html.matchAll(/\/email\/answer\/city\/[^/]+\/([a-z-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(cities, ["nyc", "la", "orlando", "lasvegas", "not-sure"]);
+  for (const c of cities) assert.ok(A.EMAIL_ANSWERS.city.choices[c], c);
+  // The pack button goes in just before the city question.
+  assert.ok(out.html.includes('<div style="margin:18px 0;padding:16px;border-radius:10px;background:#f0fdfa">'));
+});

@@ -44,6 +44,38 @@ export function visitDay(date = new Date()): string {
 
 const logKey = (day: string) => `log:${day}`;
 
+// Each member's email clicks (email ID, page, time), kept 400 days for the welcome series, which sends the
+// "a" version of an email to members who clicked the one before (app/lib/nurture/welcome-series.ts).
+const clicksKey = (memberId: string) => `eclicks:${memberId}`;
+const CLICKS_SECONDS = 400 * 24 * 60 * 60;
+
+/** Remembers a member's click on an email link. Bots and suspicious visitors (mail scanners) are skipped. */
+export async function rememberEmailClick(headers: Headers, memberId: string, emailId: string, page: string): Promise<void> {
+  if (!visitLogEnabled()) return;
+  if (classifyVisitor(visitContext(headers).userAgent).kind !== "human") return;
+  const key = clicksKey(memberId);
+  const entry = JSON.stringify({ e: emailId.slice(0, 40), p: page.slice(0, 200), t: new Date().toISOString() });
+  await pipeline([["RPUSH", key, entry], ["LTRIM", key, -200, -1], ["EXPIRE", key, CLICKS_SECONDS]]);
+}
+
+/** The remembered email clicks of these members (empty for members with none). */
+export async function emailClicksFor(memberIds: string[]): Promise<Map<string, { email: string; page: string; at: Date }[]>> {
+  const out = new Map<string, { email: string; page: string; at: Date }[]>();
+  if (!visitLogEnabled()) return out;
+  for (let i = 0; i < memberIds.length; i += 100) {
+    const chunk = memberIds.slice(i, i + 100);
+    const results = await pipeline(chunk.map((id) => ["LRANGE", clicksKey(id), 0, -1]));
+    chunk.forEach((id, k) => {
+      const list = Array.isArray(results[k]?.result) ? results[k].result as string[] : [];
+      const clicks = list.flatMap((raw) => {
+        try { const v = JSON.parse(raw); return [{ email: String(v.e), page: String(v.p), at: new Date(v.t) }]; } catch { return []; }
+      });
+      if (clicks.length) out.set(id, clicks);
+    });
+  }
+  return out;
+}
+
 /** Visitor details from request headers: IP, browser, Vercel's approximate location, referrer. */
 export function visitContext(headers: Headers) {
   const decode = (value: string | null) => { try { return value ? decodeURIComponent(value) : ""; } catch { return value ?? ""; } };

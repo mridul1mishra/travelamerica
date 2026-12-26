@@ -1,5 +1,5 @@
 import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server";
-import { isPageLoad, loggedPath, memberTag, recordEvent, recordVisit, visitContext, visitLogEnabled } from "@/app/lib/visit-log";
+import { isPageLoad, loggedPath, memberTag, recordEvent, recordVisit, rememberEmailClick, visitContext, visitLogEnabled } from "@/app/lib/visit-log";
 import { EMAIL_CLICK_PARAM, EMAIL_VISIT_COOKIE, EMAIL_VISIT_SECONDS, emailClickClaims } from "@/app/lib/email-click";
 
 export { isPageLoad, loggedPath };
@@ -27,6 +27,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
         event.waitUntil(
           recordEvent(h, click.memberId, "email_click", { email: click.emailId, page: loggedPath(clean.pathname) })
             .catch(error => console.warn("Email click log failed", error instanceof Error ? error.message : error)),
+        );
+        // Per member too: the welcome series picks each email's version from these clicks.
+        event.waitUntil(
+          rememberEmailClick(h, click.memberId, click.emailId, loggedPath(clean.pathname))
+            .catch(error => console.warn("Email click memory failed", error instanceof Error ? error.message : error)),
         );
       }
     }

@@ -280,7 +280,7 @@ ${e.id === 'O0' || e.id === 'G1' ? '' : `<p style="margin:18px 0 6px;font-size:1
 
 // ---------- main ----------
 if (!existsSync(DIR)) { console.error(`Email folder not found: ${DIR}\nRun the script from the travelamerica folder, or use --dir.`); process.exit(1); }
-const files = readdirSync(DIR).filter((f) => /^(onboarding|service|library-.*)\.md$/.test(f)).sort();
+const files = readdirSync(DIR).filter((f) => /^(onboarding|service|welcome-series|library-.*)\.md$/.test(f)).sort();
 let emails = files.flatMap((f) => parseFile(readFileSync(join(DIR, f), 'utf8')));
 
 const matches = (e) => !ONLY.length || ONLY.some((o) => {

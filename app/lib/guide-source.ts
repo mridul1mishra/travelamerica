@@ -70,12 +70,11 @@ export function cityForSource(source?: string | null): ItineraryCity {
 }
 
 /**
- * Cities whose follow-up email series (app/lib/nurture) is live. A city goes in here only once its
- * O1/O2 versions and library emails are approved (APPROVED_EMAILS in app/lib/nurture/schedule.ts):
- * this one list switches on its sending, its sign-up boxes' "followed by a few more emails" line and
- * the series for its members, including members who signed up before it went live.
+ * Cities whose sign-ups get the follow-up emails: since Dec 26, 2026 the welcome series
+ * (app/lib/nurture/welcome-series.ts) covers all four cities in every email, so every city is in.
+ * The list also drives the sign-up boxes' "followed by a few more emails" line.
  */
-export const FOLLOW_UP_CITIES: readonly ItineraryCity[] = ["nyc", "la"];
+export const FOLLOW_UP_CITIES: readonly ItineraryCity[] = ["nyc", "la", "orlando", "lasvegas"];
 
 /**
  * Whether a signup from this source gets the follow-up email series (app/lib/nurture, run by

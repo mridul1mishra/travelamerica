@@ -23,7 +23,10 @@ export async function POST(req: NextRequest) {
   try {
     if (question === "dates") {
       // O1/O2 go out in the member's city's version, so their dates belong to that city's trip.
-      const city = cityForEmailId(emailId, (await loadMemberHome(memberId))?.requestedCity);
+      // Welcome-series emails cover every city: use the city the member picked, else their sign-up city.
+      const home = await loadMemberHome(memberId);
+      const picked = home?.answers.destination && home.answers.destination !== "not-sure" ? home.answers.destination : null;
+      const city = cityForEmailId(emailId, picked ?? home?.requestedCity);
       const okCity = await saveProfileAnswer(memberId, "destination", city);
       const okDates = okCity && await saveProfileAnswer(memberId, "timing", "exact", { start: body.start, end: body.end });
       if (!okDates) return NextResponse.json({ message: "Please check the dates." }, { status: 400, headers: NO_STORE });
