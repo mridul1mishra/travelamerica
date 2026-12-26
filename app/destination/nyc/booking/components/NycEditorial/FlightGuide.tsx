@@ -2,11 +2,15 @@ import Link from "next/link";
 import styles from "./editorial.module.css";
 import Byline from "@/app/components/Byline/Byline";
 
-// REVIEW BEFORE DEPLOY: this copy was revised after an outside fact-check. Confirm against the
-// official Port Authority, MTA, NJ Transit and NYC TLC pages before publishing: the LIRR time from
-// Jamaica (about 20 minutes), the Q70 terminals (B and C), the M60 SBS terminals, the $70 JFK taxi
-// base fare, the Newark taxi rules, and the current AirTrain status at JFK and Newark.
-// Most fares are left out on purpose because they change; add them only if you will keep them current.
+// Checked against official pages on 25 Dec 2026: NYC TLC taxi fare page ($70 JFK flat fare; Newark
+// surcharge), jfkairport.com/transportation/airtrain ($8.75), mta.info/guides/airports/jfk
+// ($3 subway, $5.25 off-peak LIRR CityTicket, $11.75 / $14 / $16 totals), laguardiaairport.com
+// public transport page (Q70 serves Terminals B and C), newarkairport.com public transport and
+// taxi pages (NJ Transit about 30 minutes to Midtown, CoachUSA express bus about 50 minutes, zoned
+// taxi fares), portauthoritybuilds.com AirTrain page (current AirTrain keeps operating; replacement
+// service expected 2030). Removed because not confirmed: the LIRR 20-minute time, M60 SBS terminals,
+// PATH to the World Trade Center, JFK redevelopment, Q70 and AirTrain overnight service, and
+// "most flights are domestic" at LaGuardia.
 export default function FlightGuide() {
   return (
     <section className={styles.wrap} aria-labelledby="nyc-airports-heading">
@@ -24,20 +28,21 @@ export default function FlightGuide() {
           <span className={styles.tag}>Queens</span>
           <h3>JFK</h3>
           <p>
-            The region&apos;s largest international gateway, and often a strong choice for Lower
-            Manhattan and many parts of Brooklyn. The AirTrain connects the terminals with Jamaica
-            Station (Long Island Rail Road and subway) and Howard Beach–JFK Airport (A train). Travel
-            between terminals is free.
+            A major international gateway, and often a strong choice for Lower Manhattan and many
+            parts of Brooklyn. The AirTrain connects the terminals with Jamaica Station (Long Island
+            Rail Road and subway) and Howard Beach–JFK Airport. Travel between terminals is free, and
+            the one-way fare to or from Jamaica or Howard Beach is $8.75.
           </p>
           <p>
-            For Midtown, the LIRR is usually the fastest public option: the ride from Jamaica to Penn
-            Station or Grand Central Madison takes about 20 minutes, plus the AirTrain and your
-            transfer. The subway costs less but usually takes longer.
+            For Midtown, one option is the LIRR from Jamaica to Penn Station or Grand Central
+            Madison. The MTA lists the subway route at $11.75 in total including the AirTrain, and
+            the LIRR route at $14 or $16 depending on peak hours (checked December 25, 2026), so the
+            subway costs less.
           </p>
           <p>
             Yellow taxis between JFK and Manhattan charge a flat base fare of $70, with surcharges,
-            tolls and tip added. JFK is under major redevelopment, so check roadway and pickup
-            advisories before you travel.
+            tolls and tip added. Check the airport&apos;s alerts for roadway and pickup advisories
+            before you travel.
           </p>
         </article>
         <article className={styles.card}>
@@ -49,13 +54,13 @@ export default function FlightGuide() {
             rail station.
           </p>
           <p>
-            The fare-free Q70 LaGuardia Link serves Terminals B and C and connects with the subway at
-            Jackson Heights–Roosevelt Av, and with the 7 train and the Long Island Rail Road at
-            Woodside. The M60 SBS bus serves all terminals and suits Astoria and Upper Manhattan.
+            The free Q70 LGA Link Bus serves Terminals B and C and connects with the subway at
+            Jackson Heights–Roosevelt Av. LaGuardia&apos;s own page says five bus routes serve the
+            airport, with MTA bus stops outside each terminal, and that the Long Island Rail Road&apos;s
+            Woodside stop is among its connections.
           </p>
           <p>
             Taxi and rideshare times vary sharply with traffic, so avoid relying on a fixed estimate.
-            Most flights are domestic.
           </p>
         </article>
         <article className={styles.card}>
@@ -63,25 +68,26 @@ export default function FlightGuide() {
           <h3>Newark Liberty (EWR)</h3>
           <p>
             A strong option for Midtown West, especially around Penn Station. Take the AirTrain from
-            your terminal to Newark Airport station, then NJ Transit to New York Penn Station, which
-            typically takes about 25 to 30 minutes on the train. Selected Amtrak trains also stop at
-            the airport station.
+            your terminal to Newark Airport station, then NJ Transit toward New York. The airport
+            lists the trip to Midtown Manhattan at about 30 minutes, and it also lists Amtrak among its
+            rail options. Check NJ Transit and the airport&apos;s public transport page for the current fare.
           </p>
           <p>
-            Newark is rebuilding its AirTrain and modernizing the rail station, and shuttle buses have
-            at times stood in, so check service alerts before you travel. The Newark Airport Express
-            bus also serves Port Authority, Bryant Park and Grand Central; allow roughly an hour or
-            more depending on traffic.
+            The Port Authority is building a replacement AirTrain (construction began in October
+            2025, with passenger service expected in 2030), and the current AirTrain keeps operating
+            until then, so check the airport&apos;s service alerts before you travel. The Newark
+            Airport Express bus serves Port Authority, Bryant Park and Grand Central; the airport
+            lists about 50 minutes, so allow more in traffic.
           </p>
           <p>
-            PATH does not go to the airport. To use it, take NJ Transit one stop to Newark Penn
-            Station and change there for PATH to the World Trade Center. That route suits Lower
-            Manhattan; for Midtown, the direct NJ Transit train to Penn Station is simpler.
+            The airport also lists PATH connections, including to Journal Square and 33rd Street.
+            Check the airport&apos;s public transport page for the current route and fare.
           </p>
           <p>
             Taxi pricing differs by direction. From Newark Airport, taxis use zoned fares to Manhattan
-            plus tolls, fees and tip. A New York taxi heading to Newark uses the meter plus a Newark
-            surcharge and tolls.
+            plus tolls, fees and tip, as the airport&apos;s taxi page lists them. A New York yellow taxi
+            heading to Newark uses the meter plus a $20 Newark surcharge and tolls, per the NYC Taxi
+            and Limousine Commission.
           </p>
         </article>
       </div>
@@ -91,19 +97,19 @@ export default function FlightGuide() {
         <ul className={styles.list}>
           <li>
             <strong>Midtown West, Penn Station and western Chelsea:</strong> compare Newark, with its
-            direct NJ Transit ride to Penn, and JFK, with its fast LIRR connection through Jamaica.
+            NJ Transit rail link toward Midtown, and JFK, with its LIRR connection through Jamaica.
           </li>
           <li>
             <strong>Midtown East, the Upper East Side and Astoria:</strong> LaGuardia is often the
             easiest.
           </li>
           <li>
-            <strong>Upper West Side:</strong> LaGuardia is worth considering, particularly where the
-            M60 connection works well.
+            <strong>Upper West Side:</strong> LaGuardia is worth considering; check the bus and
+            subway connections from the airport to your hotel.
           </li>
           <li>
             <strong>Lower Manhattan:</strong> JFK is often strong. Newark can be competitive depending
-            on your hotel, including a PATH change at Newark Penn Station.
+            on your hotel.
           </li>
           <li>
             <strong>Brooklyn:</strong> JFK works well for many neighborhoods, but LaGuardia can be
@@ -150,7 +156,7 @@ export default function FlightGuide() {
           <li>LIRR, Jamaica to Penn Station: $5.25 (off-peak weekend fare)</li>
           <li>Subway: $3</li>
         </ul>
-        <p>Fares change, so check current prices before you go.</p>
+        <p>These were the fares then; the MTA and the airports list current ones.</p>
         <p>
           The two trickiest parts were finding the AirTrain entrance at the airport and finding the
           right subway station once we reached Penn Station.
@@ -170,16 +176,14 @@ export default function FlightGuide() {
             before deciding.
           </li>
           <li>
-            NYC subways and the Q70 operate overnight, generally less often than during the day.
-            AirTrains normally run overnight too, but maintenance or construction can cause temporary
-            suspensions or shuttle substitutions, so check the airport&apos;s service alert before a
-            late arrival. After midnight a taxi may be simpler, and it is worth confirming your
-            hotel&apos;s late check-in.
+            Check the airport&apos;s service alerts before a late arrival, because maintenance or
+            construction can change AirTrain and bus service. After midnight a taxi may be simpler,
+            and it is worth confirming your hotel&apos;s late check-in.
           </li>
           <li>
             Leave a buffer around your arrival and departure. Weather, congestion, construction and
-            transit disruptions can all affect airport transfers, and JFK redevelopment and Newark
-            AirTrain work are changing conditions now.
+            transit disruptions can all affect airport transfers, and construction of the replacement
+            Newark AirTrain is under way.
           </li>
         </ul>
         <p className={styles.links}>

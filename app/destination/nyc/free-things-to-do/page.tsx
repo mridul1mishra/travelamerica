@@ -51,7 +51,7 @@ const faqSchema = {
     {
       '@type': 'Question',
       name: 'Which NYC museums are free?',
-      acceptedAnswer: { '@type': 'Answer', text: 'MoMA PS1 is free for all visitors (as of January 2026). The National Museum of the American Indian and American Folk Art Museum are always free. MoMA is free for NY State residents on Friday evenings (4-8pm); the Whitney is free on Friday evenings and second Sundays; Brooklyn Museum is free on first Saturdays (5-11pm).' },
+      acceptedAnswer: { '@type': 'Answer', text: 'MoMA PS1 is free for all visitors (as of January 2026). MoMA lists free Friday evenings (5:30-8:30pm) for NY State residents, with free tickets reserved in advance. The Whitney lists Free Friday Nights (5-10pm) and Free Second Sundays. Check each museum\'s website before you go, since free hours can change.' },
     },
     {
       '@type': 'Question',
@@ -81,18 +81,17 @@ const itemListSchema = {
   '@type': 'ItemList',
   name: 'Best Free Things to Do in NYC (2026)',
   description: 'Top free attractions and experiences in New York City',
-  numberOfItems: 10,
+  numberOfItems: 9,
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Staten Island Ferry', description: 'Free 24/7 harbour crossing with Statue of Liberty and skyline views from the water.' },
     { '@type': 'ListItem', position: 2, name: 'Central Park', description: 'Free entry to all 843 acres, including Bethesda Fountain, the Ramble, and Conservatory Garden.' },
     { '@type': 'ListItem', position: 3, name: 'Brooklyn Bridge Walk', description: 'Free pedestrian walkway with elevated views of both the Manhattan and Brooklyn skylines.' },
     { '@type': 'ListItem', position: 4, name: 'The High Line', description: 'Free elevated park on a former railway with public art, gardens, and Hudson River views.' },
     { '@type': 'ListItem', position: 5, name: 'MoMA PS1', description: 'Free contemporary art museum in Long Island City (free for all visitors as of January 2026).' },
-    { '@type': 'ListItem', position: 6, name: 'Brooklyn Museum First Saturdays', description: 'Free museum access with live music and dancing on the first Saturday of every month (5-11pm).' },
-    { '@type': 'ListItem', position: 7, name: 'Governors Island', description: 'Free weekday ferry and park access from May to October, with art installations and city views.' },
-    { '@type': 'ListItem', position: 8, name: 'Bushwick Collective', description: 'Free open-air street art museum across dozens of city blocks in Brooklyn.' },
-    { '@type': 'ListItem', position: 9, name: 'NYC Public Library Main Branch', description: 'Free entry to one of NYC\'s most beautiful Beaux-Arts buildings with exhibitions and reading rooms.' },
-    { '@type': 'ListItem', position: 10, name: 'SummerStage Concerts', description: 'Free outdoor concerts across all five boroughs from June to September, flagship in Central Park.' },
+    { '@type': 'ListItem', position: 6, name: 'Governors Island', description: 'Free weekday ferry and park access from May to October, with art installations and city views.' },
+    { '@type': 'ListItem', position: 7, name: 'Bushwick Collective', description: 'Free open-air street art museum across dozens of city blocks in Brooklyn.' },
+    { '@type': 'ListItem', position: 8, name: 'NYC Public Library Main Branch', description: 'Free entry to one of NYC\'s most beautiful Beaux-Arts buildings with exhibitions and reading rooms.' },
+    { '@type': 'ListItem', position: 9, name: 'SummerStage Concerts', description: 'Free outdoor concerts across all five boroughs from June to September, flagship in Central Park.' },
   ],
 };
 

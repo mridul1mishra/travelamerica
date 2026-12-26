@@ -2,10 +2,12 @@ import Link from "next/link";
 import styles from "./editorial.module.css";
 import Byline from "@/app/components/Byline/Byline";
 
-// Copy revised after an outside fact-check against attraction and operator sites.
-// Re-confirm before deploy: Met admission categories, sightseeing pass names and
-// terms (CityPASS, C3, Go City), and Empire State Building reservation rules.
-// Add first-hand notes where possible.
+// Checked 25 Dec 2026 against official pages: metmuseum.org/visit/plan-your-visit (adult $30,
+// seniors $22, students $17, children 12 and under free; pay what you wish for NY residents and
+// NY/NJ/CT students; advance tickets not required), esbnyc.com/tickets (reservations required)
+// and esbnyc.com/sunrise (sunrise only on select days), citypass.com/new-york (New York CityPASS,
+// C3 short-stay ticket), gocity.com New York (Essentials, Explorer, All-Inclusive).
+// Removed because not confirmed: "the attraction recommends booking sunrise and sunset early".
 export default function ToursGuide() {
   return (
     <section className={styles.wrap} aria-labelledby="nyc-tours-heading">
@@ -23,9 +25,8 @@ export default function ToursGuide() {
           <li>
             <strong>Consider booking ahead:</strong> timed observation decks, a specific Broadway
             performance you do not want to miss, and museums that recommend or require reservations.
-            At the Empire State Building, timed reservations are required, and the attraction
-            recommends booking sunrise and sunset visits early. Sunrise experiences are offered only
-            on select dates.
+            At the Empire State Building, reservations are required and you choose a timed entry
+            slot. Its sunrise experience runs only on select days.
           </li>
           <li>
             <strong>Check individually:</strong> museum and self-guided-tour policies vary. The Met
@@ -103,8 +104,9 @@ export default function ToursGuide() {
             Met&apos;s official site for current admission categories and other exemptions.
           </li>
           <li>
-            Sightseeing passes use different models. Current options include New York CityPASS and New
-            York C3 by CityPASS, plus Go City&apos;s Essentials, Explorer and All-Inclusive passes.
+            Sightseeing passes use different models. Current options include New York CityPASS, which covers your choice of five
+            attractions, and its shorter-stay C3 ticket, plus Go City&apos;s Essentials, Explorer and
+            All-Inclusive passes.
             Compare the pass with the direct-ticket cost of the attractions you actually plan to
             visit, taking into account any discounts you qualify for, the pass validity period and
             reservation requirements. Check the operator&apos;s official site for current inclusions

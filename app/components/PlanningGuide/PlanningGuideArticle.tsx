@@ -108,7 +108,7 @@ export default function PlanningGuideArticle({ guide, pdfHref, updated, notice }
           {section.blocks.map((block, index) => renderBlock(block, `${section.id}-${index}`))}
         </section>)}
         <footer className={styles.legal}>
-          <p>© 2026 Travels Americas. Information checked on {updated}. Fares, routes and rules change, so check the
+          <p>© 2026 Travels Americas, operated by Travel Americas India Pvt. Ltd. Information checked on {updated}. Fares, routes and rules change, so check the
             official sources linked in this guide before you travel.</p>
           <p><a href={pdfHref} download>Download the PDF</a> to read offline. You&apos;re welcome to share it unchanged.</p>
         </footer>

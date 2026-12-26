@@ -20,6 +20,14 @@ const aboutPageSchema = {
         "@type": "Organization",
         "@id": "https://www.travelsamericas.com/#organization",
         "name": "Travels Americas",
+        "legalName": "Travel Americas India Pvt. Ltd",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "702 Parth Apartment, Sector 55",
+          "addressLocality": "Gurgaon",
+          "postalCode": "122011",
+          "addressCountry": "IN",
+        },
         "url": "https://www.travelsamericas.com",
         "logo": "https://www.travelsamericas.com/data/logo.png",
         "sameAs": ["https://www.pinterest.com/075jnn7xy3gnkpp2hdltn2jrsmab43/"],
@@ -186,6 +194,10 @@ export default function AboutPage() {
               <a href="mailto:info@travelsamericas.com">info@travelsamericas.com</a>{" "}
               and we&apos;ll get back to you. Reader corrections are how the
               guides stay accurate &mdash; they&apos;re always welcome.
+            </p>
+            <p>
+              Travels Americas is operated by Travel Americas India Pvt. Ltd,
+              702 Parth Apartment, Sector 55, Gurgaon, India - 122011.
             </p>
           </div>
 

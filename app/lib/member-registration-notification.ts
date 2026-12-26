@@ -14,7 +14,7 @@ export async function notifyMemberRegistration(member: NewMember, fetcher: typeo
       headers: { "Content-Type": "application/json", "X-Smtp2go-Api-Key": apiKey },
       body: JSON.stringify({
         sender: `${fromName} <${fromEmail}>`,
-        to: ["mridul1mishra@gmail.com"],
+        to: ["info@travelsamericas.com"],
         subject: "New Travels Americas account created",
         text_body: `A new account was created on Travels Americas.\n\nName: ${member.name}\nEmail: ${member.email}\n\nEmail verification may still be pending.`,
       }),

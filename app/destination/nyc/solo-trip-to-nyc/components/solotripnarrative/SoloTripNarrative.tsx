@@ -120,7 +120,7 @@ export function SoloTripNarrative() {
           without burnout:
         </p>
         <ul>
-          <li><strong>Land &amp; transit in.</strong> AirTrain + subway from JFK is the cheapest ($13-ish all in), takes ~75 min from terminal to Midtown. Solo, the path is fine and well-signed. From LGA, the M60 bus or rideshare are both straightforward.</li>
+          <li><strong>Land &amp; transit in.</strong> AirTrain + subway from JFK is the cheapest option ($11.75 for most riders, per the MTA). From LGA, the free Q70 bus connects with the subway, and rideshare is another option.</li>
           <li><strong>Drop bag at hotel.</strong> Most hotels hold luggage if your room isn&apos;t ready. Don&apos;t drag a roller bag through your first walking-around hours.</li>
           <li><strong>Walk a 30-minute loop near your hotel.</strong> Find the nearest 24-hour bodega, coffee shop, subway entrance, and pharmacy. You&apos;re building mental landmarks, not sightseeing.</li>
           <li><strong>Eat an early dinner at the bar of a nearby restaurant.</strong> Bar service is fast, you can read or scroll if you want, the bartender is a low-stakes first conversation with a local.</li>

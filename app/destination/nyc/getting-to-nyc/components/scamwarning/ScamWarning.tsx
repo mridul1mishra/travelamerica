@@ -3,7 +3,7 @@ import styles from './ScamWarning.module.css';
 const scams = [
   { icon: '🚫', title: 'Gypsy Cabs', desc: 'Anyone approaching you inside the terminal offering a ride. Not a licensed taxi. No meter. Will overcharge. Always walk to the official taxi stand.' },
   { icon: '⚠️', title: 'Rigged Meters', desc: 'Confirm the taxi meter starts at the standard rate. From JFK, the flat rate to Manhattan is $70 — if they try to meter it or quote more, exit the cab.' },
-  { icon: '📱', title: 'Rideshare Surge', desc: 'Always check the fare estimate in both Uber and Lyft before confirming. If one is surging, the other often isn\'t. The subway or Uber Shuttle is usually faster and cheaper during surge.' },
+  { icon: '📱', title: 'Rideshare Surge', desc: 'Always check the fare estimate in both Uber and Lyft before confirming. If one is surging, the other often isn\'t. The subway is often a cheaper option during surge.' },
   { icon: '💼', title: 'Baggage Theft', desc: 'Keep your bag within sight at all times in airports and on transit. Consider an AirTag in checked luggage. Lock zippers on carry-ons in crowded areas.' },
   { icon: '🏨', title: 'Unofficial Shuttles', desc: 'Use only the official shuttle desks inside the terminal (GO Airlink, SuperShuttle). Unofficial drivers may accept payment and disappear. Confirm all details before paying.' },
 ];

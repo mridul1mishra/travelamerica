@@ -20,7 +20,6 @@ const events = [
     color: '#f0fdf4',
     accent: '#059669',
     items: [
-      { name: 'First Saturdays at Brooklyn Museum', detail: 'Free 5–11pm with live music, dancing, and full museum access. One of the best free nights out in the city.' },
       { name: 'Chelsea Gallery Openings', detail: 'Thursday evenings, 18th–27th Streets off 10th & 11th Ave. Dozens of galleries open with free admission and wine.' },
       { name: 'NYC Marathon Viewing', detail: 'Free to watch the entire route. Best spots: Brooklyn miles 8–13 and First Avenue, Manhattan (miles 16–18). First Sunday in November.' },
       { name: 'Bryant Park (All Year)', detail: 'Free chess, croquet, fitness classes, and — in winter — free ice skating (skate rental is paid).' },

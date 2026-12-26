@@ -7,7 +7,7 @@ test('registration notification goes only to the owner and contains name/email w
   const member = { name: 'Test Member', email: 'member@example.test', password: 'never-send-this' };
   await notifyMemberRegistration(member, async (_url, options) => {
     const body = JSON.parse(options.body);
-    assert.deepEqual(body.to, ['mridul1mishra@gmail.com']);
+    assert.deepEqual(body.to, ['info@travelsamericas.com']);
     assert.match(body.text_body, /Test Member/);
     assert.match(body.text_body, /member@example.test/);
     assert.ok(!options.body.includes(member.password));

@@ -66,7 +66,7 @@ const Footer = ({ prefetch, destination }: { prefetch?: boolean; destination?: "
     </div>}
   </div>
   <div className="footer-bottom">
-    <p>© {new Date().getFullYear()} Travels Americas | Designed with ❤️ for explorers</p>
+    <p>© {new Date().getFullYear()} Travels Americas, operated by Travel Americas India Pvt. Ltd | Designed with ❤️ for explorers</p>
   </div>
 </footer>
     )

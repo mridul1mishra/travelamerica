@@ -24,7 +24,7 @@ const attractions = [
   },
   {
     name: "9/11 Memorial & Museum",
-    blurb: "Plaza is free; museum is $33. Weekday morning, allow 2-3 hours.",
+    blurb: "Plaza is free; museum admission is sold separately. Weekday morning, allow 2-3 hours.",
     href: "/destination/nyc/landmark#911-memorial-museum",
   },
   {

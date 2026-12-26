@@ -6,21 +6,21 @@ const airportRows = [
     airport: "JFK",
     route: "AirTrain to Jamaica, then subway or LIRR",
     cost: "$11.75 by subway; about $14-$16 by LIRR",
-    timing: "50-75 min by subway; faster by LIRR",
+    timing: "Varies; check MTA schedules",
     bestFor: "Budget arrivals, daytime solo trips, and travelers staying near Midtown or lower Manhattan."
   },
   {
     airport: "LaGuardia",
     route: "Free Q70 bus to subway connections",
     cost: "Q70 is free; subway fare applies after transfer",
-    timing: "45-70 min depending on destination",
+    timing: "Varies by destination",
     bestFor: "Light packers, daytime arrivals, and Queens or Midtown stays."
   },
   {
     airport: "Newark",
     route: "AirTrain plus NJ TRANSIT to New York Penn Station",
-    cost: "About $17.25 with AirTrain included",
-    timing: "About 30 min train time to Penn Station",
+    cost: "$17.25 to Midtown Manhattan, per the airport",
+    timing: "About 30 min to Midtown Manhattan, per the airport",
     bestFor: "Solo travelers staying near Midtown, Chelsea, or direct subway lines from Penn."
   }
 ];

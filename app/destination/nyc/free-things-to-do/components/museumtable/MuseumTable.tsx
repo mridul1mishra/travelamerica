@@ -9,11 +9,10 @@ const alwaysFree = [
 ];
 
 const freeHours = [
-  { name: 'MoMA (Manhattan)', hours: 'Fri 4–8pm', who: 'NY State residents', location: 'Midtown, 53rd St' },
-  { name: 'Whitney Museum of American Art', hours: 'Fri 7–10pm + 2nd Sundays', who: 'Everyone', location: 'Meatpacking District' },
-  { name: 'Brooklyn Museum', hours: 'First Saturdays 5–11pm', who: 'Everyone', location: 'Prospect Heights, Brooklyn' },
-  { name: 'Museum of Arts & Design (MAD)', hours: 'Thursdays 6–9pm', who: 'Everyone', location: 'Columbus Circle' },
-  { name: 'The Met Cloisters', hours: 'Pay-what-you-wish anytime', who: 'Everyone (suggested $30)', location: 'Fort Tryon Park, Washington Heights' },
+  { name: 'MoMA (Manhattan)', hours: 'Fri 5:30–8:30pm (reserve free tickets in advance)', who: 'NY State residents', location: 'Midtown, 53rd St' },
+  { name: 'Whitney Museum of American Art', hours: 'Fri 5–10pm + free second Sundays', who: 'Everyone', location: 'Meatpacking District' },
+  { name: 'Museum of Arts & Design (MAD)', hours: 'First Wednesday of the month 5–8pm (pay what you wish, in person)', who: 'Everyone', location: 'Columbus Circle' },
+  { name: 'The Met Cloisters', hours: 'Pay what you wish', who: 'NY State residents and NY/NJ/CT students', location: 'Fort Tryon Park, Washington Heights' },
   { name: 'Queens Museum', hours: 'Pay-what-you-wish; kids 12 & under free', who: 'Always', location: 'Flushing Meadows, Queens' },
 ];
 

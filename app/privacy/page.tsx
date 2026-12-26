@@ -15,6 +15,14 @@ const privacyPageSchema = {
     "name": "Travels Americas",
     "url": "https://www.travelsamericas.com",
     "logo": "https://www.travelsamericas.com/_next/image?url=%2Fdata%2Flogo3.png&w=3840&q=75",
+    "legalName": "Travel Americas India Pvt. Ltd",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "702 Parth Apartment, Sector 55",
+      "addressLocality": "Gurgaon",
+      "postalCode": "122011",
+      "addressCountry": "IN",
+    },
     "contactPoint": {
       "@type": "ContactPoint",
       "contactType": "Customer Support",
@@ -114,8 +122,8 @@ return (
             <p>This Site is not directed to children under 13, and we do not knowingly collect data from children under 13. If you believe a child has submitted information, contact us to request deletion.</p>
         </div>
         <div>
-            <h2>7. U.S. Governing Law & Jurisdiction</h2>
-            <p>This Policy is governed by the laws of the United States. This Site is intended for U.S. users only. If you access from outside the U.S., you do so at your own risk.</p>
+            <h2>7. Governing Law</h2>
+            <p>This Policy is governed by the laws of India, without limiting any rights you have under privacy laws that apply to you where you live. This Site is intended for users located in the United States. If you access it from elsewhere, you are responsible for following your local laws.</p>
         </div>
         <div>
             <h2>8. Policy Updates</h2>
@@ -123,7 +131,8 @@ return (
         </div>
         <div>
             <h2>9. Contact Us</h2>
-            <p>info@travelsamericas.com</p>
+            <p>This Site is operated by Travel Americas India Pvt. Ltd, 702 Parth Apartment, Sector 55, Gurgaon, India - 122011.</p>
+            <p>Email: info@travelsamericas.com</p>
         </div>
 
       </article>

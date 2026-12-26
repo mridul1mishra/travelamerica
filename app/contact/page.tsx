@@ -20,7 +20,15 @@ const contactSchema = {
   mainEntity: {
     "@type": "Organization",
     name: "Travels Americas",
+    legalName: "Travel Americas India Pvt. Ltd",
     url: "https://www.travelsamericas.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "702 Parth Apartment, Sector 55",
+      addressLocality: "Gurgaon",
+      postalCode: "122011",
+      addressCountry: "IN",
+    },
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "Editorial",
@@ -50,6 +58,13 @@ export default function ContactPage() {
               <p>
                 Prefer email? Write to us at{" "}
                 <a href="mailto:info@travelsamericas.com">info@travelsamericas.com</a>.
+              </p>
+            </section>
+            <section aria-labelledby="contact-company">
+              <h2 id="contact-company">Company</h2>
+              <p>
+                Travels Americas is operated by Travel Americas India Pvt. Ltd,
+                702 Parth Apartment, Sector 55, Gurgaon, India - 122011.
               </p>
             </section>
             <section aria-labelledby="contact-topics">
