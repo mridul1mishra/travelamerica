@@ -6,7 +6,7 @@ import PageViewTracker from "./components/analytics/PageViewTracker";
 import MemberProvider from "./components/auth/MemberProvider";
 import "./globals.css";
 
-const adsensePublisherId = "ca-pub-2151960872039687";
+const adsensePublisherId = "ca-pub-3525814836313969";
 
 export const viewport = {
   width: "device-width",
